@@ -1,0 +1,11 @@
+{
+    "name": "Webmail",
+    "alias": "webmail",
+    "description": "In-App Non-Native SMTP & IMAP/POP3 Webmail Client",
+    "keywords": ["email", "smtp", "imap", "pop3", "webmail"],
+    "priority": 0,
+    "providers": [
+        "Modules\\Webmail\\Providers\\WebmailServiceProvider"
+    ],
+    "files": []
+}
