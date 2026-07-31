@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class ClientContact extends Model
 {
@@ -22,5 +23,10 @@ class ClientContact extends Model
     public function business(): BelongsTo
     {
         return $this->belongsTo(ClientBusiness::class, 'client_business_id');
+    }
+
+    public function leads(): BelongsToMany
+    {
+        return $this->belongsToMany(Lead::class, 'client_contact_lead');
     }
 }

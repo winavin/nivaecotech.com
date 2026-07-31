@@ -18,6 +18,7 @@
         "livewire/livewire": "^4.1",
         "nwidart/laravel-modules": "^13.0",
         "robsontenorio/mary": "^2.9",
+        "spatie/laravel-medialibrary": "^11.23",
         "spatie/laravel-sluggable": "^4.0"
     },
     "require-dev": {

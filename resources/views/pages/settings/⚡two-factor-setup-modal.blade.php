@@ -199,9 +199,9 @@ new class extends Component {
                 </div>
             </div>
         @else
-            @error('setupData')
-                <x-alert icon="o-x-circle" class="alert-error" title="{{ $message }}" />
-            @enderror
+            @if ($errors->has('setupData'))
+                <x-alert icon="o-x-circle" class="alert-error" title="{{ $errors->first('setupData') }}" />
+            @endif
 
             <div class="flex justify-center">
                 <div class="relative w-64 overflow-hidden border rounded-lg border-stone-200 dark:border-stone-700 aspect-square">

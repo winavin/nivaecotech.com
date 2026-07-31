@@ -209,3 +209,48 @@ test('kanban board shows all pipelines when no team selected', function () {
         ->assertSee('Pipeline Alpha')
         ->assertSee('Pipeline Beta');
 });
+
+test('authenticated employee can access lead create full page and submit lead', function () {
+    $user = User::factory()->create();
+    $dept = Department::create(['name' => 'Solar Sales', 'slug' => 'solar-sales']);
+    $pipeline = Pipeline::create([
+        'name' => 'Commercial Solar Pipeline',
+        'slug' => 'commercial-solar-pipeline',
+        'type' => 'sales',
+        'department_id' => $dept->id,
+        'is_active' => true,
+    ]);
+
+    $stage = PipelineStage::create([
+        'pipeline_id' => $pipeline->id,
+        'name' => 'Initial Contact',
+        'slug' => 'initial-contact',
+        'sort_order' => 1,
+        'probability' => 25,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('leads.create'))
+        ->assertOk();
+
+    Livewire::actingAs($user)
+        ->test('pages::employee.leads.create')
+        ->set('name', 'Apex Solar Park 10MW')
+        ->set('pipeline_id', $pipeline->id)
+        ->set('pipeline_stage_id', $stage->id)
+        ->set('temperature', 'hot')
+        ->set('priority', 'high')
+        ->set('estimated_value', 5000000)
+        ->call('saveLead')
+        ->assertHasNoErrors()
+        ->assertRedirect();
+
+    $this->assertDatabaseHas('leads', [
+        'name' => 'Apex Solar Park 10MW',
+        'pipeline_id' => $pipeline->id,
+        'pipeline_stage_id' => $stage->id,
+        'temperature' => 'hot',
+        'priority' => 'high',
+        'estimated_value' => 5000000,
+    ]);
+});

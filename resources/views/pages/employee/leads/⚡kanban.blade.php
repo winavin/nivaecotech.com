@@ -11,6 +11,7 @@ use App\Models\Project;
 use App\Models\Team;
 use App\Models\User;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Mary\Traits\Toast;
@@ -41,12 +42,21 @@ new #[Title('Leads Kanban Board')] class extends Component {
 
     public function mount(): void
     {
-        // Auto-select the user's first team
-        $firstTeam = auth()->user()?->teams()->orderBy('name')->first();
-        if ($firstTeam) {
-            $this->selectedTeamId = $firstTeam->id;
+        $this->selectedTeamId = session('current_team_id') ?? auth()->user()?->currentTeam?->id;
+        if (! $this->selectedTeamId) {
+            $firstTeam = auth()->user()?->teams()->orderBy('name')->first();
+            if ($firstTeam) {
+                $this->selectedTeamId = $firstTeam->id;
+            }
         }
 
+        $this->selectDefaultPipeline();
+    }
+
+    #[On('team-changed')]
+    public function handleTeamChanged(?int $teamId = null): void
+    {
+        $this->selectedTeamId = $teamId;
         $this->selectDefaultPipeline();
     }
 
@@ -288,64 +298,74 @@ new #[Title('Leads Kanban Board')] class extends Component {
 }; ?>
 
 <div class="w-full space-y-6">
-    <x-header title="Leads Kanban Board" subtitle="Visual drag & drop pipeline stages for deal management and revenue forecasting." separator>
-        <x-slot:actions>
-            <x-button label="Table View" icon="o-table-cells" class="btn-outline btn-primary" :link="route('leads.index')" wire:navigate />
-            <x-button label="New Lead" icon="o-plus" class="btn-primary" wire:click="openCreateLeadModal" />
-        </x-slot:actions>
-    </x-header>
-
-    <!-- Team & Pipeline Switcher + Metrics Header -->
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-center">
-        <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm">
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Current Team</label>
-            <select wire:model.live="selectedTeamId" class="select select-bordered w-full font-bold text-sm text-primary">
-                <option value="">-- All Teams --</option>
-                @foreach($this->teamsList as $team)
-                    <option value="{{ $team->id }}">{{ $team->name }}</option>
-                @endforeach
-            </select>
+    <!-- 1. Numbers / KPI Row -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm py-3 px-4">
+            <span class="text-xs uppercase font-bold text-gray-400 block tracking-wider">Total Deals</span>
+            <span class="text-2xl font-extrabold text-base-content">{{ $this->pipelineStats['total_leads'] }}</span>
         </x-card>
 
-        <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm">
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Workflow Pipeline</label>
-            <select wire:model.live="activePipelineId" class="select select-bordered w-full font-bold text-sm text-primary">
-                @forelse($this->pipelinesList as $p)
-                    <option value="{{ $p->id }}">{{ $p->name }}</option>
-                @empty
-                    <option value="" disabled>No pipelines available</option>
-                @endforelse
-            </select>
+        <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm py-3 px-4">
+            <span class="text-xs uppercase font-bold text-gray-400 block tracking-wider">Pipeline Value</span>
+            <span class="text-2xl font-extrabold text-emerald-600">₹{{ number_format($this->pipelineStats['total_value'], 2) }}</span>
         </x-card>
 
-        <div class="lg:col-span-2 grid grid-cols-3 gap-3">
-            <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm py-2 px-3">
-                <span class="text-[10px] uppercase font-semibold text-gray-400 block">Total Deals</span>
-                <span class="text-xl font-extrabold text-base-content">{{ $this->pipelineStats['total_leads'] }}</span>
-            </x-card>
+        <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm py-3 px-4">
+            <span class="text-xs uppercase font-bold text-gray-400 block tracking-wider">Weighted Forecast</span>
+            <span class="text-2xl font-extrabold text-amber-600">₹{{ number_format($this->pipelineStats['weighted_value'], 2) }}</span>
+        </x-card>
+    </div>
 
-            <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm py-2 px-3">
-                <span class="text-[10px] uppercase font-semibold text-gray-400 block">Pipeline Value</span>
-                <span class="text-xl font-extrabold text-emerald-600">₹{{ number_format($this->pipelineStats['total_value'], 2) }}</span>
-            </x-card>
+    <!-- 2. Filters Row -->
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-base-100 p-4 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm">
+        <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
+            <div class="w-52">
+                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Current Team</label>
+                <select wire:model.live="selectedTeamId" class="select select-bordered select-sm w-full font-semibold text-xs text-primary">
+                    <option value="">-- All Teams --</option>
+                    @foreach($this->teamsList as $team)
+                        <option value="{{ $team->id }}">{{ $team->name }}</option>
+                    @endforeach
+                </select>
+            </div>
 
-            <x-card class="bg-base-100 border border-neutral-200 dark:border-neutral-700 shadow-sm py-2 px-3">
-                <span class="text-[10px] uppercase font-semibold text-gray-400 block">Weighted Forecast</span>
-                <span class="text-xl font-extrabold text-amber-600">₹{{ number_format($this->pipelineStats['weighted_value'], 2) }}</span>
-            </x-card>
+            <div class="w-56">
+                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Workflow Pipeline</label>
+                <select wire:model.live="activePipelineId" class="select select-bordered select-sm w-full font-semibold text-xs text-primary">
+                    @forelse($this->pipelinesList as $p)
+                        <option value="{{ $p->id }}">{{ $p->name }}</option>
+                    @empty
+                        <option value="" disabled>No pipelines available</option>
+                    @endforelse
+                </select>
+            </div>
+
+            <div class="w-64">
+                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Search Lead</label>
+                <x-input wire:model.live.debounce.300ms="search" placeholder="Search leads..." icon="o-magnifying-glass" class="input-sm text-xs" />
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 self-end">
+            <x-button label="Table View" icon="o-table-cells" class="btn-sm btn-outline btn-primary" :link="route('leads.index')" wire:navigate />
+            <x-button label="New Lead" icon="o-plus" class="btn-sm btn-primary" :link="route('leads.create', ['pipeline_id' => $activePipelineId])" wire:navigate />
         </div>
     </div>
 
-    <!-- Kanban Board Columns Container -->
+    <!-- 3. Kanban Board Columns Container -->
     @if($this->activePipeline)
         <div class="flex items-start gap-4 overflow-x-auto pb-6 min-h-[650px]">
             @foreach($this->activePipeline->stages as $stage)
                 @php
-                    $stageLeads = App\Models\Lead::where('pipeline_id', $this->activePipeline->id)
+                    $stageLeadsQuery = App\Models\Lead::where('pipeline_id', $this->activePipeline->id)
                         ->where('pipeline_stage_id', $stage->id)
-                        ->with(['clientBusiness', 'project', 'assignedUser'])
-                        ->orderBy('position')
-                        ->get();
+                        ->with(['clientBusiness', 'project', 'assignedUser']);
+
+                    if ($this->search) {
+                        $stageLeadsQuery->where('name', 'like', '%' . $this->search . '%');
+                    }
+
+                    $stageLeads = $stageLeadsQuery->orderBy('position')->get();
                     $stageValue = $stageLeads->sum('estimated_value');
                 @endphp
 
@@ -362,7 +382,7 @@ new #[Title('Leads Kanban Board')] class extends Component {
                             <span class="text-[10px] text-gray-500 font-medium">₹{{ number_format($stageValue, 0) }} • {{ $stage->probability }}% win rate</span>
                         </div>
 
-                        <x-button icon="o-plus" class="btn-xs btn-ghost text-primary" wire:click="openCreateLeadModal({{ $stage->id }})" title="Add lead to {{ $stage->name }}" />
+                        <x-button icon="o-plus" class="btn-xs btn-ghost text-primary" :link="route('leads.create', ['pipeline_id' => $activePipelineId, 'stage_id' => $stage->id])" wire:navigate title="Add lead to {{ $stage->name }}" />
                     </div>
 
                     <!-- Column Cards List -->

@@ -103,9 +103,9 @@ new class extends Component {
             x-bind:aria-hidden="!showRecoveryCodes"
         >
             <div class="mt-3 space-y-3">
-                @error('recoveryCodes')
-                    <x-alert icon="o-x-circle" class="alert-error" title="{{ $message }}" />
-                @enderror
+                @if ($errors->has('recoveryCodes'))
+                    <x-alert icon="o-x-circle" class="alert-error" title="{{ $errors->first('recoveryCodes') }}" />
+                @endif
 
                 @if (filled($recoveryCodes))
                     <div

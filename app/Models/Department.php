@@ -55,6 +55,23 @@ class Department extends Model
     }
 
     /**
+     * Get IDs of all descendant departments to prevent circular parent assignments.
+     *
+     * @return array<int>
+     */
+    public function getDescendantIds(): array
+    {
+        $ids = [];
+
+        foreach ($this->children as $child) {
+            $ids[] = $child->id;
+            $ids = array_merge($ids, $child->getDescendantIds());
+        }
+
+        return $ids;
+    }
+
+    /**
      * Get the options for generating the slug.
      */
     public function getSlugOptions(): SlugOptions

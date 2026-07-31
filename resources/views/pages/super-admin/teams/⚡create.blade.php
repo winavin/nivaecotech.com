@@ -61,26 +61,16 @@ new #[Title('Create Team')] class extends Component {
 
     <div class="max-w-3xl mx-auto">
         <x-card title="Team Details" subtitle="General team profile information" class="border border-neutral-200 dark:border-neutral-700">
-            <div class="space-y-4">
-                <x-input label="Team Name" wire:model="name" placeholder="e.g. Solar Engineering & Maintenance Team" required />
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Associated Department (Optional)</label>
-                    <select wire:model="department_id" class="select select-bordered w-full text-sm">
-                        <option value="">-- Select Department --</option>
-                        @foreach($this->departmentsList as $dept)
-                            <option value="{{ $dept->id }}">{{ $dept->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
+            <x-form wire:submit="saveTeam">
+                <x-input label="Team Name" wire:model="name" placeholder="e.g. Solar Engineering & Maintenance Team" />
+                <x-select label="Associated Department (Optional)" wire:model="department_id" :options="$this->departmentsList" placeholder="-- Select Department --" />
                 <x-textarea label="Description" wire:model="description" placeholder="Brief explanation of the team's operational scope..." rows="4" />
-            </div>
 
-            <x-slot:actions>
-                <x-button label="Cancel" :link="route('teams.index')" wire:navigate />
-                <x-button label="Save Team" class="btn-primary" wire:click="saveTeam" icon="o-check" />
-            </x-slot:actions>
+                <x-slot:actions>
+                    <x-button label="Cancel" :link="route('teams.index')" wire:navigate />
+                    <x-button label="Save Team" class="btn-primary" type="submit" icon="o-check" spinner="saveTeam" />
+                </x-slot:actions>
+            </x-form>
         </x-card>
     </div>
 </div>

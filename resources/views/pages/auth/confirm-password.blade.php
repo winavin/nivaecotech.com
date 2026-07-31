@@ -15,11 +15,12 @@
             :separator="__('Or confirm with password')"
         />
 
-        <form method="POST" action="{{ route('password.confirm.store') }}" class="flex flex-col gap-6">
+        <x-form method="POST" action="{{ route('password.confirm.store') }}" class="flex flex-col gap-6">
             @csrf
 
             <x-input
                 name="password"
+                error-field="password"
                 label="{{ __('Password') }}"
                 type="password"
                 required
@@ -28,9 +29,11 @@
                 icon="o-key"
             />
 
-            <x-button type="submit" class="btn-primary w-full" data-test="confirm-password-button">
-                {{ __('Confirm') }}
-            </x-button>
-        </form>
+            <x-slot:actions>
+                <x-button type="submit" class="btn-primary w-full" data-test="confirm-password-button">
+                    {{ __('Confirm') }}
+                </x-button>
+            </x-slot:actions>
+        </x-form>
     </div>
 </x-layouts::auth>

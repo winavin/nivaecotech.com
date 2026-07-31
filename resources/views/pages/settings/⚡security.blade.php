@@ -173,12 +173,11 @@ new #[Title('Security settings')] class extends Component {
     <h1 class="sr-only">{{ __('Security settings') }}</h1>
 
     <x-pages::settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
-        <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6" autocomplete="off">
+        <x-form wire:submit="updatePassword" class="mt-6 space-y-6" autocomplete="off">
             <x-input
                 wire:model="current_password"
                 label="{{ __('Current password') }}"
                 type="password"
-                required
                 autocomplete="new-password"
                 icon="o-key"
             />
@@ -186,7 +185,6 @@ new #[Title('Security settings')] class extends Component {
                 wire:model="password"
                 label="{{ __('New password') }}"
                 type="password"
-                required
                 autocomplete="new-password"
                 icon="o-key"
             />
@@ -194,17 +192,16 @@ new #[Title('Security settings')] class extends Component {
                 wire:model="password_confirmation"
                 label="{{ __('Confirm password') }}"
                 type="password"
-                required
                 autocomplete="new-password"
                 icon="o-key"
             />
 
-            <div class="flex items-center gap-4">
-                <x-button type="submit" class="btn-primary" data-test="update-password-button">
+            <x-slot:actions>
+                <x-button type="submit" class="btn-primary" spinner="updatePassword" data-test="update-password-button">
                     {{ __('Save') }}
                 </x-button>
-            </div>
-        </form>
+            </x-slot:actions>
+        </x-form>
 
         @if ($canManageTwoFactor)
             <section class="mt-12">

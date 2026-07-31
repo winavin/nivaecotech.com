@@ -5,12 +5,13 @@
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
-        <form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-6">
+        <x-form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-6">
             @csrf
 
             <!-- Email Address -->
             <x-input
                 name="email"
+                error-field="email"
                 label="{{ __('Email address') }}"
                 type="email"
                 required
@@ -19,10 +20,12 @@
                 icon="o-envelope"
             />
 
-            <x-button type="submit" class="btn-primary w-full" data-test="email-password-reset-link-button">
-                {{ __('Email password reset link') }}
-            </x-button>
-        </form>
+            <x-slot:actions>
+                <x-button type="submit" class="btn-primary w-full" data-test="email-password-reset-link-button">
+                    {{ __('Email password reset link') }}
+                </x-button>
+            </x-slot:actions>
+        </x-form>
 
         <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-gray-500">
             <span>{{ __('Or, return to') }}</span>

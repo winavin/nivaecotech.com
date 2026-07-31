@@ -9,8 +9,10 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -20,6 +22,8 @@ use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Modules\Chat\Models\ChatMessage;
 use Modules\Chat\Models\ChatRoom;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
 /**
  * @property int $id
@@ -33,15 +37,17 @@ use Modules\Chat\Models\ChatRoom;
  * @property string|null $two_factor_recovery_codes
  * @property Carbon|null $two_factor_confirmed_at
  * @property string|null $remember_token
+ * @property int|null $current_team_id
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read string $avatar_url
  */
-#[Fillable(['name', 'email', 'mobile', 'password', 'type'])]
+#[Fillable(['name', 'email', 'mobile', 'password', 'type', 'current_team_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
-class User extends Authenticatable implements PasskeyUser
+class User extends Authenticatable implements HasMedia, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasPositions, HasRoles, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+    use HasFactory, HasPositions, HasRoles, InteractsWithMedia, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     /**
      * Determine if user has the Super Administrator type/role.
@@ -130,6 +136,81 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
+     * Get the relationship for the current team.
+     *
+     * @return BelongsTo<Team, $this>
+     */
+    public function currentTeamRelation(): BelongsTo
+    {
+        return $this->belongsTo(Team::class, 'current_team_id');
+    }
+
+    /**
+     * Get the user's current team.
+     */
+    public function currentTeam(): ?Team
+    {
+        if (session()->has('current_team_id')) {
+            $team = $this->teams->firstWhere('id', session('current_team_id'));
+            if ($team) {
+                return $team;
+            }
+            if ($this->isAdmin()) {
+                $adminTeam = Team::find(session('current_team_id'));
+                if ($adminTeam) {
+                    return $adminTeam;
+                }
+            }
+        }
+
+        if ($this->current_team_id) {
+            $team = $this->teams->firstWhere('id', $this->current_team_id);
+            if (! $team && $this->isAdmin()) {
+                $team = Team::find($this->current_team_id);
+            }
+
+            if ($team) {
+                session(['current_team_id' => $team->id]);
+
+                return $team;
+            }
+        }
+
+        $firstTeam = $this->teams->first();
+        if ($firstTeam) {
+            session(['current_team_id' => $firstTeam->id]);
+        }
+
+        return $firstTeam;
+    }
+
+    /**
+     * Switch the user's current team.
+     */
+    public function switchTeam(Team|int|null $team): bool
+    {
+        $teamId = $team instanceof Team ? $team->id : $team;
+
+        $this->forceFill(['current_team_id' => $teamId])->save();
+
+        if ($teamId) {
+            session(['current_team_id' => $teamId]);
+        } else {
+            session()->forget('current_team_id');
+        }
+
+        return true;
+    }
+
+    /**
+     * Get current team attribute.
+     */
+    public function getCurrentTeamAttribute(): ?Team
+    {
+        return $this->currentTeam();
+    }
+
+    /**
      * Get team user node instances for this user.
      *
      * @return HasMany<TeamUser, $this>
@@ -159,5 +240,54 @@ class User extends Authenticatable implements PasskeyUser
     public function chatMessages(): HasMany
     {
         return $this->hasMany(ChatMessage::class);
+    }
+
+    /**
+     * Get user detail profile (address, bank, tax, aadhar, verification).
+     *
+     * @return HasOne<UserDetail, $this>
+     */
+    public function detail(): HasOne
+    {
+        return $this->hasOne(UserDetail::class);
+    }
+
+    /**
+     * Get existing detail model or create default record for this user.
+     */
+    public function getOrCreateDetail(): UserDetail
+    {
+        return $this->detail ?? $this->detail()->create();
+    }
+
+    /**
+     * Register media collections for the user.
+     */
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('avatar')
+            ->singleFile();
+    }
+
+    /**
+     * Get the user's avatar URL or fall back to default public/images/user.png.
+     */
+    public function getAvatarUrlAttribute(): string
+    {
+        $mediaUrl = $this->getFirstMediaUrl('avatar');
+
+        if ($mediaUrl) {
+            return $mediaUrl;
+        }
+
+        return url('/images/user.png');
+    }
+
+    /**
+     * Determine if the user has a custom avatar image stored via media library.
+     */
+    public function hasCustomAvatar(): bool
+    {
+        return $this->hasMedia('avatar');
     }
 }

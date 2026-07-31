@@ -205,3 +205,24 @@ test('super admin can view team via show page', function () {
         ->test('pages::super-admin.teams.show', ['team' => $team])
         ->assertSee('Showcase Team');
 });
+
+test('user current team is saved to database and restored on new session', function () {
+    $team1 = Team::factory()->create(['name' => 'Team One']);
+    $team2 = Team::factory()->create(['name' => 'Team Two']);
+    $user = User::factory()->create(['name' => 'John Developer']);
+
+    $user->teams()->attach([$team1->id, $team2->id]);
+
+    // Switch team to team2
+    $user->switchTeam($team2);
+
+    expect($user->fresh()->current_team_id)->toBe($team2->id);
+
+    // Clear session to simulate new login/session
+    session()->flush();
+
+    // Fetch user again and verify currentTeam returns team2 from database
+    $reloadedUser = User::find($user->id);
+    expect($reloadedUser->currentTeam->id)->toBe($team2->id)
+        ->and(session('current_team_id'))->toBe($team2->id);
+});

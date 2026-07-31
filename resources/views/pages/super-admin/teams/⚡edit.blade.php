@@ -265,25 +265,15 @@ new #[Title('Edit Team')] class extends Component {
         <div class="space-y-6">
             <!-- Team Metadata Form -->
             <x-card title="General Information" subtitle="Update team name, department & description" class="border border-neutral-200 dark:border-neutral-700 space-y-4">
-                <div class="space-y-4">
-                    <x-input label="Team Name" wire:model="name" required />
-
-                    <div>
-                        <label class="block text-sm font-medium mb-1">Associated Department</label>
-                        <select wire:model="department_id" class="select select-bordered w-full text-sm">
-                            <option value="">-- Corporate Wide (No Department) --</option>
-                            @foreach($this->departmentsList as $dept)
-                                <option value="{{ $dept->id }}">{{ $dept->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
+                <x-form wire:submit="saveTeam">
+                    <x-input label="Team Name" wire:model="name" />
+                    <x-select label="Associated Department" wire:model="department_id" :options="$this->departmentsList" placeholder="-- Corporate Wide (No Department) --" />
                     <x-textarea label="Description" wire:model="description" rows="3" />
-                </div>
 
-                <x-slot:actions>
-                    <x-button label="Save General Info" class="btn-primary btn-sm" wire:click="saveTeam" icon="o-check" />
-                </x-slot:actions>
+                    <x-slot:actions>
+                        <x-button label="Save General Info" class="btn-primary btn-sm" type="submit" icon="o-check" spinner="saveTeam" />
+                    </x-slot:actions>
+                </x-form>
             </x-card>
 
             <!-- Attached Projects Card -->
@@ -353,60 +343,32 @@ new #[Title('Edit Team')] class extends Component {
 
     <!-- Add/Edit Member Modal -->
     <x-modal wire:model="memberModal" title="{{ $editingTeamUserId ? 'Edit Tree Member Node' : 'Add Member to Team Tree' }}">
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Select User <span class="text-error">*</span></label>
-                <select wire:model="memberUserId" class="select select-bordered w-full text-sm" required>
-                    <option value="">-- Select User --</option>
-                    @foreach($this->availableUsers as $u)
-                        <option value="{{ $u->id }}">{{ $u->name }} ({{ $u->email }})</option>
-                    @endforeach
-                </select>
-                <p class="text-xs text-gray-400 mt-1">Note: Only users not already in this team are displayed.</p>
-            </div>
-
-            <div>
-                <label class="block text-sm font-medium mb-1">Reports To (Parent Team Node)</label>
-                <select wire:model="parentTeamUserId" class="select select-bordered w-full text-sm">
-                    <option value="">-- None (Root Node of Tree) --</option>
-                    @foreach($this->parentMemberOptions as $opt)
-                        <option value="{{ $opt['id'] }}">{{ $opt['name'] }}</option>
-                    @endforeach
-                </select>
-                <p class="text-xs text-gray-400 mt-1">If empty, this user becomes a root node in the team hierarchy.</p>
-            </div>
-
+        <x-form wire:submit="saveTeamMember">
+            <x-select label="Select User" wire:model="memberUserId" :options="$this->availableUsers" placeholder="-- Select User --" hint="Note: Only users not already in this team are displayed." />
+            <x-select label="Reports To (Parent Team Node)" wire:model="parentTeamUserId" :options="$this->parentMemberOptions" placeholder="-- None (Root Node of Tree) --" hint="If empty, this user becomes a root node in the team hierarchy." />
             <x-input label="Display Sort Order" type="number" wire:model="nodeOrder" placeholder="0" />
-        </div>
 
-        <x-slot:actions>
-            <x-button label="Cancel" wire:click="$set('memberModal', false)" />
-            <x-button label="Save Member" class="btn-primary" wire:click="saveTeamMember" icon="o-check" />
-        </x-slot:actions>
+            <x-slot:actions>
+                <x-button label="Cancel" wire:click="$set('memberModal', false)" />
+                <x-button label="Save Member" class="btn-primary" type="submit" icon="o-check" spinner="saveTeamMember" />
+            </x-slot:actions>
+        </x-form>
     </x-modal>
 
     <!-- Attach/Edit Project Modal -->
     <x-modal wire:model="projectModal" title="Attach Project to Team">
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Select Project <span class="text-error">*</span></label>
-                <select wire:model="selectedProjectId" class="select select-bordered w-full text-sm" required>
-                    <option value="">-- Select Solar Project --</option>
-                    @foreach($this->allProjects as $prj)
-                        <option value="{{ $prj->id }}">{{ $prj->code }} - {{ $prj->name }}</option>
-                    @endforeach
-                </select>
-            </div>
+        <x-form wire:submit="attachProject">
+            <x-select label="Select Project" wire:model="selectedProjectId" :options="$this->allProjects" placeholder="-- Select Solar Project --" />
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <x-input label="Assignment Start Date" type="date" wire:model="projectStartDate" />
                 <x-input label="Assignment End Date" type="date" wire:model="projectEndDate" />
             </div>
-        </div>
 
-        <x-slot:actions>
-            <x-button label="Cancel" wire:click="$set('projectModal', false)" />
-            <x-button label="Attach Project" class="btn-primary" wire:click="attachProject" icon="o-check" />
-        </x-slot:actions>
+            <x-slot:actions>
+                <x-button label="Cancel" wire:click="$set('projectModal', false)" />
+                <x-button label="Attach Project" class="btn-primary" type="submit" icon="o-check" spinner="attachProject" />
+            </x-slot:actions>
+        </x-form>
     </x-modal>
 </div>

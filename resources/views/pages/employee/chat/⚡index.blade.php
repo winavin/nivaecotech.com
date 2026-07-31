@@ -11,13 +11,14 @@ use Modules\Chat\Models\ChatRoom;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Mary\Traits\Toast;
 
-new #[Title('Chat & Team Communication')] class extends Component {
+new #[Layout('layouts.app.employee-sidebar-fullbleed')] #[Title('Chat & Team Communication')] class extends Component {
     use Toast, WithFileUploads;
 
     public ?int $activeRoomId = null;
@@ -120,7 +121,15 @@ new #[Title('Chat & Team Communication')] class extends Component {
 
         // Default active room
         if (! $this->activeRoomId) {
-            $firstRoom = $this->allAccessibleRooms()->first();
+            $firstRoom = $this->allAccessibleRooms()
+                ->filter(fn (ChatRoom $room) => $room->messages->isNotEmpty())
+                ->sortByDesc(function (ChatRoom $room) {
+                    $lastMsg = $room->messages->first();
+
+                    return $lastMsg ? $lastMsg->created_at->timestamp : $room->created_at->timestamp;
+                })
+                ->first();
+
             $this->activeRoomId = $firstRoom?->id;
         }
     }
@@ -160,9 +169,17 @@ new #[Title('Chat & Team Communication')] class extends Component {
     }
 
     #[Computed]
-    public function recentRooms(): Collection
+    public function activeRooms(): Collection
     {
         return $this->allAccessibleRooms()
+            ->filter(fn (ChatRoom $room) => $room->messages->isNotEmpty() || $room->id === $this->activeRoomId)
+            ->values();
+    }
+
+    #[Computed]
+    public function recentRooms(): Collection
+    {
+        return $this->activeRooms()
             ->sortByDesc(function (ChatRoom $room) {
                 $lastMsg = $room->messages->first();
 
@@ -174,37 +191,37 @@ new #[Title('Chat & Team Communication')] class extends Component {
     #[Computed]
     public function teamRooms(): Collection
     {
-        return $this->allAccessibleRooms()->where('type', 'team')->values();
+        return $this->activeRooms()->where('type', 'team')->values();
     }
 
     #[Computed]
     public function departmentRooms(): Collection
     {
-        return $this->allAccessibleRooms()->where('type', 'department')->values();
+        return $this->activeRooms()->where('type', 'department')->values();
     }
 
     #[Computed]
     public function projectRooms(): Collection
     {
-        return $this->allAccessibleRooms()->where('type', 'project')->values();
+        return $this->activeRooms()->where('type', 'project')->values();
     }
 
     #[Computed]
     public function leadRooms(): Collection
     {
-        return $this->allAccessibleRooms()->where('type', 'lead')->values();
+        return $this->activeRooms()->where('type', 'lead')->values();
     }
 
     #[Computed]
     public function directRooms(): Collection
     {
-        return $this->allAccessibleRooms()->where('type', 'direct')->values();
+        return $this->activeRooms()->where('type', 'direct')->values();
     }
 
     #[Computed]
     public function customRooms(): Collection
     {
-        return $this->allAccessibleRooms()->where('type', 'custom')->values();
+        return $this->activeRooms()->where('type', 'custom')->values();
     }
 
     #[Computed]
@@ -348,12 +365,12 @@ new #[Title('Chat & Team Communication')] class extends Component {
     }
 }; ?>
 
-<div class="-m-6 lg:-m-10 h-[calc(100vh-65px)] flex flex-col md:flex-row bg-base-100 dark:bg-zinc-900 border-t border-base-200 dark:border-zinc-800" x-data="{ mobileSidebar: @entangle('showMobileSidebar') }">
+<div class="h-full flex bg-base-100 dark:bg-zinc-900 overflow-hidden" x-data="{ mobileSidebar: @entangle('showMobileSidebar') }">
     <!-- Left Sidebar: Channels & Group Chats -->
-    <!-- On mobile: full-screen when showMobileSidebar=true, hidden otherwise. On md+: always visible fixed-width column -->
+    <!-- On mobile: full-screen when mobileSidebar=true, hidden when chatroom open. On md+: always visible fixed-width column -->
     <div
-        class="w-full md:w-72 lg:w-80 bg-base-100 dark:bg-zinc-900 border-e border-base-200 dark:border-zinc-800 p-4 flex flex-col gap-4 shrink-0 overflow-y-auto absolute inset-0 md:relative md:flex z-10 transition-transform"
-        :class="mobileSidebar ? 'flex' : 'hidden md:flex'"
+        class="bg-base-100 dark:bg-zinc-900 border-e border-base-200 dark:border-zinc-800 p-4 flex-col gap-4 shrink-0 overflow-y-auto overflow-x-hidden md:w-72 lg:w-80"
+        :class="mobileSidebar ? 'flex w-full' : 'hidden md:flex md:w-72 lg:w-80'"
     >
         <div class="flex items-center justify-between">
             <h2 class="text-xl font-bold text-base-content flex items-center gap-2">
@@ -366,25 +383,27 @@ new #[Title('Chat & Team Communication')] class extends Component {
             </div>
         </div>
 
-        <x-input placeholder="{{ __('Search chats or users...') }}" icon="o-magnifying-glass" wire:model.live="search" clearable class="input-sm" />
+        <div class="flex flex-col gap-4 overflow-y-auto overflow-x-hidden pr-1" wire:poll.2s>
+            @island(name: 'chat-sidebar-rooms')
+            <x-input placeholder="{{ __('Search chats or users...') }}" icon="o-magnifying-glass" wire:model.live="search" clearable class="input-sm" />
 
-        <!-- List Pattern Toggle Tabs -->
-        <div class="flex p-1 bg-base-200 dark:bg-zinc-800 rounded-lg text-xs font-medium shrink-0">
-            <button 
-                wire:click="$set('listPattern', 'recent')" 
-                class="flex-1 py-1.5 px-2 rounded-md transition-all flex items-center justify-center gap-1.5 {{ $listPattern === 'recent' ? 'bg-base-100 dark:bg-zinc-700 text-primary font-bold shadow-xs' : 'text-base-content/60 hover:text-base-content' }}">
-                <x-icon name="o-clock" class="w-3.5 h-3.5" />
-                <span>{{ __('Recent') }}</span>
-            </button>
-            <button 
-                wire:click="$set('listPattern', 'grouped')" 
-                class="flex-1 py-1.5 px-2 rounded-md transition-all flex items-center justify-center gap-1.5 {{ $listPattern === 'grouped' ? 'bg-base-100 dark:bg-zinc-700 text-primary font-bold shadow-xs' : 'text-base-content/60 hover:text-base-content' }}">
-                <x-icon name="o-rectangle-group" class="w-3.5 h-3.5" />
-                <span>{{ __('Categories') }}</span>
-            </button>
-        </div>
+            <!-- List Pattern Toggle Tabs -->
+            <div class="flex p-1 bg-base-200 dark:bg-zinc-800 rounded-lg text-xs font-medium shrink-0">
+                <button 
+                    wire:click="$set('listPattern', 'recent')" 
+                    class="flex-1 py-1.5 px-2 rounded-md transition-all flex items-center justify-center gap-1.5 {{ $listPattern === 'recent' ? 'bg-base-100 dark:bg-zinc-700 text-primary font-bold shadow-xs' : 'text-base-content/60 hover:text-base-content' }}">
+                    <x-icon name="o-clock" class="w-3.5 h-3.5" />
+                    <span>{{ __('Recent') }}</span>
+                </button>
+                <button 
+                    wire:click="$set('listPattern', 'grouped')" 
+                    class="flex-1 py-1.5 px-2 rounded-md transition-all flex items-center justify-center gap-1.5 {{ $listPattern === 'grouped' ? 'bg-base-100 dark:bg-zinc-700 text-primary font-bold shadow-xs' : 'text-base-content/60 hover:text-base-content' }}">
+                    <x-icon name="o-rectangle-group" class="w-3.5 h-3.5" />
+                    <span>{{ __('Categories') }}</span>
+                </button>
+            </div>
 
-        <div class="flex flex-col gap-4 overflow-y-auto pr-1">
+
             <!-- Searched Users (Start Chat) -->
             @if(trim($search) !== '')
                 <div>
@@ -397,6 +416,7 @@ new #[Title('Chat & Team Communication')] class extends Component {
                             <button 
                                 wire:key="searched-user-{{ $u->id }}"
                                 wire:click="startDirectChat({{ $u->id }})" 
+                                @click="mobileSidebar = false"
                                 class="w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content">
                                 <div class="w-7 h-7 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs shrink-0">
                                     {{ $u->initials() }}
@@ -426,7 +446,8 @@ new #[Title('Chat & Team Communication')] class extends Component {
                             <button 
                                 wire:key="recent-room-{{ $room->id }}"
                                 wire:click="selectRoom({{ $room->id }})" 
-                                class="w-full text-left p-2.5 rounded-xl transition-all flex items-center gap-3 border border-transparent {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content shadow-sm' : 'hover:bg-base-200 dark:hover:bg-zinc-800/80 text-base-content' }}">
+                                @click="mobileSidebar = false"
+                                class="w-full min-w-0 text-left p-2.5 rounded-xl transition-all flex items-center gap-3 border border-transparent {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content shadow-sm' : 'hover:bg-base-200 dark:hover:bg-zinc-800/80 text-base-content' }}">
                                 
                                 <div class="p-2 rounded-lg shrink-0 {{ $activeRoomId === $room->id ? 'bg-primary-content/20 text-primary-content' : 'bg-base-200 dark:bg-zinc-800 text-base-content' }}">
                                     @if($room->type === 'team')
@@ -480,9 +501,10 @@ new #[Title('Chat & Team Communication')] class extends Component {
                                 <button 
                                     wire:key="team-room-{{ $room->id }}"
                                     wire:click="selectRoom({{ $room->id }})" 
-                                    class="w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
+                                    @click="mobileSidebar = false"
+                                    class="w-full min-w-0 text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
                                     <x-icon name="o-user-group" class="w-4 h-4 shrink-0 opacity-70" />
-                                    <span class="truncate">{{ $room->getDisplayName(auth()->user()) }}</span>
+                                    <span class="truncate flex-1 min-w-0">{{ $room->getDisplayName(auth()->user()) }}</span>
                                 </button>
                             @endif
                         @empty
@@ -503,9 +525,10 @@ new #[Title('Chat & Team Communication')] class extends Component {
                                 <button 
                                     wire:key="dept-room-{{ $room->id }}"
                                     wire:click="selectRoom({{ $room->id }})" 
-                                    class="w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
+                                    @click="mobileSidebar = false"
+                                    class="w-full min-w-0 text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
                                     <x-icon name="o-building-office-2" class="w-4 h-4 shrink-0 text-accent opacity-80" />
-                                    <span class="truncate">{{ $room->getDisplayName(auth()->user()) }}</span>
+                                    <span class="truncate flex-1 min-w-0">{{ $room->getDisplayName(auth()->user()) }}</span>
                                 </button>
                             @endif
                         @empty
@@ -526,9 +549,10 @@ new #[Title('Chat & Team Communication')] class extends Component {
                                 <button 
                                     wire:key="project-room-{{ $room->id }}"
                                     wire:click="selectRoom({{ $room->id }})" 
-                                    class="w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
+                                    @click="mobileSidebar = false"
+                                    class="w-full min-w-0 text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
                                     <x-icon name="o-briefcase" class="w-4 h-4 shrink-0 text-primary opacity-80" />
-                                    <span class="truncate">{{ $room->getDisplayName(auth()->user()) }}</span>
+                                    <span class="truncate flex-1 min-w-0">{{ $room->getDisplayName(auth()->user()) }}</span>
                                 </button>
                             @endif
                         @empty
@@ -549,9 +573,10 @@ new #[Title('Chat & Team Communication')] class extends Component {
                                 <button 
                                     wire:key="lead-room-{{ $room->id }}"
                                     wire:click="selectRoom({{ $room->id }})" 
-                                    class="w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
+                                    @click="mobileSidebar = false"
+                                    class="w-full min-w-0 text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
                                     <x-icon name="o-funnel" class="w-4 h-4 shrink-0 text-warning opacity-80" />
-                                    <span class="truncate">{{ $room->getDisplayName(auth()->user()) }}</span>
+                                    <span class="truncate flex-1 min-w-0">{{ $room->getDisplayName(auth()->user()) }}</span>
                                 </button>
                             @endif
                         @empty
@@ -572,9 +597,10 @@ new #[Title('Chat & Team Communication')] class extends Component {
                                 <button 
                                     wire:key="direct-room-{{ $room->id }}"
                                     wire:click="selectRoom({{ $room->id }})" 
-                                    class="w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
+                                    @click="mobileSidebar = false"
+                                    class="w-full min-w-0 text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
                                     <x-icon name="o-user-circle" class="w-4 h-4 shrink-0 opacity-80" />
-                                    <span class="truncate">{{ $room->getDisplayName(auth()->user()) }}</span>
+                                    <span class="truncate flex-1 min-w-0">{{ $room->getDisplayName(auth()->user()) }}</span>
                                 </button>
                             @endif
                         @empty
@@ -595,9 +621,10 @@ new #[Title('Chat & Team Communication')] class extends Component {
                                 <button 
                                     wire:key="custom-room-{{ $room->id }}"
                                     wire:click="selectRoom({{ $room->id }})" 
-                                    class="w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
+                                    @click="mobileSidebar = false"
+                                    class="w-full min-w-0 text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 {{ $activeRoomId === $room->id ? 'bg-primary text-primary-content font-medium' : 'hover:bg-base-200 dark:hover:bg-zinc-800 text-base-content' }}">
                                     <x-icon name="o-hashtag" class="w-4 h-4 shrink-0 opacity-80" />
-                                    <span class="truncate">{{ $room->getDisplayName(auth()->user()) }}</span>
+                                    <span class="truncate flex-1 min-w-0">{{ $room->getDisplayName(auth()->user()) }}</span>
                                 </button>
                             @endif
                         @empty
@@ -606,26 +633,28 @@ new #[Title('Chat & Team Communication')] class extends Component {
                     </div>
                 </div>
             @endif
+            @endisland
         </div>
     </div>
 
     <!-- Right Pane: Active Chat Conversation -->
-    <!-- On mobile: full-screen when showMobileSidebar=false. On md+: always visible flex-1 -->
+    <!-- On mobile: visible when mobileSidebar=false. On md+: always visible flex-1 -->
     <div
-        class="flex-1 bg-base-100 dark:bg-zinc-900 flex flex-col overflow-hidden absolute inset-0 md:relative"
+        class="flex-1 bg-base-100 dark:bg-zinc-900 flex-col overflow-hidden min-w-0"
         :class="mobileSidebar ? 'hidden md:flex' : 'flex'"
     >
         @if($this->activeRoom)
             <!-- Chat Header -->
             <div class="px-4 py-3 md:px-6 md:py-4 border-b border-base-200 dark:border-zinc-800 flex items-center justify-between bg-base-200/30 dark:bg-zinc-900/50">
                 <div class="flex items-center gap-2 md:gap-3 min-w-0">
-                    <!-- Mobile back button -->
+                    <!-- Mobile back button to chat list column -->
                     <button
-                        class="md:hidden btn btn-ghost btn-sm btn-circle shrink-0"
-                        wire:click="$set('showMobileSidebar', true)"
-                        aria-label="{{ __('Back to channels') }}"
+                        class="md:hidden btn btn-ghost btn-sm btn-circle shrink-0 text-base-content hover:bg-base-300 dark:hover:bg-zinc-800"
+                        @click="mobileSidebar = true; $wire.showMobileSidebar = true"
+                        aria-label="{{ __('Back to chat list') }}"
+                        title="{{ __('Back to chat list') }}"
                     >
-                        <x-icon name="o-chevron-left" class="w-5 h-5" />
+                        <x-icon name="o-arrow-left" class="w-5 h-5 text-primary" />
                     </button>
                     <div class="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
                         @if($this->activeRoom->type === 'team')
@@ -668,79 +697,81 @@ new #[Title('Chat & Team Communication')] class extends Component {
                 </div>
             </div>
 
-            <!-- Messages Area -->
-            <div class="flex-1 p-3 md:p-6 overflow-y-auto flex flex-col gap-3 md:gap-4 bg-base-100/50 dark:bg-zinc-950/20" id="chat-messages-container">
-                @forelse($this->activeRoom->messages as $msg)
-                    @if($msg->type === 'system')
-                        <div class="text-center my-2">
-                            <span class="text-xs px-3 py-1 rounded-full bg-base-200 dark:bg-zinc-800 text-base-content/60">
-                                {{ $msg->message }}
-                            </span>
-                        </div>
-                    @else
-                        @php $isMe = $msg->user_id === auth()->id(); @endphp
-                        <div class="flex gap-3 {{ $isMe ? 'flex-row-reverse' : '' }}">
-                            <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs shrink-0">
-                                {{ $msg->user?->initials() ?? '?' }}
+            <!-- Messages Area (Livewire Island polling every 2 seconds) -->
+            @island(name: 'chat-messages')
+                <div class="flex-1 p-3 md:p-6 overflow-y-auto flex flex-col gap-3 md:gap-4 bg-base-100/50 dark:bg-zinc-950/20" id="chat-messages-container" wire:poll.2s>
+                    @forelse($this->activeRoom->messages as $msg)
+                        @if($msg->type === 'system')
+                            <div class="text-center my-2">
+                                <span class="text-xs px-3 py-1 rounded-full bg-base-200 dark:bg-zinc-800 text-base-content/60">
+                                    {{ $msg->message }}
+                                </span>
                             </div>
-                            <div class="max-w-[85%] md:max-w-[75%] flex flex-col {{ $isMe ? 'items-end' : 'items-start' }}">
-                                <div class="flex items-center gap-2 mb-1">
-                                    @if($this->activeRoom->type !== 'direct')
-                                        <span class="text-xs font-semibold text-base-content/80">{{ $msg->user?->name ?? 'Unknown' }}</span>
-                                    @endif
-                                    <span class="text-[10px] text-base-content/50">{{ $msg->created_at->format('h:i A') }}</span>
+                        @else
+                            @php $isMe = $msg->user_id === auth()->id(); @endphp
+                            <div class="flex gap-3 {{ $isMe ? 'flex-row-reverse' : '' }}">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                                    {{ $msg->user?->initials() ?? '?' }}
                                 </div>
-                                
-                                <div class="p-3.5 rounded-2xl text-sm {{ $isMe ? 'bg-primary text-primary-content rounded-tr-none' : 'bg-base-200 dark:bg-zinc-800 text-base-content rounded-tl-none' }}">
-                                    @if($msg->message)
-                                        <p class="whitespace-pre-wrap leading-relaxed">{{ $msg->message }}</p>
-                                    @endif
+                                <div class="max-w-[85%] md:max-w-[75%] flex flex-col {{ $isMe ? 'items-end' : 'items-start' }}">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        @if($this->activeRoom->type !== 'direct')
+                                            <span class="text-xs font-semibold text-base-content/80">{{ $msg->user?->name ?? 'Unknown' }}</span>
+                                        @endif
+                                        <span class="text-[10px] text-base-content/50">{{ $msg->created_at->format('h:i A') }}</span>
+                                    </div>
+                                    
+                                    <div class="p-3.5 rounded-2xl text-sm {{ $isMe ? 'bg-primary text-primary-content rounded-tr-none' : 'bg-base-200 dark:bg-zinc-800 text-base-content rounded-tl-none' }}">
+                                        @if($msg->message)
+                                            <p class="whitespace-pre-wrap leading-relaxed">{{ $msg->message }}</p>
+                                        @endif
 
-                                    <!-- Attachments -->
-                                    @if($msg->attachments->isNotEmpty())
-                                        <div class="flex flex-col gap-2 mt-2">
-                                            @foreach($msg->attachments as $att)
-                                                @if($att->file_type === 'image')
-                                                    <a href="{{ $att->url }}" target="_blank" class="block overflow-hidden rounded-lg border border-base-300 dark:border-zinc-700 max-w-xs hover:opacity-90 transition-opacity">
-                                                        <img src="{{ $att->url }}" alt="{{ $att->file_name }}" class="max-h-60 w-full object-cover" />
-                                                    </a>
-                                                @elseif($att->file_type === 'video')
-                                                    <div class="max-w-xs rounded-lg overflow-hidden border border-base-300 dark:border-zinc-700">
-                                                        <video controls class="w-full max-h-60 bg-black">
-                                                            <source src="{{ $att->url }}" type="{{ $att->mime_type }}">
-                                                            {{ __('Your browser does not support HTML video.') }}
-                                                        </video>
-                                                    </div>
-                                                @elseif($att->file_type === 'audio')
-                                                    <div class="my-1">
-                                                        <audio controls class="max-w-xs">
-                                                            <source src="{{ $att->url }}" type="{{ $att->mime_type }}">
-                                                        </audio>
-                                                    </div>
-                                                @else
-                                                    <a href="{{ $att->url }}" target="_blank" download="{{ $att->file_name }}" class="flex items-center gap-3 p-2.5 rounded-lg border border-base-300 dark:border-zinc-700 bg-base-100/50 dark:bg-zinc-900/50 hover:bg-base-200 transition-colors text-xs text-base-content">
-                                                        <x-icon name="o-document-arrow-down" class="w-6 h-6 text-primary shrink-0" />
-                                                        <div class="truncate">
-                                                            <div class="font-medium truncate">{{ $att->file_name }}</div>
-                                                            <div class="text-[10px] text-base-content/60">{{ $att->formatted_size }}</div>
+                                        <!-- Attachments -->
+                                        @if($msg->attachments->isNotEmpty())
+                                            <div class="flex flex-col gap-2 mt-2">
+                                                @foreach($msg->attachments as $att)
+                                                    @if($att->file_type === 'image')
+                                                        <a href="{{ $att->url }}" target="_blank" class="block overflow-hidden rounded-lg border border-base-300 dark:border-zinc-700 max-w-xs hover:opacity-90 transition-opacity">
+                                                            <img src="{{ $att->url }}" alt="{{ $att->file_name }}" class="max-h-60 w-full object-cover" />
+                                                        </a>
+                                                    @elseif($att->file_type === 'video')
+                                                        <div class="max-w-xs rounded-lg overflow-hidden border border-base-300 dark:border-zinc-700">
+                                                            <video controls class="w-full max-h-60 bg-black">
+                                                                <source src="{{ $att->url }}" type="{{ $att->mime_type }}">
+                                                                {{ __('Your browser does not support HTML video.') }}
+                                                            </video>
                                                         </div>
-                                                    </a>
-                                                @endif
-                                            @endforeach
-                                        </div>
-                                    @endif
+                                                    @elseif($att->file_type === 'audio')
+                                                        <div class="my-1">
+                                                            <audio controls class="max-w-xs">
+                                                                <source src="{{ $att->url }}" type="{{ $att->mime_type }}">
+                                                            </audio>
+                                                        </div>
+                                                    @else
+                                                        <a href="{{ $att->url }}" target="_blank" download="{{ $att->file_name }}" class="flex items-center gap-3 p-2.5 rounded-lg border border-base-300 dark:border-zinc-700 bg-base-100/50 dark:bg-zinc-900/50 hover:bg-base-200 transition-colors text-xs text-base-content">
+                                                            <x-icon name="o-document-arrow-down" class="w-6 h-6 text-primary shrink-0" />
+                                                            <div class="truncate">
+                                                                <div class="font-medium truncate">{{ $att->file_name }}</div>
+                                                                <div class="text-[10px] text-base-content/60">{{ $att->formatted_size }}</div>
+                                                            </div>
+                                                        </a>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
+                        @endif
+                    @empty
+                        <div class="h-full flex flex-col items-center justify-center text-center text-base-content/50 my-auto">
+                            <x-icon name="o-chat-bubble-bottom-center-text" class="w-12 h-12 mb-2 text-base-content/30" />
+                            <p class="font-medium">{{ __('No messages in this chat yet.') }}</p>
+                            <p class="text-xs">{{ __('Send a message below to kick off the conversation!') }}</p>
                         </div>
-                    @endif
-                @empty
-                    <div class="h-full flex flex-col items-center justify-center text-center text-base-content/50 my-auto">
-                        <x-icon name="o-chat-bubble-bottom-center-text" class="w-12 h-12 mb-2 text-base-content/30" />
-                        <p class="font-medium">{{ __('No messages in this chat yet.') }}</p>
-                        <p class="text-xs">{{ __('Send a message below to kick off the conversation!') }}</p>
-                    </div>
-                @endforelse
-            </div>
+                    @endforelse
+                </div>
+            @endisland
 
             <!-- Pending File Attachments Preview Row -->
             @if(!empty($attachments))
@@ -835,3 +866,4 @@ new #[Title('Chat & Team Communication')] class extends Component {
         </x-slot:actions>
     </x-modal>
 </div>
+

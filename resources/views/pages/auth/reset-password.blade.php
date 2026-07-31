@@ -5,7 +5,7 @@
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
-        <form method="POST" action="{{ route('password.update') }}" class="flex flex-col gap-6" autocomplete="off">
+        <x-form method="POST" action="{{ route('password.update') }}" class="flex flex-col gap-6" autocomplete="off">
             @csrf
             <!-- Token -->
             <input type="hidden" name="token" value="{{ request()->route('token') }}">
@@ -13,6 +13,7 @@
             <!-- Email Address -->
             <x-input
                 name="email"
+                error-field="email"
                 value="{{ request('email') }}"
                 label="{{ __('Email') }}"
                 type="email"
@@ -24,6 +25,7 @@
             <!-- Password -->
             <x-input
                 name="password"
+                error-field="password"
                 label="{{ __('Password') }}"
                 type="password"
                 required
@@ -35,6 +37,7 @@
             <!-- Confirm Password -->
             <x-input
                 name="password_confirmation"
+                error-field="password_confirmation"
                 label="{{ __('Confirm password') }}"
                 type="password"
                 required
@@ -43,11 +46,11 @@
                 icon="o-key"
             />
 
-            <div class="flex items-center justify-end">
+            <x-slot:actions>
                 <x-button type="submit" class="btn-primary w-full" data-test="reset-password-button">
                     {{ __('Reset password') }}
                 </x-button>
-            </div>
-        </form>
+            </x-slot:actions>
+        </x-form>
     </div>
 </x-layouts::auth>

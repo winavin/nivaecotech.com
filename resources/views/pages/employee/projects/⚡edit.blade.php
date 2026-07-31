@@ -113,6 +113,24 @@ new #[Title('Edit Solar Project')] class extends Component {
     {
         return User::orderBy('name')->get();
     }
+
+    #[Computed]
+    public function projectTypesOptions(): array
+    {
+        return array_map(fn ($k, $v) => ['id' => $k, 'name' => $v], array_keys(Project::TYPES), Project::TYPES);
+    }
+
+    #[Computed]
+    public function systemTypesOptions(): array
+    {
+        return array_map(fn ($k, $v) => ['id' => $k, 'name' => $v], array_keys(Project::SYSTEM_TYPES), Project::SYSTEM_TYPES);
+    }
+
+    #[Computed]
+    public function statusOptions(): array
+    {
+        return array_map(fn ($k, $v) => ['id' => $k, 'name' => $v], array_keys(Project::STATUSES), Project::STATUSES);
+    }
 }; ?>
 
 <div class="w-full space-y-6">
@@ -154,52 +172,28 @@ new #[Title('Edit Solar Project')] class extends Component {
 
     {{-- Edit Form --}}
     <x-card title="Project Details" subtitle="Edit all project fields below." class="border border-neutral-200 dark:border-neutral-700">
-        <div class="space-y-4">
+        <x-form wire:submit="saveProject">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <x-input label="Project Code" wire:model="code" placeholder="e.g. PRJ-CAP-2026-001" required hint="Unique identifier" />
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Project Type <span class="text-error">*</span></label>
-                    <select wire:model.live="type" class="select select-bordered w-full" required>
-                        @foreach(App\Models\Project::TYPES as $key => $label)
-                            <option value="{{ $key }}">{{ $label }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">System Type <span class="text-error">*</span></label>
-                    <select wire:model="system_type" class="select select-bordered w-full" required>
-                        @foreach(App\Models\Project::SYSTEM_TYPES as $key => $label)
-                            <option value="{{ $key }}">{{ $label }}</option>
-                        @endforeach
-                    </select>
-                </div>
+                <x-input label="Project Code" wire:model="code" placeholder="e.g. PRJ-CAP-2026-001" hint="Unique identifier" />
+                <x-select label="Project Type" wire:model.live="type" :options="$this->projectTypesOptions" />
+                <x-select label="System Type" wire:model="system_type" :options="$this->systemTypesOptions" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <x-input label="Project Title / Name" wire:model.live="name" placeholder="e.g. 5MW Ground Mounted Solar Park" required />
-                <x-input label="URL Slug" wire:model="slug" placeholder="e.g. 5mw-ground-mounted-solar-park" required />
+                <x-input label="Project Title / Name" wire:model.live="name" placeholder="e.g. 5MW Ground Mounted Solar Park" />
+                <x-input label="URL Slug" wire:model="slug" placeholder="e.g. 5mw-ground-mounted-solar-park" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <x-input label="Client / Customer Name" wire:model="client_name" placeholder="e.g. Tata Power Solar / Green Corp" required />
-                <x-input label="Location / City & State" wire:model="location" placeholder="e.g. Charanka, Gujarat" required />
-                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" placeholder="e.g. 5000 (for 5MWp)" required hint="1000 kWp = 1 MWp" />
+                <x-input label="Client / Customer Name" wire:model="client_name" placeholder="e.g. Tata Power Solar / Green Corp" />
+                <x-input label="Location / City & State" wire:model="location" placeholder="e.g. Charanka, Gujarat" />
+                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" placeholder="e.g. 5000 (for 5MWp)" hint="1000 kWp = 1 MWp" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <x-input label="Estimated Budget (₹)" type="number" step="0.01" wire:model="budget" placeholder="e.g. 250000000" />
                 <x-input label="Contract Value (₹)" type="number" step="0.01" wire:model="contract_value" placeholder="e.g. 280000000" />
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Status <span class="text-error">*</span></label>
-                    <select wire:model="status" class="select select-bordered w-full" required>
-                        @foreach(App\Models\Project::STATUSES as $key => $label)
-                            <option value="{{ $key }}">{{ $label }}</option>
-                        @endforeach
-                    </select>
-                </div>
+                <x-select label="Status" wire:model="status" :options="$this->statusOptions" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -208,32 +202,15 @@ new #[Title('Edit Solar Project')] class extends Component {
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium mb-1">Assigned Department</label>
-                    <select wire:model="department_id" class="select select-bordered w-full">
-                        <option value="">-- Select Department --</option>
-                        @foreach($this->departmentsList as $d)
-                            <option value="{{ $d->id }}">{{ $d->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Project Manager / Lead</label>
-                    <select wire:model="project_manager_id" class="select select-bordered w-full">
-                        <option value="">-- Select Manager --</option>
-                        @foreach($this->usersList as $u)
-                            <option value="{{ $u->id }}">{{ $u->name }} ({{ $u->email }})</option>
-                        @endforeach
-                    </select>
-                </div>
+                <x-select label="Assigned Department" wire:model="department_id" :options="$this->departmentsList" placeholder="-- Select Department --" />
+                <x-select label="Project Manager / Lead" wire:model="project_manager_id" :options="$this->usersList" placeholder="-- Select Manager --" />
             </div>
 
             <x-textarea label="Project Scope & Details" wire:model="description" placeholder="Technical specifications, contract scope notes, inverter/panel details..." rows="3" />
-        </div>
 
-        <x-slot:actions>
-            <x-button label="Save Changes" class="btn-primary" wire:click="saveProject" icon="o-check" />
-        </x-slot:actions>
+            <x-slot:actions>
+                <x-button label="Save Changes" class="btn-primary" type="submit" icon="o-check" spinner="saveProject" />
+            </x-slot:actions>
+        </x-form>
     </x-card>
 </div>

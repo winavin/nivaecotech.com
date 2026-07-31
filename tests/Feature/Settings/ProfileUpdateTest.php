@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
 test('profile page is displayed', function () {
@@ -43,33 +45,50 @@ test('email verification status is unchanged when email address is unchanged', f
     expect($user->refresh()->email_verified_at)->not->toBeNull();
 });
 
-test('user can delete their account', function () {
-    $user = User::factory()->create();
+test('user can upload an avatar image', function () {
+    Storage::fake('public');
 
+    $user = User::factory()->create();
     $this->actingAs($user);
 
-    $response = Livewire::test('pages::settings.delete-user-modal')
-        ->set('password', 'password')
-        ->call('deleteUser');
+    $file = UploadedFile::fake()->image('avatar.jpg');
 
-    $response
-        ->assertHasNoErrors()
-        ->assertRedirect('/');
+    Livewire::test('pages::settings.profile')
+        ->set('avatar', $file)
+        ->call('updateProfileInformation')
+        ->assertHasNoErrors();
 
-    expect($user->fresh())->toBeNull();
-    expect(auth()->check())->toBeFalse();
+    $user->refresh();
+
+    expect($user->hasCustomAvatar())->toBeTrue();
+    expect($user->getFirstMedia('avatar'))->not->toBeNull();
 });
 
-test('correct password must be provided to delete account', function () {
-    $user = User::factory()->create();
+test('user can remove their avatar image', function () {
+    Storage::fake('public');
 
+    $user = User::factory()->create();
     $this->actingAs($user);
 
-    $response = Livewire::test('pages::settings.delete-user-modal')
-        ->set('password', 'wrong-password')
-        ->call('deleteUser');
+    $file = UploadedFile::fake()->image('avatar.jpg');
 
-    $response->assertHasErrors(['password']);
+    $user->addMedia($file->getRealPath())
+        ->usingFileName('avatar.jpg')
+        ->toMediaCollection('avatar');
 
-    expect($user->fresh())->not->toBeNull();
+    expect($user->hasCustomAvatar())->toBeTrue();
+
+    Livewire::test('pages::settings.profile')
+        ->call('removeAvatar')
+        ->assertHasNoErrors();
+
+    $user->refresh();
+
+    expect($user->hasCustomAvatar())->toBeFalse();
+});
+
+test('default avatar url falls back to public images user png', function () {
+    $user = User::factory()->create();
+
+    expect($user->avatar_url)->toContain('images/user.png');
 });

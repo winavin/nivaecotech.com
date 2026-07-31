@@ -132,6 +132,17 @@ new #[Title('Create Pipeline')] class extends Component {
     {
         return Project::orderBy('name')->get();
     }
+
+    #[Computed]
+    public function pipelineTypesOptions(): array
+    {
+        $options = [];
+        foreach (Pipeline::TYPES as $key => $label) {
+            $options[] = ['id' => $key, 'name' => $label];
+        }
+
+        return $options;
+    }
 }; ?>
 
 <div class="w-full space-y-6">
@@ -145,28 +156,12 @@ new #[Title('Create Pipeline')] class extends Component {
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Main Pipeline Form Card -->
         <x-card title="Pipeline Details" subtitle="General settings and target department" class="lg:col-span-2 border border-neutral-200 dark:border-neutral-700">
-            <div class="space-y-4">
-                <x-input label="Pipeline Name" wire:model="name" placeholder="e.g. Utility Solar EPC Sales" required />
+            <x-form wire:submit="savePipeline">
+                <x-input label="Pipeline Name" wire:model="name" placeholder="e.g. Utility Solar EPC Sales" />
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium mb-1">Associated Department <span class="text-error">*</span></label>
-                        <select wire:model="department_id" class="select select-bordered w-full text-sm" required>
-                            <option value="">-- Select Department --</option>
-                            @foreach($this->departmentsList as $d)
-                                <option value="{{ $d->id }}">{{ $d->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium mb-1">Pipeline Type <span class="text-error">*</span></label>
-                        <select wire:model="type" class="select select-bordered w-full text-sm" required>
-                            @foreach(App\Models\Pipeline::TYPES as $key => $label)
-                                <option value="{{ $key }}">{{ $label }}</option>
-                            @endforeach
-                        </select>
-                    </div>
+                    <x-select label="Associated Department" wire:model="department_id" :options="$this->departmentsList" placeholder="-- Select Department --" />
+                    <x-select label="Pipeline Type" wire:model="type" :options="$this->pipelineTypesOptions" />
                 </div>
 
                 <div class="space-y-2">
@@ -202,11 +197,11 @@ new #[Title('Create Pipeline')] class extends Component {
                         <span class="font-medium">Active Pipeline</span>
                     </label>
                 </div>
-            </div>
 
-            <x-slot:actions>
-                <x-button label="Save & Create Pipeline" class="btn-primary" wire:click="savePipeline" icon="o-check" />
-            </x-slot:actions>
+                <x-slot:actions>
+                    <x-button label="Save & Create Pipeline" class="btn-primary" type="submit" icon="o-check" spinner="savePipeline" />
+                </x-slot:actions>
+            </x-form>
         </x-card>
 
         <!-- Initial Stages Builder Card -->

@@ -4,19 +4,25 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Mary\Traits\Toast;
 use Modules\Webmail\Models\EmailAccount;
-use Modules\Webmail\Models\EmailMessage;
 use Modules\Webmail\Services\EmailService;
 
-new #[Layout('layouts.app.sidebar')] #[Title('In-App Webmail')] class extends Component {
-    use WithFileUploads;
+new #[Layout('layouts.app.employee-sidebar-fullbleed')] #[Title('In-App Webmail')] class extends Component {
+    use Toast, WithFileUploads;
 
     public ?int $selectedAccountId = null;
-    public string $currentFolder = 'inbox'; // inbox, sent, starred, trash, drafts
+    public string $currentFolder = 'inbox'; // inbox, sent, trash
     public string $search = '';
 
-    public ?int $selectedMessageId = null;
-    public array $selectedMessageIds = [];
+    public int $perPage = 20;
+    public bool $hasMore = true;
+
+    public ?string $selectedMessageUid = null;
+    public array $cachedSingleMessage = [];
+
+    // Mobile: whether to show the sidebar or the reading pane
+    public bool $showMobileSidebar = true;
 
     // Compose Modal
     public bool $composeModal = false;
@@ -28,9 +34,6 @@ new #[Layout('layouts.app.sidebar')] #[Title('In-App Webmail')] class extends Co
     public string $composeBody = '';
     public bool $showCcBcc = false;
     public array $attachments = [];
-
-    public bool $isSyncing = false;
-    public string $syncMessage = '';
 
     public function mount(): void
     {
@@ -46,47 +49,48 @@ new #[Layout('layouts.app.sidebar')] #[Title('In-App Webmail')] class extends Co
     public function setFolder(string $folder): void
     {
         $this->currentFolder = $folder;
-        $this->selectedMessageId = null;
-        $this->selectedMessageIds = [];
+        $this->perPage = 20;
+        $this->hasMore = true;
+        $this->selectedMessageUid = null;
+        $this->cachedSingleMessage = [];
+        $this->showMobileSidebar = true;
     }
 
-    public function selectMessage(int $id): void
+    public function loadMore(): void
     {
-        $this->selectedMessageId = $id;
-        $message = EmailMessage::find($id);
-        if ($message && !$message->is_read) {
-            $message->update(['is_read' => true]);
+        if ($this->hasMore) {
+            $this->perPage += 20;
         }
     }
 
-    public function toggleStar(int $id): void
+    public function selectMessage(string $uid, EmailService $emailService): void
     {
-        $message = EmailMessage::find($id);
-        if ($message) {
-            $message->update(['is_starred' => !$message->is_starred]);
+        $this->selectedMessageUid = $uid;
+        $this->showMobileSidebar = false;
+        $account = $this->getSelectedAccount();
+        if ($account) {
+            $this->cachedSingleMessage = $emailService->fetchSingleEmail($account, $uid, $this->currentFolder) ?? [];
         }
     }
 
     public function syncMail(EmailService $emailService): void
     {
-        $account = EmailAccount::where('user_id', auth()->id())
-            ->when($this->selectedAccountId, fn($q) => $q->where('id', $this->selectedAccountId))
-            ->first();
+        $account = $this->getSelectedAccount();
 
         if (!$account) {
-            session()->flash('error', 'Please add or select an email account first.');
+            $this->error('Please add or select an email account first.');
             return;
         }
 
         try {
-            $count = $emailService->fetchEmails($account);
-            session()->flash('success', "Mail sync completed. {$count} new messages fetched.");
+            $messages = $emailService->fetchEmails($account, $this->currentFolder, $this->perPage);
+            $this->success("Mail sync completed. Loaded " . count($messages) . " messages.");
         } catch (\Exception $e) {
-            session()->flash('error', "Mail sync error: " . $e->getMessage());
+            $this->error("Mail sync error: " . $e->getMessage());
         }
     }
 
-    public function openComposeModal(?int $replyToMessageId = null, string $type = 'compose'): void
+    public function openComposeModal(?string $replyToUid = null, string $type = 'compose', EmailService $emailService = null): void
     {
         $this->reset(['composeTo', 'composeCc', 'composeBcc', 'composeSubject', 'composeBody', 'showCcBcc', 'attachments']);
 
@@ -95,21 +99,24 @@ new #[Layout('layouts.app.sidebar')] #[Title('In-App Webmail')] class extends Co
             if ($acc) {
                 $this->composeAccountId = $acc->id;
             } else {
-                session()->flash('error', 'Please configure an email account in settings before composing.');
+                $this->error('Please configure an email account in settings before composing.');
                 return;
             }
         }
 
-        if ($replyToMessageId) {
-            $msg = EmailMessage::find($replyToMessageId);
-            if ($msg) {
-                if ($type === 'reply') {
-                    $this->composeTo = $msg->from_email;
-                    $this->composeSubject = str_starts_with($msg->subject ?? '', 'Re:') ? $msg->subject : 'Re: ' . $msg->subject;
-                    $this->composeBody = "\n\n--- On " . ($msg->date ? $msg->date->format('Y-m-d H:i') : '') . ", " . $msg->from_name . " wrote:\n> " . str_replace("\n", "\n> ", $msg->body_plain ?? '');
-                } elseif ($type === 'forward') {
-                    $this->composeSubject = str_starts_with($msg->subject ?? '', 'Fwd:') ? $msg->subject : 'Fwd: ' . $msg->subject;
-                    $this->composeBody = "\n\n--- Forwarded Message ---\nFrom: " . $msg->from_name . " <" . $msg->from_email . ">\nSubject: " . $msg->subject . "\n\n" . ($msg->body_plain ?? '');
+        if ($replyToUid && $emailService) {
+            $account = $this->getSelectedAccount();
+            if ($account) {
+                $msg = $emailService->fetchSingleEmail($account, $replyToUid, $this->currentFolder);
+                if ($msg) {
+                    if ($type === 'reply') {
+                        $this->composeTo = $msg['from_email'] ?? '';
+                        $this->composeSubject = str_starts_with($msg['subject'] ?? '', 'Re:') ? $msg['subject'] : 'Re: ' . ($msg['subject'] ?? '');
+                        $this->composeBody = "\n\n--- On " . ($msg['date'] ?? '') . ", " . ($msg['from_name'] ?? '') . " wrote:\n> " . str_replace("\n", "\n> ", $msg['body_plain'] ?? '');
+                    } elseif ($type === 'forward') {
+                        $this->composeSubject = str_starts_with($msg['subject'] ?? '', 'Fwd:') ? $msg['subject'] : 'Fwd: ' . ($msg['subject'] ?? '');
+                        $this->composeBody = "\n\n--- Forwarded Message ---\nFrom: " . ($msg['from_name'] ?? '') . " <" . ($msg['from_email'] ?? '') . ">\nSubject: " . ($msg['subject'] ?? '') . "\n\n" . ($msg['body_plain'] ?? '');
+                    }
                 }
             }
         }
@@ -139,285 +146,413 @@ new #[Layout('layouts.app.sidebar')] #[Title('In-App Webmail')] class extends Co
             ], $this->attachments);
 
             $this->composeModal = false;
-            session()->flash('success', 'Email sent successfully via ' . $account->email);
+            $this->success('Email sent successfully via ' . $account->email);
         } catch (\Exception $e) {
-            session()->flash('error', 'Failed to send email: ' . $e->getMessage());
+            $this->error('Failed to send email: ' . $e->getMessage());
         }
     }
 
-    public function moveToFolder(string $folder, ?int $id = null): void
+    private function getSelectedAccount(): ?EmailAccount
     {
-        $ids = $id ? [$id] : $this->selectedMessageIds;
-        if (!empty($ids)) {
-            EmailMessage::whereIn('id', $ids)->update(['folder' => $folder]);
-            $this->selectedMessageIds = [];
-            if ($id === $this->selectedMessageId) {
-                $this->selectedMessageId = null;
-            }
-        }
+        return EmailAccount::where('user_id', auth()->id())
+            ->when($this->selectedAccountId, fn($q) => $q->where('id', $this->selectedAccountId))
+            ->first();
     }
 
-    public function deletePermanently(?int $id = null): void
-    {
-        $ids = $id ? [$id] : $this->selectedMessageIds;
-        if (!empty($ids)) {
-            EmailMessage::whereIn('id', $ids)->delete();
-            $this->selectedMessageIds = [];
-            if ($id === $this->selectedMessageId) {
-                $this->selectedMessageId = null;
-            }
-        }
-    }
-
-    public function with(): array
+    public function with(EmailService $emailService): array
     {
         $accounts = EmailAccount::where('user_id', auth()->id())->get();
+        $account = $this->getSelectedAccount();
 
-        $messagesQuery = EmailMessage::whereHas('account', function ($q) {
-            $q->where('user_id', auth()->id());
-        })
-        ->when($this->selectedAccountId, fn($q) => $q->where('email_account_id', $this->selectedAccountId));
-
-        if ($this->currentFolder === 'starred') {
-            $messagesQuery->where('is_starred', true);
-        } else {
-            $messagesQuery->where('folder', $this->currentFolder);
+        $messages = [];
+        if ($account) {
+            try {
+                $messages = $emailService->fetchEmails($account, $this->currentFolder, $this->perPage);
+            } catch (\Exception $e) {
+                $messages = [];
+            }
         }
 
-        if ($this->search) {
-            $messagesQuery->where(function ($q) {
-                $q->where('subject', 'like', '%' . $this->search . '%')
-                  ->orWhere('from_name', 'like', '%' . $this->search . '%')
-                  ->orWhere('from_email', 'like', '%' . $this->search . '%')
-                  ->orWhere('body_plain', 'like', '%' . $this->search . '%');
+        $this->hasMore = count($messages) >= $this->perPage;
+
+        if ($this->search && !empty($messages)) {
+            $messages = array_filter($messages, function ($msg) {
+                $query = strtolower($this->search);
+                return str_contains(strtolower($msg['subject'] ?? ''), $query) ||
+                       str_contains(strtolower($msg['from_name'] ?? ''), $query) ||
+                       str_contains(strtolower($msg['from_email'] ?? ''), $query) ||
+                       str_contains(strtolower($msg['to_display'] ?? ''), $query);
             });
         }
 
-        $messages = $messagesQuery->orderBy('date', 'desc')->get();
-        $selectedMessage = $this->selectedMessageId ? EmailMessage::with('attachments')->find($this->selectedMessageId) : null;
+        $selectedMessage = null;
+        if ($this->selectedMessageUid && !empty($this->cachedSingleMessage)) {
+            $selectedMessage = $this->cachedSingleMessage;
+        }
 
-        $unreadCount = EmailMessage::whereHas('account', fn($q) => $q->where('user_id', auth()->id()))
-            ->where('folder', 'inbox')
-            ->where('is_read', false)
-            ->count();
+        $unreadCount = count(array_filter($messages, fn($m) => !($m['is_read'] ?? true)));
+
+        $groupedMessages = [];
+        $today = date('Y-m-d');
+        $yesterday = date('Y-m-d', strtotime('-1 day'));
+
+        foreach (array_values($messages) as $msg) {
+            $timestamp = !empty($msg['date']) ? strtotime($msg['date']) : time();
+            $msgDate = date('Y-m-d', $timestamp);
+
+            if ($msgDate === $today) {
+                $groupLabel = __('Today');
+            } elseif ($msgDate === $yesterday) {
+                $groupLabel = __('Yesterday');
+            } else {
+                $groupLabel = date('M j, Y', $timestamp);
+            }
+
+            $groupedMessages[$groupLabel][] = $msg;
+        }
 
         return [
             'accounts' => $accounts,
-            'messages' => $messages,
+            'messages' => array_values($messages),
+            'groupedMessages' => $groupedMessages,
             'selectedMessage' => $selectedMessage,
             'unreadCount' => $unreadCount,
         ];
     }
 }; ?>
 
-<div class="h-[calc(100vh-5rem)] flex flex-col p-4 space-y-4">
-    {{-- Header Bar --}}
-    <div class="flex flex-wrap items-center justify-between gap-3 bg-base-100 dark:bg-zinc-800 p-4 rounded-xl border border-base-200 dark:border-zinc-700 shadow-sm">
-        <div class="flex items-center gap-3">
-            <x-icon name="o-envelope" class="w-8 h-8 text-primary" />
-            <div>
-                <h1 class="text-xl font-bold leading-tight">In-App Webmail</h1>
-                <p class="text-xs text-zinc-500">Operate custom SMTP & IMAP/POP3 emails directly inside your app</p>
+<div class="h-full flex bg-base-100 dark:bg-zinc-900 overflow-hidden" wire:loading.class="cursor-wait" wire:target="selectMessage, syncMail, setFolder, loadMore" x-data="{ mobileSidebar: @entangle('showMobileSidebar') }">
+    <!-- Left Sidebar: Mail Folders & Messages List -->
+    <div
+        class="bg-base-100 dark:bg-zinc-900 border-e border-base-200 dark:border-zinc-800 p-4 flex flex-col gap-3 shrink-0 overflow-y-auto overflow-x-hidden md:w-72 lg:w-80"
+        :class="mobileSidebar ? 'flex w-full' : 'hidden md:flex md:w-72 lg:w-80'"
+    >
+        <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold text-base-content flex items-center gap-2">
+                <x-icon name="o-envelope" class="w-6 h-6 text-primary" />
+                <span>{{ __('Webmail') }}</span>
+            </h2>
+            <div class="flex gap-1">
+                <button 
+                    wire:click="syncMail" 
+                    wire:loading.attr="disabled"
+                    wire:target="syncMail, setFolder, loadMore, selectedAccountId"
+                    class="btn btn-ghost btn-sm text-primary btn-square cursor-pointer"
+                    title="{{ __('Sync Mail') }}"
+                >
+                    <x-icon name="o-arrow-path" class="w-4 h-4" wire:loading.class="animate-spin" wire:target="syncMail, setFolder, loadMore, selectedAccountId" />
+                </button>
+                <x-button icon="o-cog-6-tooth" class="btn-ghost btn-sm text-primary cursor-pointer" tooltip="{{ __('Accounts') }}" link="{{ route('emails.settings') }}" wire:navigate />
+                <x-button icon="o-pencil-square" class="btn-ghost btn-sm text-primary cursor-pointer" tooltip="{{ __('Compose Email') }}" wire:click="openComposeModal" />
             </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-            @if ($accounts->isNotEmpty())
-                <select wire:model.live="selectedAccountId" class="select select-sm select-bordered">
-                    <option value="">All Accounts</option>
+        <x-input placeholder="{{ __('Search emails...') }}" icon="o-magnifying-glass" wire:model.live.debounce.300ms="search" clearable class="input-sm" />
+
+        <!-- Folder Toggle Tabs -->
+        <div class="flex p-1 bg-base-200 dark:bg-zinc-800 rounded-lg text-xs font-medium shrink-0">
+            <button 
+                wire:click="setFolder('inbox')" 
+                class="flex-1 py-1.5 px-2 rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer {{ $currentFolder === 'inbox' ? 'bg-base-100 dark:bg-zinc-700 text-primary font-bold shadow-xs' : 'text-base-content/60 hover:text-base-content' }}">
+                <x-icon name="o-inbox" class="w-3.5 h-3.5" />
+                <span>{{ __('Inbox') }}</span>
+                @if ($unreadCount > 0)
+                    <span class="badge badge-xs {{ $currentFolder === 'inbox' ? 'badge-primary' : 'badge-ghost' }}">{{ $unreadCount }}</span>
+                @endif
+            </button>
+            <button 
+                wire:click="setFolder('sent')" 
+                class="flex-1 py-1.5 px-2 rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer {{ $currentFolder === 'sent' ? 'bg-base-100 dark:bg-zinc-700 text-primary font-bold shadow-xs' : 'text-base-content/60 hover:text-base-content' }}">
+                <x-icon name="o-paper-airplane" class="w-3.5 h-3.5" />
+                <span>{{ __('Sent') }}</span>
+            </button>
+            <button 
+                wire:click="setFolder('trash')" 
+                class="flex-1 py-1.5 px-2 rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer {{ $currentFolder === 'trash' ? 'bg-base-100 dark:bg-zinc-700 text-primary font-bold shadow-xs' : 'text-base-content/60 hover:text-base-content' }}">
+                <x-icon name="o-trash" class="w-3.5 h-3.5" />
+                <span>{{ __('Trash') }}</span>
+            </button>
+        </div>
+
+        @if ($accounts->isNotEmpty())
+            <div class="px-0.5">
+                <select wire:model.live="selectedAccountId" class="select select-xs select-bordered w-full text-xs bg-base-100 dark:bg-zinc-900 border-base-200 dark:border-zinc-800 text-base-content/80 rounded-lg cursor-pointer">
+                    <option value="">{{ __('All Email Accounts') }}</option>
                     @foreach ($accounts as $acc)
                         <option value="{{ $acc->id }}">{{ $acc->name }} ({{ $acc->email }})</option>
                     @endforeach
                 </select>
-            @endif
+            </div>
+        @endif
 
-            <x-button label="Sync Mail" icon="o-arrow-path" wire:click="syncMail" class="btn-ghost btn-sm text-info" wire:loading.attr="disabled" />
-            <x-button label="Account Settings" icon="o-cog-6-tooth" link="{{ route('emails.settings') }}" wire:navigate class="btn-ghost btn-sm" />
-            <x-button label="Compose Email" icon="o-paper-airplane" wire:click="openComposeModal" class="btn-primary btn-sm" />
+        <!-- Message List -->
+        <div 
+            @scroll.passive.debounce.150ms="if ($el.scrollTop + $el.clientHeight >= $el.scrollHeight - 60 && $wire.hasMore) { $wire.loadMore() }"
+            class="flex-1 overflow-y-auto flex flex-col gap-1 pr-0.5"
+        >
+            @forelse ($groupedMessages as $dateLabel => $msgs)
+                <div class="px-1.5 py-1 mt-2 mb-0.5 text-[10px] font-bold tracking-wider text-base-content/50 uppercase flex items-center gap-2">
+                    <span>{{ $dateLabel }}</span>
+                    <div class="h-px flex-1 bg-base-200 dark:bg-zinc-800"></div>
+                </div>
+                @foreach ($msgs as $msg)
+                    <button 
+                        wire:key="email-msg-{{ $msg['uid'] }}"
+                        wire:click="selectMessage('{{ $msg['uid'] }}')" 
+                        @click="mobileSidebar = false"
+                        wire:loading.class="cursor-wait opacity-60"
+                        wire:target="selectMessage('{{ $msg['uid'] }}')"
+                        class="w-full min-w-0 text-left p-2.5 rounded-xl transition-all flex items-center gap-3 border border-transparent cursor-pointer {{ $selectedMessageUid === $msg['uid'] ? 'bg-primary text-primary-content shadow-sm' : 'hover:bg-base-200 dark:hover:bg-zinc-800/80 text-base-content' }}">
+                        
+                        <div class="p-2 rounded-lg shrink-0 {{ $selectedMessageUid === $msg['uid'] ? 'bg-primary-content/20 text-primary-content' : 'bg-base-200 dark:bg-zinc-800 text-base-content' }}">
+                            <x-icon name="o-envelope" class="w-4 h-4 {{ !($msg['is_read'] ?? true) ? 'text-primary font-bold' : 'opacity-70' }}" />
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-1 mb-0.5">
+                                <span class="font-bold text-xs truncate {{ !($msg['is_read'] ?? true) ? '' : 'opacity-90' }}">
+                                    @if ($currentFolder === 'sent')
+                                        To: {{ $msg['to_name'] ?? ($msg['to_display'] ?? ($msg['to'][0] ?? '')) }}
+                                    @else
+                                        {{ $msg['from_name'] ?: $msg['from_email'] }}
+                                    @endif
+                                </span>
+                                <span class="text-[10px] shrink-0 opacity-70 flex items-center gap-1">
+                                    @if (!empty($msg['has_attachments']))
+                                        <x-icon name="o-paper-clip" class="w-3 h-3" />
+                                    @endif
+                                    <span>{{ date('H:i', strtotime($msg['date'] ?? 'now')) }}</span>
+                                </span>
+                            </div>
+                            <div class="text-[11px] truncate opacity-80 font-medium">
+                                {{ $msg['subject'] ?: __('(No Subject)') }}
+                            </div>
+                        </div>
+                    </button>
+                @endforeach
+            @empty
+                <div class="text-xs text-base-content/50 px-3 py-6 text-center italic flex flex-col items-center justify-center gap-2">
+                    <x-icon name="o-inbox" class="w-8 h-8 opacity-30" />
+                    <span>{{ __('No messages found in ') . $currentFolder }}</span>
+                </div>
+            @endforelse
+
+            <div wire:loading wire:target="loadMore" class="py-3 text-center text-xs text-primary flex items-center justify-center gap-2">
+                <x-icon name="o-arrow-path" class="w-4 h-4 animate-spin text-primary" />
+                <span>{{ __('Loading older emails...') }}</span>
+            </div>
         </div>
     </div>
 
-    @if (session()->has('success'))
-        <div class="alert alert-success py-2 text-xs shadow-sm">
-            <span>{{ session('success') }}</span>
-        </div>
-    @endif
-    @if (session()->has('error'))
-        <div class="alert alert-error py-2 text-xs shadow-sm">
-            <span>{{ session('error') }}</span>
-        </div>
-    @endif
-
-    {{-- Main Mail Grid Layout --}}
-    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-hidden">
-        {{-- Sidebar Folders --}}
-        <div class="lg:col-span-2 bg-base-100 dark:bg-zinc-800 rounded-xl p-3 border border-base-200 dark:border-zinc-700 flex flex-col justify-between">
-            <div class="space-y-1">
-                <button wire:click="setFolder('inbox')" class="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg transition {{ $currentFolder === 'inbox' ? 'bg-primary text-primary-content' : 'hover:bg-base-200 dark:hover:bg-zinc-700' }}">
-                    <span class="flex items-center gap-2">
-                        <x-icon name="o-inbox" class="w-4 h-4" /> Inbox
-                    </span>
-                    @if ($unreadCount > 0)
-                        <span class="badge badge-sm {{ $currentFolder === 'inbox' ? 'badge-neutral' : 'badge-primary' }}">{{ $unreadCount }}</span>
-                    @endif
-                </button>
-
-                <button wire:click="setFolder('starred')" class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition {{ $currentFolder === 'starred' ? 'bg-primary text-primary-content' : 'hover:bg-base-200 dark:hover:bg-zinc-700' }}">
-                    <x-icon name="o-star" class="w-4 h-4" /> Starred
-                </button>
-
-                <button wire:click="setFolder('sent')" class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition {{ $currentFolder === 'sent' ? 'bg-primary text-primary-content' : 'hover:bg-base-200 dark:hover:bg-zinc-700' }}">
-                    <x-icon name="o-paper-airplane" class="w-4 h-4" /> Sent
-                </button>
-
-                <button wire:click="setFolder('trash')" class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition {{ $currentFolder === 'trash' ? 'bg-primary text-primary-content' : 'hover:bg-base-200 dark:hover:bg-zinc-700' }}">
-                    <x-icon name="o-trash" class="w-4 h-4" /> Trash
-                </button>
-            </div>
-
-            <div class="pt-4 border-t border-base-200 dark:border-zinc-700 text-center">
-                <span class="text-[10px] uppercase font-bold text-zinc-400">Non-Native Webmail Client</span>
-            </div>
+    <!-- Right Pane: Email Reading Pane -->
+    <div
+        class="flex-1 bg-base-100 dark:bg-zinc-900 flex-col overflow-hidden min-w-0"
+        :class="mobileSidebar ? 'hidden md:flex' : 'flex'"
+        wire:loading.class="cursor-wait"
+        wire:target="selectMessage"
+    >
+        <!-- Fetching Indicator -->
+        <div wire:loading.flex wire:target="selectMessage" class="h-full flex flex-col items-center justify-center text-center text-base-content/60 my-auto p-6">
+            <x-icon name="o-arrow-path" class="w-10 h-10 mb-3 text-primary animate-spin" />
+            <p class="font-medium text-sm text-base-content/80">{{ __('Fetching email contents...') }}</p>
+            <p class="text-xs text-base-content/50 mt-1">{{ __('Please wait a moment...') }}</p>
         </div>
 
-        {{-- Email List Column --}}
-        <div class="lg:col-span-4 bg-base-100 dark:bg-zinc-800 rounded-xl p-3 border border-base-200 dark:border-zinc-700 flex flex-col h-full overflow-hidden">
-            {{-- Search Bar --}}
-            <div class="mb-3">
-                <x-input wire:model.live.debounce.300ms="search" placeholder="Search emails..." icon="o-magnifying-glass" class="input-sm w-full" />
-            </div>
-
-            {{-- Message List --}}
-            <div class="flex-1 overflow-y-auto space-y-2 pr-1">
-                @forelse ($messages as $msg)
-                    <div wire:click="selectMessage({{ $msg->id }})" 
-                        class="p-3 rounded-lg border transition cursor-pointer {{ $selectedMessageId === $msg->id ? 'border-primary bg-primary/5 dark:bg-primary/10' : 'border-base-200 dark:border-zinc-700 hover:bg-base-200/50 dark:hover:bg-zinc-700/50' }} {{ !$msg->is_read ? 'font-bold bg-base-200/30' : 'opacity-80' }}">
-                        <div class="flex items-center justify-between text-xs mb-1">
-                            <span class="truncate max-w-[160px]">{{ $msg->from_name ?: $msg->from_email }}</span>
-                            <div class="flex items-center gap-1 text-[11px] text-zinc-400">
-                                @if ($msg->has_attachments)
-                                    <x-icon name="o-paper-clip" class="w-3 h-3" />
-                                @endif
-                                <span>{{ $msg->date ? $msg->date->format('M d') : '' }}</span>
-                            </div>
-                        </div>
-                        <h4 class="text-sm truncate mb-1">{{ $msg->subject ?: '(No Subject)' }}</h4>
-                        <p class="text-xs text-zinc-500 line-clamp-1 font-normal">{{ Str::limit(strip_tags($msg->body_plain ?: $msg->body_html), 70) }}</p>
-                        
-                        <div class="flex items-center justify-between mt-2 pt-1 border-t border-base-200/50 dark:border-zinc-700/50">
-                            <button type="button" wire:click.stop="toggleStar({{ $msg->id }})" class="text-xs hover:scale-110 transition">
-                                <x-icon name="o-star" class="w-4 h-4 {{ $msg->is_starred ? 'text-amber-400 fill-amber-400' : 'text-zinc-400' }}" />
-                            </button>
-                            <span class="text-[10px] text-zinc-400 uppercase font-mono">{{ $msg->folder }}</span>
-                        </div>
-                    </div>
-                @empty
-                    <div class="text-center py-12 text-zinc-400">
-                        <x-icon name="o-inbox" class="w-10 h-10 mx-auto mb-2 opacity-30" />
-                        <p class="text-sm">No messages found in {{ $currentFolder }}</p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-
-        {{-- Reading Pane --}}
-        <div class="lg:col-span-6 bg-base-100 dark:bg-zinc-800 rounded-xl p-4 border border-base-200 dark:border-zinc-700 flex flex-col h-full overflow-hidden">
+        <div wire:loading.remove wire:target="selectMessage" class="h-full flex flex-col min-w-0">
             @if ($selectedMessage)
-                <div class="flex items-center justify-between pb-3 border-b border-base-200 dark:border-zinc-700 mb-4">
-                    <div class="flex items-center gap-2">
-                        <x-button icon="o-arrow-uturn-left" label="Reply" wire:click="openComposeModal({{ $selectedMessage->id }}, 'reply')" class="btn-ghost btn-xs" />
-                        <x-button icon="o-arrow-right" label="Forward" wire:click="openComposeModal({{ $selectedMessage->id }}, 'forward')" class="btn-ghost btn-xs" />
+                <!-- Mail Header -->
+                <div class="px-4 py-3 md:px-6 md:py-4 border-b border-base-200 dark:border-zinc-800 flex items-center justify-between bg-base-200/30 dark:bg-zinc-900/50">
+                    <div class="flex items-center gap-2 md:gap-3 min-w-0">
+                        <button
+                            class="md:hidden btn btn-ghost btn-sm btn-circle shrink-0 text-base-content hover:bg-base-300 dark:hover:bg-zinc-800 cursor-pointer"
+                            @click="mobileSidebar = true"
+                            aria-label="{{ __('Back to email list') }}"
+                            title="{{ __('Back to email list') }}"
+                        >
+                            <x-icon name="o-arrow-left" class="w-5 h-5 text-primary" />
+                        </button>
+                        <div class="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
+                            <x-icon name="o-envelope-open" class="w-6 h-6" />
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-bold text-sm md:text-lg text-base-content flex items-center gap-1 md:gap-2 truncate">
+                                <span class="truncate">{{ $selectedMessage['subject'] ?? __('(No Subject)') }}</span>
+                                <span class="badge badge-sm badge-outline uppercase text-[10px] shrink-0">{{ $currentFolder }}</span>
+                            </h3>
+                            <p class="text-xs text-base-content/60 truncate flex items-center gap-2">
+                                @if ($currentFolder === 'sent')
+                                    <span><strong class="text-base-content/80">{{ __('To:') }}</strong> {{ $selectedMessage['to_display'] ?? implode(', ', $selectedMessage['to'] ?? []) }}</span>
+                                @else
+                                    <span><strong class="text-base-content/80">{{ __('From:') }}</strong> {{ $selectedMessage['from_name'] ?? '' }} &lt;{{ $selectedMessage['from_email'] ?? '' }}&gt;</span>
+                                @endif
+                                <span class="hidden sm:inline">•</span>
+                                <span class="hidden sm:inline">{{ !empty($selectedMessage['date']) ? date('M j, Y H:i', strtotime($selectedMessage['date'])) : '' }}</span>
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-1">
-                        @if ($selectedMessage->folder !== 'trash')
-                            <x-button icon="o-trash" wire:click="moveToFolder('trash', {{ $selectedMessage->id }})" tooltip="Move to Trash" class="btn-ghost btn-xs text-error" />
+
+                    <div class="flex items-center gap-1 md:gap-2 shrink-0">
+                        <x-button icon="o-arrow-uturn-left" label="{{ __('Reply') }}" wire:click="openComposeModal('{{ $selectedMessage['uid'] }}', 'reply')" class="btn-ghost btn-sm text-xs cursor-pointer" />
+                        <x-button icon="o-arrow-right" label="{{ __('Forward') }}" wire:click="openComposeModal('{{ $selectedMessage['uid'] }}', 'forward')" class="btn-ghost btn-sm text-xs cursor-pointer" />
+                    </div>
+                </div>
+
+                <!-- Email Details & Body Frame -->
+                <div class="flex-1 p-3 md:p-6 overflow-y-auto space-y-3 md:space-y-4 bg-base-100/50 dark:bg-zinc-950/20">
+                    <div class="px-4 py-2.5 rounded-xl bg-base-200/50 dark:bg-zinc-800/50 border border-base-200 dark:border-zinc-800 text-xs flex flex-wrap items-center justify-between gap-2 text-base-content/70">
+                        <div>
+                            <span class="font-semibold text-base-content">{{ __('To:') }}</span> {{ implode(', ', $selectedMessage['to'] ?? []) }}
+                        </div>
+                        <div class="text-[11px] opacity-70">
+                            {{ $selectedMessage['date'] ?? '' }}
+                        </div>
+                    </div>
+
+                    <!-- Primary Email Content -->
+                    <div class="p-4 md:p-6 rounded-2xl bg-base-100 dark:bg-zinc-900 border border-base-200 dark:border-zinc-800 shadow-xs text-base-content text-sm leading-relaxed overflow-x-auto shrink-0">
+                        @if (!empty($selectedMessage['body_html']))
+                            <iframe
+                                srcdoc="{{ $selectedMessage['body_html'] }}"
+                                class="w-full border-0 min-h-[250px] rounded-xl bg-transparent"
+                                x-data
+                                x-init="$el.onload = () => {
+                                    try {
+                                        const doc = $el.contentDocument || $el.contentWindow.document;
+                                        const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+                                            || document.documentElement.classList.contains('dark')
+                                            || window.matchMedia('(prefers-color-scheme: dark)').matches;
+                                        if (isDark && doc.body) doc.body.classList.add('dark-mode');
+                                        const resize = () => {
+                                            if (doc && doc.body) {
+                                                const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight, 250);
+                                                $el.style.height = (h + 30) + 'px';
+                                            }
+                                        };
+                                        resize();
+                                        setTimeout(resize, 300);
+                                        setTimeout(resize, 1000);
+                                        if ($el.contentWindow.ResizeObserver && doc.body) {
+                                            new $el.contentWindow.ResizeObserver(resize).observe(doc.body);
+                                        }
+                                    } catch(e) {}
+                                }"
+                            ></iframe>
                         @else
-                            <x-button icon="o-arrow-path-left" wire:click="moveToFolder('inbox', {{ $selectedMessage->id }})" tooltip="Restore to Inbox" class="btn-ghost btn-xs text-success" />
-                            <x-button icon="o-trash" wire:click="deletePermanently({{ $selectedMessage->id }})" wire:confirm="Permanently delete message?" tooltip="Delete Forever" class="btn-ghost btn-xs text-error" />
+                            <div class="whitespace-pre-wrap font-sans text-sm text-base-content/90 leading-normal select-text">
+                                {!! e($selectedMessage['body_plain'] ?? '') !!}
+                            </div>
                         @endif
                     </div>
-                </div>
 
-                <div class="space-y-3 mb-4">
-                    <h2 class="text-lg font-bold">{{ $selectedMessage->subject ?: '(No Subject)' }}</h2>
-                    <div class="flex items-center justify-between bg-base-200/50 dark:bg-zinc-900 p-3 rounded-lg text-xs">
-                        <div>
-                            <p><span class="font-bold">From:</span> {{ $selectedMessage->from_name }} &lt;{{ $selectedMessage->from_email }}&gt;</p>
-                            <p><span class="font-bold">To:</span> {{ implode(', ', $selectedMessage->to ?? []) }}</p>
-                        </div>
-                        <span class="text-zinc-400">{{ $selectedMessage->date ? $selectedMessage->date->format('M d, Y H:i A') : '' }}</span>
-                    </div>
-                </div>
+                    <!-- Quoted Trail / Email Thread History -->
+                    @if (!empty($selectedMessage['trail']))
+                        <div class="mt-6 space-y-4">
+                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-base-content/50">
+                                <x-icon name="o-clock" class="w-4 h-4 text-primary" />
+                                <span>{{ __('Email History & Thread') }} ({{ count($selectedMessage['trail']) }})</span>
+                                <div class="h-px flex-1 bg-base-200 dark:bg-zinc-800"></div>
+                            </div>
 
-                @if ($selectedMessage->attachments->isNotEmpty())
-                    <div class="p-3 bg-base-200/30 rounded-lg mb-4 space-y-2">
-                        <span class="text-xs font-bold flex items-center gap-1">
-                            <x-icon name="o-paper-clip" class="w-3.5 h-3.5" /> Attachments ({{ $selectedMessage->attachments->count() }})
-                        </span>
-                        <div class="flex flex-wrap gap-2">
-                            @foreach ($selectedMessage->attachments as $att)
-                                <a href="{{ Storage::disk('public')->url($att->file_path) }}" target="_blank" download class="btn btn-xs btn-outline gap-1">
-                                    <x-icon name="o-arrow-down-tray" class="w-3 h-3" /> {{ $att->filename }}
-                                </a>
+                            @foreach ($selectedMessage['trail'] as $index => $trailItem)
+                                <div class="rounded-2xl border border-base-200 dark:border-zinc-800 bg-base-100 dark:bg-zinc-900 shadow-xs overflow-hidden">
+                                    <div class="px-4 py-3 border-b border-base-200/60 dark:border-zinc-800/60 bg-base-200/40 dark:bg-zinc-800/40 flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <x-icon name="o-arrow-uturn-left" class="w-4 h-4 text-primary shrink-0" />
+                                            <span class="text-xs font-semibold text-base-content/90 truncate">
+                                                {{ $trailItem['header'] ?: __('Quoted Email Trail') }}
+                                            </span>
+                                        </div>
+                                        @if (!empty($trailItem['date']))
+                                            <span class="text-xs text-base-content/50 shrink-0">{{ $trailItem['date'] }}</span>
+                                        @endif
+                                    </div>
+
+                                    <div class="p-4 bg-base-100 dark:bg-zinc-900 text-xs leading-relaxed">
+                                        @if (!empty($trailItem['html']))
+                                            <iframe
+                                                srcdoc="{{ $trailItem['html'] }}"
+                                                class="w-full border-0 min-h-[150px] rounded-lg bg-transparent"
+                                                x-data
+                                                x-init="$el.onload = () => {
+                                                    try {
+                                                        const doc = $el.contentDocument || $el.contentWindow.document;
+                                                        const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+                                                            || document.documentElement.classList.contains('dark')
+                                                            || window.matchMedia('(prefers-color-scheme: dark)').matches;
+                                                        if (isDark && doc.body) doc.body.classList.add('dark-mode');
+                                                        const resize = () => {
+                                                            if (doc && doc.body) {
+                                                                const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight, 150);
+                                                                $el.style.height = (h + 30) + 'px';
+                                                            }
+                                                        };
+                                                        resize();
+                                                        setTimeout(resize, 300);
+                                                        setTimeout(resize, 1000);
+                                                        if ($el.contentWindow.ResizeObserver && doc.body) {
+                                                            new $el.contentWindow.ResizeObserver(resize).observe(doc.body);
+                                                        }
+                                                    } catch(e) {}
+                                                }"
+                                            ></iframe>
+                                        @else
+                                            <div class="whitespace-pre-wrap font-sans text-xs text-base-content/80 select-text">
+                                                {!! e($trailItem['plain'] ?? '') !!}
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
                             @endforeach
                         </div>
-                    </div>
-                @endif
-
-                {{-- Email HTML Body Frame --}}
-                <div class="flex-1 overflow-y-auto p-4 bg-white dark:bg-zinc-900 rounded-lg border border-base-200 dark:border-zinc-700 text-black dark:text-zinc-100 text-sm leading-relaxed">
-                    @if ($selectedMessage->body_html)
-                        {!! $selectedMessage->body_html !!}
-                    @else
-                        <pre class="whitespace-pre-wrap font-sans">{!! e($selectedMessage->body_plain) !!}</pre>
                     @endif
                 </div>
             @else
-                <div class="flex-1 flex flex-col items-center justify-center text-zinc-400">
-                    <x-icon name="o-envelope-open" class="w-16 h-16 opacity-30 mb-3" />
-                    <p class="text-sm">Select an email from the list to preview</p>
+                <div class="h-full flex flex-col items-center justify-center text-center text-base-content/50 my-auto p-6">
+                    <x-icon name="o-envelope-open" class="w-12 h-12 mb-2 text-base-content/30" />
+                    <p class="font-medium text-sm text-base-content/70">{{ __('No email selected.') }}</p>
+                    <p class="text-xs text-base-content/50 mt-1">{{ __('Select an email from the left list to view its details.') }}</p>
                 </div>
             @endif
         </div>
     </div>
 
-    {{-- Compose Modal --}}
-    <x-modal wire:model="composeModal" title="Compose New Email" class="backdrop-blur">
+    <!-- Compose Modal -->
+    <x-modal wire:model="composeModal" title="{{ __('Compose Email') }}" class="backdrop-blur">
         <form wire:submit="sendMail" class="space-y-3">
             @if ($accounts->count() > 1)
-                <x-select label="From Account" wire:model="composeAccountId" :options="$accounts->pluck('email', 'id')->map(fn($email, $id) => ['id' => $id, 'name' => $email])" required />
+                <x-select label="{{ __('From Account') }}" wire:model="composeAccountId" :options="$accounts->pluck('email', 'id')->map(fn($email, $id) => ['id' => $id, 'name' => $email])" required />
             @endif
 
-            <x-input label="To" wire:model="composeTo" placeholder="recipient@domain.com" required />
+            <x-input label="{{ __('To') }}" wire:model="composeTo" placeholder="recipient@domain.com" required />
 
             <div class="flex justify-end">
-                <button type="button" wire:click="$toggle('showCcBcc')" class="text-xs text-primary underline">
-                    {{ $showCcBcc ? 'Hide CC/BCC' : '+ Add CC/BCC' }}
+                <button type="button" wire:click="$toggle('showCcBcc')" class="text-xs text-primary underline cursor-pointer">
+                    {{ $showCcBcc ? __('Hide CC/BCC') : __('+ Add CC/BCC') }}
                 </button>
             </div>
 
             @if ($showCcBcc)
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <x-input label="CC" wire:model="composeCc" placeholder="cc@domain.com" />
-                    <x-input label="BCC" wire:model="composeBcc" placeholder="bcc@domain.com" />
+                    <x-input label="{{ __('CC') }}" wire:model="composeCc" placeholder="cc@domain.com" />
+                    <x-input label="{{ __('BCC') }}" wire:model="composeBcc" placeholder="bcc@domain.com" />
                 </div>
             @endif
 
-            <x-input label="Subject" wire:model="composeSubject" placeholder="Email subject..." required />
+            <x-input label="{{ __('Subject') }}" wire:model="composeSubject" placeholder="{{ __('Email subject...') }}" required />
 
             <div>
-                <label class="label text-xs font-semibold">Message Body</label>
-                <textarea wire:model="composeBody" rows="8" class="textarea textarea-bordered w-full text-sm font-sans" placeholder="Type your email message..." required></textarea>
+                <label class="label text-xs font-semibold text-base-content/80">{{ __('Message Body') }}</label>
+                <textarea wire:model="composeBody" rows="7" class="textarea textarea-bordered w-full text-sm font-sans bg-base-100 dark:bg-zinc-900 border-base-300 dark:border-zinc-700" placeholder="{{ __('Type your email message...') }}" required></textarea>
             </div>
 
             <div>
-                <label class="label text-xs font-semibold">Attach Files</label>
-                <input type="file" wire:model="attachments" multiple class="file-input file-input-sm file-input-bordered w-full" />
+                <label class="label text-xs font-semibold text-base-content/80">{{ __('Attach Files') }}</label>
+                <input type="file" wire:model="attachments" multiple class="file-input file-input-sm file-input-bordered w-full bg-base-100 dark:bg-zinc-900 cursor-pointer" />
             </div>
 
-            <div class="flex justify-end gap-2 pt-3 border-t border-base-200 dark:border-zinc-700">
-                <x-button label="Cancel" wire:click="$set('composeModal', false)" class="btn-ghost btn-sm" />
-                <x-button type="submit" label="Send Email" icon="o-paper-airplane" class="btn-primary btn-sm" wire:loading.attr="disabled" />
+            <div class="flex justify-end gap-2 pt-3 border-t border-base-200 dark:border-zinc-800">
+                <x-button label="{{ __('Cancel') }}" wire:click="$set('composeModal', false)" class="btn-ghost btn-sm cursor-pointer" />
+                <x-button type="submit" label="{{ __('Send Email') }}" icon="o-paper-airplane" class="btn-primary btn-sm cursor-pointer" wire:loading.attr="disabled" />
             </div>
         </form>
     </x-modal>

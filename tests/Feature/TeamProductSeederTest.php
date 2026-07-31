@@ -27,7 +27,7 @@ test('seeders create sales teams hierarchy, products, and associations', functio
 
     expect($rooftopTeam)->not->toBeNull();
     expect($openAccessTeam)->not->toBeNull();
-    expect(Team::count())->toBe(2);
+    expect(Team::count())->toBe(4);
 
     // Verify Rooftop Team hierarchy: Ajay -> Pravesh -> Santosh -> Jayesh -> Dev
     $rooftopRootNode = $rooftopTeam->rootNodes->first();

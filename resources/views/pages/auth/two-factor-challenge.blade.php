@@ -43,7 +43,7 @@
                 />
             </div>
 
-            <form method="POST" action="{{ route('two-factor.login.store') }}">
+            <x-form method="POST" action="{{ route('two-factor.login.store') }}">
                 @csrf
 
                 <div class="space-y-5 text-center">
@@ -52,6 +52,7 @@
                             <x-input
                                 type="text"
                                 name="code"
+                                error-field="code"
                                 x-ref="code"
                                 x-model="code"
                                 placeholder="000000"
@@ -66,6 +67,7 @@
                             <x-input
                                 type="text"
                                 name="recovery_code"
+                                error-field="recovery_code"
                                 x-ref="recovery_code"
                                 x-bind:required="showRecoveryInput"
                                 autocomplete="one-time-code"
@@ -74,20 +76,16 @@
                                 icon="o-shield-check"
                             />
                         </div>
-
-                        @error('recovery_code')
-                            <p class="text-sm text-error mt-1">
-                                {{ $message }}
-                            </p>
-                        @enderror
                     </div>
 
-                    <x-button
-                        type="submit"
-                        class="btn-primary w-full"
-                    >
-                        {{ __('Continue') }}
-                    </x-button>
+                    <x-slot:actions>
+                        <x-button
+                            type="submit"
+                            class="btn-primary w-full"
+                        >
+                            {{ __('Continue') }}
+                        </x-button>
+                    </x-slot:actions>
                 </div>
 
                 <div class="mt-5 space-x-0.5 text-sm leading-5 text-center">
@@ -97,7 +95,7 @@
                         <span x-show="showRecoveryInput" @click="toggleInput()">{{ __('login using an authentication code') }}</span>
                     </div>
                 </div>
-            </form>
+            </x-form>
         </div>
     </div>
 </x-layouts::auth>

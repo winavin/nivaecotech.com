@@ -30,6 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::livewire('client-businesses/{clientBusiness}/edit', 'pages::employee.client-businesses.edit')->name('client-businesses.edit');
         Route::livewire('leads', 'pages::employee.leads.index')->name('leads.index');
         Route::livewire('leads/kanban', 'pages::employee.leads.kanban')->name('leads.kanban');
+        Route::livewire('leads/create', 'pages::employee.leads.create')->name('leads.create');
         Route::livewire('leads/{lead}', 'pages::employee.leads.show')->name('leads.show');
     });
 
@@ -58,6 +59,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::livewire('departments', 'pages::super-admin.departments.index')->name('departments.index');
         Route::livewire('departments/{department}', 'pages::super-admin.departments.show')->name('departments.show');
         Route::livewire('users', 'pages::super-admin.users.index')->name('users.index');
+        Route::livewire('users/verifications', 'pages::super-admin.verifications.index')->name('users.verifications');
         Route::livewire('users/{user}', 'pages::super-admin.users.show')->name('users.show');
         Route::livewire('users/{user}/edit', 'pages::super-admin.users.edit')->name('users.edit');
         Route::livewire('tree-view', 'pages::super-admin.tree-view.index')->name('tree-view.index');

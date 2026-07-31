@@ -181,7 +181,7 @@ test('auto creates lead chat room per team when a lead is created and grants acc
         ->and($room->hasAccess($user))->toBeTrue();
 });
 
-test('livewire chat displays lead chat rooms for accessible user', function () {
+test('livewire chat displays lead chat rooms for accessible user when messages exist', function () {
     $user = User::factory()->create(['type' => UserType::Employee]);
     $team = Team::factory()->create(['name' => 'Tech Support Team']);
     $user->teams()->attach($team->id);
@@ -194,6 +194,14 @@ test('livewire chat displays lead chat rooms for accessible user', function () {
         'pipeline_id' => $pipeline->id,
         'pipeline_stage_id' => $stage->id,
         'assigned_user_id' => $user->id,
+    ]);
+
+    $room = ChatRoom::where('type', 'lead')->where('lead_id', $lead->id)->first();
+    ChatMessage::create([
+        'chat_room_id' => $room->id,
+        'user_id' => $user->id,
+        'message' => 'Lead inquiry started',
+        'type' => 'text',
     ]);
 
     Livewire::actingAs($user)
@@ -213,9 +221,39 @@ test('auto creates department chat room and grants access to team members in tha
         ->and($room->department_id)->toBe($dept->id)
         ->and($room->hasAccess($user))->toBeTrue();
 
+    ChatMessage::create([
+        'chat_room_id' => $room->id,
+        'user_id' => $user->id,
+        'message' => 'Welcome to R&D',
+        'type' => 'text',
+    ]);
+
     Livewire::actingAs($user)
         ->test('pages::employee.chat.index')
         ->assertSee('Research & Development');
+});
+
+test('empty chat rooms without messages are hidden from recent and grouped lists', function () {
+    $user = User::factory()->create(['type' => UserType::Employee]);
+    $team = Team::factory()->create(['name' => 'Silent Empty Team']);
+    $user->teams()->attach($team->id);
+
+    $emptyRoom = ChatRoom::firstOrCreateForTeam($team);
+
+    Livewire::actingAs($user)
+        ->test('pages::employee.chat.index')
+        ->assertDontSee('Silent Empty Team');
+
+    ChatMessage::create([
+        'chat_room_id' => $emptyRoom->id,
+        'user_id' => $user->id,
+        'message' => 'First message in team chat',
+        'type' => 'text',
+    ]);
+
+    Livewire::actingAs($user)
+        ->test('pages::employee.chat.index')
+        ->assertSee('Silent Empty Team');
 });
 
 test('dynamic access control: user joining or leaving team dynamically gains or loses access to team, department, project, and lead chat rooms', function () {

@@ -3,37 +3,35 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-base-100 dark:bg-zinc-900 font-sans antialiased">
-        <x-nav sticky class="border-b border-base-200 dark:border-zinc-800">
-            <x-slot:brand>
-                <label for="header-drawer" class="btn btn-ghost lg:hidden mr-2">
-                    <x-icon name="o-bars-3" class="w-5 h-5" />
-                </label>
-                <div class="hidden lg:block">
-                    <x-app-logo href="{{ route('dashboard') }}" wire:navigate />
-                </div>
-            </x-slot:brand>
-            <x-slot:actions>
-                @auth
-                    <x-desktop-user-menu />
-                @endauth
-            </x-slot:actions>
-        </x-nav>
-
+    <body class="min-h-screen bg-base-100 dark:bg-zinc-900 font-sans antialiased pb-20 lg:pb-0">
         <x-main sidebar-drawer-break="lg">
-            <x-slot:sidebar drawer="header-drawer" collapsible class="bg-base-200/50 dark:bg-zinc-900 border-e border-base-200 dark:border-zinc-800">
-                <div class="px-4 py-3 border-b border-base-200 dark:border-zinc-800">
-                    <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+            <x-slot:sidebar drawer="main-drawer" class="bg-base-200/50 dark:bg-zinc-900 border-e border-base-200 dark:border-zinc-800">
+                <div class="flex flex-col justify-between h-full min-h-screen">
+                    <div>
+                        <div class="p-4 border-b border-base-200 dark:border-zinc-800">
+                            <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                        </div>
+                        <x-sidebar-user-header />
+                        <x-menu :title="null" activate-by-route>
+                            <x-menu-item title="{{ __('Dashboard') }}" icon="o-squares-2x2" :link="route('dashboard')" wire:navigate />
+                        </x-menu>
+                    </div>
+
+                    <div class="p-3 border-t border-base-200 dark:border-zinc-800 space-y-3 bg-base-100/50 dark:bg-zinc-900/50">
+                        <livewire:team-selector />
+                        <x-menu :title="null" class="p-0">
+                            <x-menu-item title="{{ __('User Settings') }}" icon="o-user" :link="route('profile.edit')" wire:navigate />
+                        </x-menu>
+                    </div>
                 </div>
-                <x-menu activate-by-route>
-                    <x-menu-item title="{{ __('Dashboard') }}" icon="o-squares-2x2" :link="route('dashboard')" wire:navigate />
-                </x-menu>
             </x-slot:sidebar>
 
             <x-slot:content>
                 {{ $slot }}
             </x-slot:content>
         </x-main>
+
+        <x-app-dock />
 
         <x-toast />
     </body>

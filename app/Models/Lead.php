@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Chat\Models\ChatRoom;
 
 #[ObservedBy(LeadObserver::class)]
 class Lead extends Model
@@ -20,6 +20,7 @@ class Lead extends Model
     protected $fillable = [
         'project_id',
         'client_business_id',
+        'client_contact_id',
         'pipeline_id',
         'pipeline_stage_id',
         'product_id',
@@ -67,6 +68,16 @@ class Lead extends Model
     public function clientBusiness(): BelongsTo
     {
         return $this->belongsTo(ClientBusiness::class);
+    }
+
+    public function clientContact(): BelongsTo
+    {
+        return $this->belongsTo(ClientContact::class);
+    }
+
+    public function clientContacts(): BelongsToMany
+    {
+        return $this->belongsToMany(ClientContact::class, 'client_contact_lead');
     }
 
     public function pipeline(): BelongsTo

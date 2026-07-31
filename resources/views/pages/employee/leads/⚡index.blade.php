@@ -293,7 +293,7 @@ new #[Title('Leads Management')] class extends Component {
     <x-header title="Leads & Pipeline Opportunities" subtitle="Track inbound solar inquiries, deal stages, client assignments, and expected revenue." separator>
         <x-slot:actions>
             <x-button label="Kanban Board" icon="o-view-columns" class="btn-outline btn-primary" :link="route('leads.kanban')" wire:navigate />
-            <x-button label="New Lead" icon="o-plus" class="btn-primary" wire:click="openCreateModal" />
+            <x-button label="New Lead" icon="o-plus" class="btn-primary" :link="route('leads.create')" wire:navigate />
         </x-slot:actions>
     </x-header>
 

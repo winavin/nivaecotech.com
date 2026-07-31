@@ -20,6 +20,26 @@ new #[Title('Edit User')] class extends Component {
     public string $password = '';
     public string $type = 'employee';
 
+    // Address & Verification State
+    public string $address_line_1 = '';
+    public string $address_line_2 = '';
+    public string $city = '';
+    public string $state = '';
+    public string $postal_code = '';
+    public string $country = 'India';
+
+    public string $bank_name = '';
+    public string $account_holder_name = '';
+    public string $account_number = '';
+    public string $ifsc_code = '';
+    public string $branch_name = '';
+
+    public string $pan_number = '';
+    public string $gst_number = '';
+    public string $aadhar_number = '';
+    public string $verification_status = 'to_be_verified';
+    public string $verification_note = '';
+
     // Position Assignment State
     public bool $assignPositionModal = false;
     public ?int $selectedPositionId = null;
@@ -33,6 +53,25 @@ new #[Title('Edit User')] class extends Component {
         $this->email = $user->email ?? '';
         $this->mobile = $user->mobile ?? '';
         $this->type = $user->type?->value ?? UserType::Employee->value;
+
+        $this->address_line_1 = $user->address_line_1 ?? '';
+        $this->address_line_2 = $user->address_line_2 ?? '';
+        $this->city = $user->city ?? '';
+        $this->state = $user->state ?? '';
+        $this->postal_code = $user->postal_code ?? '';
+        $this->country = $user->country ?? 'India';
+
+        $this->bank_name = $user->bank_name ?? '';
+        $this->account_holder_name = $user->account_holder_name ?? '';
+        $this->account_number = $user->account_number ?? '';
+        $this->ifsc_code = $user->ifsc_code ?? '';
+        $this->branch_name = $user->branch_name ?? '';
+
+        $this->pan_number = $user->pan_number ?? '';
+        $this->gst_number = $user->gst_number ?? '';
+        $this->aadhar_number = $user->aadhar_number ?? '';
+        $this->verification_status = $user->verification_status?->value ?? 'to_be_verified';
+        $this->verification_note = $user->verification_note ?? '';
     }
 
     public function saveUser(): void
@@ -43,6 +82,12 @@ new #[Title('Edit User')] class extends Component {
             'mobile' => 'nullable|string|max:20',
             'password' => 'nullable|string|min:8',
             'type' => 'required|string|in:super_admin,admin,employee,customer,vendor',
+            'postal_code' => 'nullable|digits:6',
+            'aadhar_number' => 'nullable|digits:12',
+            'verification_status' => 'required|string|in:to_be_verified,verified,rejected',
+        ], [
+            'postal_code.digits' => 'Postal code must be a 6 digit number.',
+            'aadhar_number.digits' => 'Aadhar number must be a 12 digit number.',
         ]);
 
         $data = [
@@ -50,13 +95,34 @@ new #[Title('Edit User')] class extends Component {
             'email' => $this->email ?: null,
             'mobile' => $this->mobile ?: null,
             'type' => UserType::from($this->type),
+            'address_line_1' => $this->address_line_1 ?: null,
+            'address_line_2' => $this->address_line_2 ?: null,
+            'city' => $this->city ?: null,
+            'state' => $this->state ?: null,
+            'postal_code' => $this->postal_code ?: null,
+            'country' => $this->country ?: 'India',
+            'bank_name' => $this->bank_name ?: null,
+            'account_holder_name' => $this->account_holder_name ?: null,
+            'account_number' => $this->account_number ?: null,
+            'ifsc_code' => $this->ifsc_code ?: null,
+            'branch_name' => $this->branch_name ?: null,
+            'pan_number' => $this->pan_number ? strtoupper($this->pan_number) : null,
+            'gst_number' => $this->gst_number ? strtoupper($this->gst_number) : null,
+            'aadhar_number' => $this->aadhar_number ?: null,
+            'verification_status' => \App\Enums\VerificationStatus::from($this->verification_status),
+            'verification_note' => $this->verification_note ?: null,
         ];
+
+        if ($this->verification_status === 'verified' && ! $this->user->verified_at) {
+            $data['verified_at'] = now();
+            $data['verified_by'] = auth()->id();
+        }
 
         if (! empty($this->password)) {
             $data['password'] = Hash::make($this->password);
         }
 
-        $this->user->update($data);
+        $this->user->forceFill($data)->save();
         $this->user->refresh();
         $this->password = '';
         $this->success("User '{$this->user->name}' updated successfully.");
@@ -121,6 +187,24 @@ new #[Title('Edit User')] class extends Component {
     {
         return UserType::cases();
     }
+
+    #[Computed]
+    public function userTypesOptions(): array
+    {
+        return array_map(fn ($type) => ['id' => $type->value, 'name' => $type->label()], UserType::cases());
+    }
+
+    #[Computed]
+    public function verificationStatusOptions(): array
+    {
+        return array_map(fn ($status) => ['id' => $status->value, 'name' => $status->label()], \App\Enums\VerificationStatus::cases());
+    }
+
+    #[Computed]
+    public function indianStatesOptions(): array
+    {
+        return array_map(fn ($state) => ['id' => $state, 'name' => $state], \App\Enums\IndianState::options());
+    }
 }; ?>
 
 <div class="w-full space-y-6">
@@ -135,30 +219,79 @@ new #[Title('Edit User')] class extends Component {
         {{-- Left: Edit Form --}}
         <div class="lg:col-span-2">
             <x-card title="Profile Credentials & Account Type" subtitle="Update user name, email, account type, and password." class="border border-neutral-200 dark:border-neutral-700">
-                <div class="space-y-4">
+                <x-form wire:submit="saveUser">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <x-input label="Full Name" wire:model="name" placeholder="e.g. John Doe" required />
+                        <x-input label="Full Name" wire:model="name" placeholder="e.g. John Doe" />
                         <x-input label="Email Address (Optional)" type="email" wire:model="email" placeholder="john@example.com" />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <x-input label="Mobile Number (Optional)" type="tel" wire:model="mobile" placeholder="+91 9876543210" />
-                        <div>
-                            <label class="block text-sm font-medium mb-1">User Account Type</label>
-                            <select wire:model="type" class="select select-bordered w-full text-sm">
-                                @foreach($this->userTypes as $typeOption)
-                                    <option value="{{ $typeOption->value }}">{{ $typeOption->label() }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                        <x-select label="User Account Type" wire:model="type" :options="$this->userTypesOptions" />
                     </div>
 
                     <x-input label="New Password (leave blank to keep current)" type="password" wire:model="password" placeholder="••••••••" />
-                </div>
 
-                <x-slot:actions>
-                    <x-button label="Save Changes" class="btn-primary" wire:click="saveUser" icon="o-check" />
-                </x-slot:actions>
+                    <!-- Address Information -->
+                    <div class="border-t border-neutral-200 dark:border-neutral-700 pt-4 mt-4 space-y-4">
+                        <h4 class="font-bold text-sm text-base-content flex items-center gap-1.5">
+                            <x-icon name="o-map-pin" class="w-4 h-4 text-primary" /> Address Details
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <x-input label="Address Line 1" wire:model="address_line_1" placeholder="Street address, house number" />
+                            <x-input label="Address Line 2" wire:model="address_line_2" placeholder="Apartment, suite, landmark" />
+                            <x-input label="City" wire:model="city" placeholder="e.g. Ahmedabad" />
+                            <x-select label="State" wire:model="state" :options="$this->indianStatesOptions" placeholder="Select State" />
+                            <x-input label="Postal Code (6 Digits)" wire:model="postal_code" placeholder="e.g. 380001" maxlength="6" />
+                            <x-input label="Country" wire:model="country" placeholder="India" />
+                        </div>
+                    </div>
+
+                    <!-- Bank Information -->
+                    <div class="border-t border-neutral-200 dark:border-neutral-700 pt-4 mt-4 space-y-4">
+                        <h4 class="font-bold text-sm text-base-content flex items-center gap-1.5">
+                            <x-icon name="o-building-library" class="w-4 h-4 text-primary" /> Bank Details
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <x-input label="Bank Name" wire:model="bank_name" placeholder="Bank Name" />
+                            <x-input label="Account Holder Name" wire:model="account_holder_name" placeholder="Account Holder Name" />
+                            <x-input label="Account Number" wire:model="account_number" placeholder="Account Number" />
+                            <x-input label="IFSC Code" wire:model="ifsc_code" placeholder="IFSC Code" class="uppercase" />
+                            <div class="md:col-span-2">
+                                <x-input label="Branch Name" wire:model="branch_name" placeholder="Branch Name" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tax (PAN & GST) & Aadhar Card Information -->
+                    <div class="border-t border-neutral-200 dark:border-neutral-700 pt-4 mt-4 space-y-4">
+                        <h4 class="font-bold text-sm text-base-content flex items-center gap-1.5">
+                            <x-icon name="o-document-text" class="w-4 h-4 text-primary" /> Tax (PAN & GST) & Aadhar Card
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <x-input label="PAN Card Number" wire:model="pan_number" placeholder="ABCDE1234F" class="uppercase" maxlength="10" />
+                            <x-input label="GST Number (Optional)" wire:model="gst_number" placeholder="22AAAAA0000A1Z5" class="uppercase" maxlength="15" />
+                            <div class="md:col-span-2">
+                                <x-input label="Aadhar Card Number (12 Digits)" wire:model="aadhar_number" placeholder="123456789012" maxlength="12" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verification Status -->
+                    <div class="border-t border-neutral-200 dark:border-neutral-700 pt-4 mt-4 space-y-4">
+                        <h4 class="font-bold text-sm text-base-content flex items-center gap-1.5">
+                            <x-icon name="o-check-badge" class="w-4 h-4 text-primary" /> Verification Status
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <x-select label="Status" wire:model="verification_status" :options="$this->verificationStatusOptions" />
+                            <x-input label="Rejection Note / Feedback" wire:model="verification_note" placeholder="Reason for rejection (if applicable)" />
+                        </div>
+                    </div>
+
+                    <x-slot:actions>
+                        <x-button label="Save Changes" class="btn-primary" type="submit" icon="o-check" spinner="saveUser" />
+                    </x-slot:actions>
+                </x-form>
             </x-card>
 
             {{-- Position Assignments Card --}}
@@ -244,21 +377,13 @@ new #[Title('Edit User')] class extends Component {
 
     <!-- Assign Position Modal -->
     <x-modal wire:model="assignPositionModal" title="Assign Position Seat to User" class="max-w-md">
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Select Position Seat</label>
-                <select wire:model="selectedPositionId" class="select select-bordered w-full text-sm">
-                    <option value="">-- Select Position --</option>
-                    @foreach($this->availablePositions as $pos)
-                        <option value="{{ $pos->id }}">{{ $pos->title ?? $pos->name }} ({{ $pos->department?->name ?? 'Global' }} - {{ $pos->role?->name ?? 'No Role' }})</option>
-                    @endforeach
-                </select>
-            </div>
-        </div>
+        <x-form wire:submit="assignPosition">
+            <x-select label="Select Position Seat" wire:model="selectedPositionId" :options="$this->availablePositions" placeholder="-- Select Position --" />
 
-        <x-slot:actions>
-            <x-button label="Cancel" wire:click="$set('assignPositionModal', false)" />
-            <x-button label="Assign Position" class="btn-primary" wire:click="assignPosition" />
-        </x-slot:actions>
+            <x-slot:actions>
+                <x-button label="Cancel" wire:click="$set('assignPositionModal', false)" />
+                <x-button label="Assign Position" class="btn-primary" type="submit" spinner="assignPosition" />
+            </x-slot:actions>
+        </x-form>
     </x-modal>
 </div>
