@@ -9,7 +9,9 @@
                 <label for="header-drawer" class="btn btn-ghost lg:hidden mr-2">
                     <x-icon name="o-bars-3" class="w-5 h-5" />
                 </label>
-                <x-app-logo href="{{ route('dashboard') }}" wire:navigate />
+                <div class="hidden lg:block">
+                    <x-app-logo href="{{ route('dashboard') }}" wire:navigate />
+                </div>
             </x-slot:brand>
             <x-slot:actions>
                 @auth

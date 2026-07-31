@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Chat\Models\ChatRoom;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -131,5 +133,15 @@ class Project extends Model
     public function getStatusLabelAttribute(): string
     {
         return self::STATUSES[$this->status] ?? ucfirst($this->status);
+    }
+
+    /**
+     * Get associated chat room for project.
+     *
+     * @return HasOne<ChatRoom, $this>
+     */
+    public function chatRoom(): HasOne
+    {
+        return $this->hasOne(ChatRoom::class);
     }
 }

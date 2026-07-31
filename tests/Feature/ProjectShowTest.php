@@ -32,7 +32,7 @@ test('user can attach team to project with start date and end date on project sh
     $team = Team::factory()->create(['name' => 'Field Execution Team']);
 
     Livewire::actingAs($superAdmin)
-        ->test('pages::project-show', ['project' => $project])
+        ->test('pages::employee.projects.show', ['project' => $project])
         ->set('selectedTeamId', $team->id)
         ->set('teamStartDate', '2026-03-01')
         ->set('teamEndDate', '2026-09-30')

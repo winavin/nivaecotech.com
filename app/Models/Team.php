@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Chat\Models\ChatRoom;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -85,5 +87,37 @@ class Team extends Model
         return $this->belongsToMany(Project::class, 'project_team')
             ->withPivot(['start_date', 'end_date'])
             ->withTimestamps();
+    }
+
+    /**
+     * Get pipelines associated with this team.
+     *
+     * @return BelongsToMany<Pipeline, $this>
+     */
+    public function pipelines(): BelongsToMany
+    {
+        return $this->belongsToMany(Pipeline::class, 'pipeline_team')
+            ->withTimestamps();
+    }
+
+    /**
+     * Get products associated with this team.
+     *
+     * @return BelongsToMany<Product, $this>
+     */
+    public function products(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, 'product_team')
+            ->withTimestamps();
+    }
+
+    /**
+     * Get associated chat room for team.
+     *
+     * @return HasOne<ChatRoom, $this>
+     */
+    public function chatRoom(): HasOne
+    {
+        return $this->hasOne(ChatRoom::class);
     }
 }

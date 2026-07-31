@@ -48,9 +48,10 @@ test('super admin can create user via livewire component', function () {
     $user->assignRole($superAdminRole);
 
     Livewire::actingAs($user)
-        ->test('pages::users')
+        ->test('pages::super-admin.users.index')
         ->set('createName', 'Alice Tester')
         ->set('createEmail', 'alice@example.com')
+        ->set('createMobile', '+919876543210')
         ->set('createPassword', 'password123')
         ->call('createUser')
         ->assertHasNoErrors();
@@ -58,6 +59,28 @@ test('super admin can create user via livewire component', function () {
     $this->assertDatabaseHas('users', [
         'name' => 'Alice Tester',
         'email' => 'alice@example.com',
+        'mobile' => '+919876543210',
+    ]);
+});
+
+test('super admin can create user with mobile number and without email address', function () {
+    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
+    $user = User::factory()->create();
+    $user->assignRole($superAdminRole);
+
+    Livewire::actingAs($user)
+        ->test('pages::super-admin.users.index')
+        ->set('createName', 'Bob Mobile Only')
+        ->set('createEmail', '')
+        ->set('createMobile', '+919876543211')
+        ->set('createPassword', 'password123')
+        ->call('createUser')
+        ->assertHasNoErrors();
+
+    $this->assertDatabaseHas('users', [
+        'name' => 'Bob Mobile Only',
+        'email' => null,
+        'mobile' => '+919876543211',
     ]);
 });
 
@@ -70,7 +93,7 @@ test('super admin can assign and detach roles for a user', function () {
     $targetUser = User::factory()->create();
 
     Livewire::actingAs($admin)
-        ->test('pages::users')
+        ->test('pages::super-admin.users.index')
         ->call('openAssignRoleModal', $targetUser->id)
         ->set('selectedRoleId', $regularRole->id)
         ->call('assignRole')
@@ -79,7 +102,7 @@ test('super admin can assign and detach roles for a user', function () {
     $this->assertTrue($targetUser->fresh()->hasRole($regularRole));
 
     Livewire::actingAs($admin)
-        ->test('pages::users')
+        ->test('pages::super-admin.users.index')
         ->call('detachRole', $targetUser->id, $regularRole->id)
         ->assertHasNoErrors();
 
@@ -95,13 +118,13 @@ test('super admin cannot delete self or super admin user', function () {
     $otherAdmin->assignRole($superAdminRole);
 
     Livewire::actingAs($admin)
-        ->test('pages::users')
+        ->test('pages::super-admin.users.index')
         ->call('deleteUser', $admin->id);
 
     $this->assertDatabaseHas('users', ['id' => $admin->id]);
 
     Livewire::actingAs($admin)
-        ->test('pages::users')
+        ->test('pages::super-admin.users.index')
         ->call('deleteUser', $otherAdmin->id);
 
     $this->assertDatabaseHas('users', ['id' => $otherAdmin->id]);
@@ -115,7 +138,7 @@ test('super admin can delete regular user', function () {
     $regularUser = User::factory()->create();
 
     Livewire::actingAs($admin)
-        ->test('pages::users')
+        ->test('pages::super-admin.users.index')
         ->call('deleteUser', $regularUser->id);
 
     $this->assertDatabaseMissing('users', ['id' => $regularUser->id]);

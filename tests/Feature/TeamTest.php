@@ -99,7 +99,7 @@ test('super admin can create team via separate create page', function () {
     $dept = Department::factory()->create(['name' => 'R&D Department']);
 
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-create')
+        ->test('pages::super-admin.teams.create')
         ->set('name', 'New Innovation Team')
         ->set('department_id', $dept->id)
         ->set('description', 'Build R&D assets')
@@ -119,7 +119,7 @@ test('super admin can edit team and add tree wise members', function () {
     $user2 = User::factory()->create(['name' => 'Team Member']);
 
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-edit', ['team' => $team])
+        ->test('pages::super-admin.teams.edit', ['team' => $team])
         ->set('name', 'Updated Team Name')
         ->call('saveTeam')
         ->assertHasNoErrors();
@@ -131,7 +131,7 @@ test('super admin can edit team and add tree wise members', function () {
 
     // Add root member
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-edit', ['team' => $team])
+        ->test('pages::super-admin.teams.edit', ['team' => $team])
         ->set('memberUserId', $user1->id)
         ->call('saveTeamMember')
         ->assertHasNoErrors();
@@ -141,7 +141,7 @@ test('super admin can edit team and add tree wise members', function () {
 
     // Add child reporting member under rootNode
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-edit', ['team' => $team])
+        ->test('pages::super-admin.teams.edit', ['team' => $team])
         ->set('memberUserId', $user2->id)
         ->set('parentTeamUserId', $rootNode->id)
         ->call('saveTeamMember')
@@ -163,7 +163,7 @@ test('user cannot be repeated in a single team', function () {
 
     // Attempting to add same user to the same team via livewire should fail validation
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-edit', ['team' => $team])
+        ->test('pages::super-admin.teams.edit', ['team' => $team])
         ->set('memberUserId', $user->id)
         ->call('saveTeamMember')
         ->assertHasErrors(['memberUserId']);
@@ -176,7 +176,7 @@ test('super admin can attach multiple projects to team with start and end dates'
 
     // Attach Project 1
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-edit', ['team' => $team])
+        ->test('pages::super-admin.teams.edit', ['team' => $team])
         ->set('selectedProjectId', $project1->id)
         ->set('projectStartDate', '2026-01-01')
         ->set('projectEndDate', '2026-06-30')
@@ -185,7 +185,7 @@ test('super admin can attach multiple projects to team with start and end dates'
 
     // Attach Project 2
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-edit', ['team' => $team])
+        ->test('pages::super-admin.teams.edit', ['team' => $team])
         ->set('selectedProjectId', $project2->id)
         ->set('projectStartDate', '2026-07-01')
         ->set('projectEndDate', '2026-12-31')
@@ -202,6 +202,6 @@ test('super admin can view team via show page', function () {
     $team = Team::factory()->create(['name' => 'Showcase Team']);
 
     Livewire::actingAs($this->superAdmin)
-        ->test('pages::team-show', ['team' => $team])
+        ->test('pages::super-admin.teams.show', ['team' => $team])
         ->assertSee('Showcase Team');
 });

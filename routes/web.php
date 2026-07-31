@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.guest.welcome')->name('home');
+Route::any('register', fn () => abort(404, 'Public registration is disabled.'));
 
 Route::prefix('services')->name('guest.services.')->group(function () {
     Route::view('solar-park-development', 'pages.guest.solar-park-development')->name('solar-park-development');
@@ -21,38 +22,46 @@ Route::view('contact', 'pages.guest.contact')->name('guest.contact');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
-    Route::livewire('projects', 'pages::projects')->name('projects.index');
-    Route::livewire('projects/{project}', 'pages::project-show')->name('projects.show');
-    Route::livewire('projects/{project}/edit', 'pages::project-edit')->name('projects.edit');
 
-    // Client Businesses & Leads (All Users)
-    Route::livewire('client-businesses', 'pages::client-businesses')->name('client-businesses.index');
-    Route::livewire('client-businesses/{clientBusiness}', 'pages::client-business-show')->name('client-businesses.show');
-    Route::livewire('client-businesses/{clientBusiness}/edit', 'pages::client-business-edit')->name('client-businesses.edit');
-    Route::livewire('leads', 'pages::leads')->name('leads.index');
-    Route::livewire('leads/kanban', 'pages::leads-kanban')->name('leads.kanban');
-    Route::livewire('leads/{lead}', 'pages::lead-show')->name('leads.show');
+    // Client Businesses & Leads (Employee, Admin, Super Admin)
+    Route::middleware(['user.type:employee,admin,super_admin'])->group(function () {
+        Route::livewire('client-businesses', 'pages::employee.client-businesses.index')->name('client-businesses.index');
+        Route::livewire('client-businesses/{clientBusiness}', 'pages::employee.client-businesses.show')->name('client-businesses.show');
+        Route::livewire('client-businesses/{clientBusiness}/edit', 'pages::employee.client-businesses.edit')->name('client-businesses.edit');
+        Route::livewire('leads', 'pages::employee.leads.index')->name('leads.index');
+        Route::livewire('leads/kanban', 'pages::employee.leads.kanban')->name('leads.kanban');
+        Route::livewire('leads/{lead}', 'pages::employee.leads.show')->name('leads.show');
+    });
 
-    // Products & Pipelines (Super Admin)
-    Route::livewire('products', 'pages::products')->name('products.index');
-    Route::livewire('products/{product}', 'pages::product-show')->name('products.show');
-    Route::livewire('pipelines', 'pages::pipelines')->name('pipelines.index');
-    Route::livewire('pipelines/create', 'pages::pipeline-create')->name('pipelines.create');
-    Route::livewire('pipelines/{pipeline}', 'pages::pipeline-show')->name('pipelines.show');
-    Route::livewire('pipelines/{pipeline}/edit', 'pages::pipeline-edit')->name('pipelines.edit');
+    // Projects (Employee, Customer, Admin, Super Admin)
+    Route::middleware(['user.type:employee,customer,admin,super_admin'])->group(function () {
+        Route::livewire('projects', 'pages::employee.projects.index')->name('projects.index');
+        Route::livewire('projects/{project}', 'pages::employee.projects.show')->name('projects.show');
+        Route::livewire('projects/{project}/edit', 'pages::employee.projects.edit')->name('projects.edit');
+    });
 
-    Route::livewire('teams', 'pages::teams')->name('teams.index');
-    Route::livewire('teams/create', 'pages::team-create')->name('teams.create');
-    Route::livewire('teams/{team}', 'pages::team-show')->name('teams.show');
-    Route::livewire('teams/{team}/edit', 'pages::team-edit')->name('teams.edit');
-    Route::livewire('roles', 'pages::roles')->name('roles.index');
-    Route::livewire('roles/{role}', 'pages::role-show')->name('roles.show');
-    Route::livewire('departments', 'pages::departments')->name('departments.index');
-    Route::livewire('departments/{department}', 'pages::department-show')->name('departments.show');
-    Route::livewire('users', 'pages::users')->name('users.index');
-    Route::livewire('users/{user}', 'pages::user-show')->name('users.show');
-    Route::livewire('users/{user}/edit', 'pages::user-edit')->name('users.edit');
-    Route::livewire('tree-view', 'pages::tree-view')->name('tree-view.index');
+    // Administration & Management (Admin, Super Admin)
+    Route::middleware(['user.type:admin,super_admin'])->group(function () {
+        Route::livewire('products', 'pages::super-admin.products.index')->name('products.index');
+        Route::livewire('products/{product}', 'pages::super-admin.products.show')->name('products.show');
+        Route::livewire('pipelines', 'pages::super-admin.pipelines.index')->name('pipelines.index');
+        Route::livewire('pipelines/create', 'pages::super-admin.pipelines.create')->name('pipelines.create');
+        Route::livewire('pipelines/{pipeline}', 'pages::super-admin.pipelines.show')->name('pipelines.show');
+        Route::livewire('pipelines/{pipeline}/edit', 'pages::super-admin.pipelines.edit')->name('pipelines.edit');
+
+        Route::livewire('teams', 'pages::super-admin.teams.index')->name('teams.index');
+        Route::livewire('teams/create', 'pages::super-admin.teams.create')->name('teams.create');
+        Route::livewire('teams/{team}', 'pages::super-admin.teams.show')->name('teams.show');
+        Route::livewire('teams/{team}/edit', 'pages::super-admin.teams.edit')->name('teams.edit');
+        Route::livewire('roles', 'pages::super-admin.roles.index')->name('roles.index');
+        Route::livewire('roles/{role}', 'pages::super-admin.roles.show')->name('roles.show');
+        Route::livewire('departments', 'pages::super-admin.departments.index')->name('departments.index');
+        Route::livewire('departments/{department}', 'pages::super-admin.departments.show')->name('departments.show');
+        Route::livewire('users', 'pages::super-admin.users.index')->name('users.index');
+        Route::livewire('users/{user}', 'pages::super-admin.users.show')->name('users.show');
+        Route::livewire('users/{user}/edit', 'pages::super-admin.users.edit')->name('users.edit');
+        Route::livewire('tree-view', 'pages::super-admin.tree-view.index')->name('tree-view.index');
+    });
 });
 
 require __DIR__.'/settings.php';

@@ -15,6 +15,7 @@ new #[Title('Profile settings')] class extends Component {
 
     public string $name = '';
     public string $email = '';
+    public string $mobile = '';
 
     /**
      * Mount the component.
@@ -22,7 +23,8 @@ new #[Title('Profile settings')] class extends Component {
     public function mount(): void
     {
         $this->name = Auth::user()->name;
-        $this->email = Auth::user()->email;
+        $this->email = Auth::user()->email ?? '';
+        $this->mobile = Auth::user()->mobile ?? '';
     }
 
     /**
@@ -33,6 +35,8 @@ new #[Title('Profile settings')] class extends Component {
         $user = Auth::user();
 
         $validated = $this->validate($this->profileRules($user->id));
+        $validated['email'] = $validated['email'] ?: null;
+        $validated['mobile'] = $validated['mobile'] ?: null;
 
         $user->fill($validated);
 
@@ -82,12 +86,12 @@ new #[Title('Profile settings')] class extends Component {
 
     <h1 class="sr-only">{{ __('Profile settings') }}</h1>
 
-    <x-pages::settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
-        <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
-            <x-input wire:model="name" label="{{ __('Name') }}" type="text" required autofocus autocomplete="name" icon="o-user" />
+    <x-pages::settings.layout :heading="__('Profile')" :subheading="__('Update your profile details, email address, and mobile number')">
+        <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6" autocomplete="off">
+            <x-input wire:model="name" label="{{ __('Name') }}" type="text" required autofocus autocomplete="off" icon="o-user" />
 
             <div>
-                <x-input wire:model="email" label="{{ __('Email') }}" type="email" required autocomplete="email" icon="o-envelope" />
+                <x-input wire:model="email" label="{{ __('Email Address (Optional)') }}" type="email" autocomplete="off" icon="o-envelope" />
 
                 @if ($this->hasUnverifiedEmail)
                     <div class="mt-4">
@@ -107,6 +111,8 @@ new #[Title('Profile settings')] class extends Component {
                     </div>
                 @endif
             </div>
+
+            <x-input wire:model="mobile" label="{{ __('Mobile Number (Optional)') }}" type="tel" autocomplete="off" icon="o-phone" />
 
             <div class="flex items-center gap-4">
                 <div class="flex items-center justify-end">

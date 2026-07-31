@@ -26,7 +26,8 @@ class CreateNewUser implements CreatesNewUsers
 
         return User::create([
             'name' => $input['name'],
-            'email' => $input['email'],
+            'email' => $input['email'] ?? null,
+            'mobile' => $input['mobile'] ?? null,
             'password' => $input['password'],
         ]);
     }

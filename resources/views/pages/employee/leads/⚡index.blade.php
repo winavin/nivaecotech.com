@@ -257,9 +257,23 @@ new #[Title('Leads Management')] class extends Component {
     }
 
     #[Computed]
-    public function productsList(): \Illuminate\Database\Eloquent\Collection
+    public function productsList()
     {
-        return Product::orderBy('name')->get();
+        $userId = $this->assigned_user_id ?: auth()->id();
+        $user = $userId ? User::with('teams')->find($userId) : null;
+        $userTeamIds = $user ? $user->teams->pluck('id')->toArray() : [];
+
+        $associatedProductIds = !empty($userTeamIds)
+            ? Product::whereHas('teams', fn ($q) => $q->whereIn('teams.id', $userTeamIds))->pluck('id')->toArray()
+            : [];
+
+        return Product::all()->map(function ($p) use ($associatedProductIds) {
+            $p->is_priority = in_array($p->id, $associatedProductIds);
+
+            return $p;
+        })->sortBy(function ($p) {
+            return [$p->is_priority ? 0 : 1, $p->name];
+        })->values();
     }
 
     #[Computed]
@@ -482,7 +496,7 @@ new #[Title('Leads Management')] class extends Component {
                     <select wire:model="product_id" class="select select-bordered w-full">
                         <option value="">-- Select Product --</option>
                         @foreach($this->productsList as $prod)
-                            <option value="{{ $prod->id }}">{{ $prod->name }}</option>
+                            <option value="{{ $prod->id }}">{{ $prod->is_priority ? '★ ' . $prod->name . ' (Priority)' : $prod->name }}</option>
                         @endforeach
                     </select>
                 </div>

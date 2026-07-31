@@ -34,7 +34,7 @@ test('super admin can create role with department and parent role via livewire c
     $parentRole = Role::create(['name' => 'Lead Manager', 'slug' => 'lead-manager']);
 
     Livewire::actingAs($user)
-        ->test('pages::roles')
+        ->test('pages::super-admin.roles.index')
         ->set('roleName', 'Operations Specialist')
         ->set('roleDescription', 'Manages operations')
         ->set('roleDepartmentId', $dept->id)
@@ -72,7 +72,7 @@ test('super admin role cannot be edited or deleted via livewire', function () {
     $user->assignRole($superAdminRole);
 
     Livewire::actingAs($user)
-        ->test('pages::roles')
+        ->test('pages::super-admin.roles.index')
         ->call('openEditRoleModal', $superAdminRole->id)
         ->assertSet('editingRoleId', null)
         ->call('deleteRole', $superAdminRole->id);

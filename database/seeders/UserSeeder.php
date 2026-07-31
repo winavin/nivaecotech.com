@@ -25,22 +25,22 @@ class UserSeeder extends Seeder
         // 2. All Personnel from Organization Chart PDF
         $orgChartUsers = [
             // Executive & Direct Reports
-            ['name' => 'Ajay Ramesh Mundada', 'email' => 'ajay.mundada@nivaecotech.com'],
-            ['name' => 'Sagar Sanjeev Dabhade', 'email' => 'sagar.dabhade@nivaecotech.com'],
-            ['name' => 'Deepak Gokuldas Mundada', 'email' => 'deepak.mundada@nivaecotech.com'],
-            ['name' => 'Sushil Patil', 'email' => 'sushil.patil@nivaecotech.com'],
-            ['name' => 'Aniruddha Pandit', 'email' => 'aniruddha.pandit@nivaecotech.com'],
-            ['name' => 'Jyotiprasad T Shinde', 'email' => 'jyotiprasad.shinde@nivaecotech.com'],
-            ['name' => 'Raj Raju Pandit', 'email' => 'raj.pandit@nivaecotech.com'],
-            ['name' => 'Ayush Agrawal', 'email' => 'ayush.agrawal@nivaecotech.com'],
-            ['name' => 'Pravesh Rajesh Bhatia', 'email' => 'pravesh.bhatia@nivaecotech.com'],
-            ['name' => 'Acharan Bhanu', 'email' => 'acharan.bhanu@nivaecotech.com'],
+            ['name' => 'Ajay Ramesh Mundada', 'email' => 'ajaymundada@nivaecotech.com'],
+            ['name' => 'Sagar Sanjeev Dabhade', 'email' => 'hrd@nivaecotech.com'],
+            ['name' => 'Deepak Gokuldas Mundada', 'email' => 'deepak@nivaecotech.com'],
+            ['name' => 'Sushil Patil', 'email' => 'billtoniva@gmail.com'],
+            ['name' => 'Aniruddha Pandit', 'email' => 'aniruddhapandit@nivaecotech.com'],
+            ['name' => 'Jyotiprasad Shinde'],
+            ['name' => 'Raj Raju Pandit', 'email' => 'raj@nivaecotech.com'],
+            ['name' => 'Ayush Agrawal', 'email' => 'ayushagrawal@nivaecotech.com'],
+            ['name' => 'Pravesh Rajesh Bhargava', 'email' => 'praveshbhargava@nivaecotech.com'],
+            ['name' => 'Acharan Bhanu Chandel', 'email' => 'acharan@nivaecotech.com'],
 
             // Under Deepak Gokuldas Mundada (Operation Head)
-            ['name' => 'Devsing Rajsing', 'email' => 'devsing.rajsing@nivaecotech.com'],
-            ['name' => 'Santosh Deoraoji', 'email' => 'santosh.deoraoji@nivaecotech.com'],
-            ['name' => 'Vivek Dattatraya', 'email' => 'vivek.dattatraya@nivaecotech.com'],
-            ['name' => 'Dinesh Dattatray', 'email' => 'dinesh.dattatray@nivaecotech.com'],
+            ['name' => 'Devsing Rathod', 'email' => 'dev@nivaecotech.com'],
+            ['name' => 'Santosh Deoraoji', 'email' => 'santosh@nivaecotech.com'],
+            ['name' => 'Vivek Dattatraya'],
+            ['name' => 'Dinesh Dattatray'],
             ['name' => 'Prashant Limbaji', 'email' => 'prashant.limbaji@nivaecotech.com'],
             ['name' => 'Abdul Samad Yondage', 'email' => 'abdul.samad@nivaecotech.com'],
             ['name' => 'Rahul Dattatray', 'email' => 'rahul.dattatray@nivaecotech.com'],
@@ -78,6 +78,8 @@ class UserSeeder extends Seeder
             ['name' => 'Rahul Balu Jadhav', 'email' => 'rahul.jadhav@nivaecotech.com'],
             ['name' => 'Vijay Balasaheb', 'email' => 'vijay.balasaheb@nivaecotech.com'],
             ['name' => 'Deeksha Dileep', 'email' => 'deeksha.dileep@nivaecotech.com'],
+            ['name' => 'Jayesh', 'email' => 'jayesh@nivaecotech.com'],
+            ['name' => 'Shriram', 'email' => 'shriram@nivaecotech.com'],
 
             // Under Ayush Agrawal (Operation Head)
             ['name' => 'Praphulla Purandare', 'email' => 'praphulla.purandare@nivaecotech.com'],
@@ -90,9 +92,11 @@ class UserSeeder extends Seeder
 
         foreach ($orgChartUsers as $userData) {
             User::updateOrCreate(
-                ['email' => $userData['email']],
+                ! empty($userData['email']) ? ['email' => $userData['email']] : ['name' => $userData['name']],
                 [
                     'name' => $userData['name'],
+                    'email' => $userData['email'] ?? null,
+                    'mobile' => $userData['mobile'] ?? null,
                     'password' => bcrypt('password'),
                 ]
             );

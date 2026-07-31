@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Product;
+use App\Models\Team;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Mary\Traits\Toast;
@@ -13,22 +15,26 @@ new #[Title('Product Details')] class extends Component {
     // Edit Modal State
     public bool $editModal = false;
     public string $name = '';
+    public string $category = '';
     public string $description = '';
     public ?float $price = null;
     public string $unit = '';
+    public array $selectedTeams = [];
 
     public function mount(Product $product): void
     {
         abort_unless(auth()->user()?->isSuperAdmin(), 403, 'Unauthorized access.');
-        $this->product = $product->load(['leads.clientBusiness', 'leads.stage']);
+        $this->product = $product->load(['leads.clientBusiness', 'leads.stage', 'teams']);
     }
 
     public function openEditModal(): void
     {
         $this->name = $this->product->name;
+        $this->category = $this->product->category ?? 'Solar Projects';
         $this->description = $this->product->description ?? '';
         $this->price = (float) $this->product->price;
         $this->unit = $this->product->unit ?? '';
+        $this->selectedTeams = $this->product->teams->pluck('id')->map(fn ($id) => (string) $id)->toArray();
         $this->editModal = true;
     }
 
@@ -36,19 +42,25 @@ new #[Title('Product Details')] class extends Component {
     {
         $this->validate([
             'name' => 'required|string|max:255',
+            'category' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'unit' => 'nullable|string|max:50',
+            'selectedTeams' => 'array',
         ]);
 
         $this->product->update([
             'name' => $this->name,
+            'category' => $this->category ?: 'Solar Projects',
             'description' => $this->description ?: null,
             'price' => $this->price ?? 0,
             'unit' => $this->unit ?: null,
         ]);
 
+        $this->product->teams()->sync($this->selectedTeams);
+
         $this->product->refresh();
+        $this->product->load('teams');
         $this->editModal = false;
         $this->success('Product updated successfully.');
     }
@@ -64,6 +76,12 @@ new #[Title('Product Details')] class extends Component {
         $this->product->delete();
         $this->success("Product '{$name}' deleted successfully.");
         $this->redirect(route('products.index'), navigate: true);
+    }
+
+    #[Computed]
+    public function teamsList()
+    {
+        return Team::orderBy('name')->get();
     }
 }; ?>
 
@@ -81,7 +99,14 @@ new #[Title('Product Details')] class extends Component {
         <x-card class="lg:col-span-2 border border-neutral-200 dark:border-neutral-700 space-y-4">
             <h3 class="text-base font-bold border-b border-neutral-200 dark:border-neutral-700 pb-2">Technical Specifications & Pricing</h3>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="p-3 bg-base-200/50 rounded-lg">
+                    <span class="text-gray-400 uppercase font-semibold block">Category</span>
+                    <span class="text-sm font-bold text-base-content">
+                        {{ $this->product->category ?? 'Solar Projects' }}
+                    </span>
+                </div>
+
                 <div class="p-3 bg-base-200/50 rounded-lg">
                     <span class="text-gray-400 uppercase font-semibold block">Unit Price</span>
                     <span class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
@@ -94,6 +119,17 @@ new #[Title('Product Details')] class extends Component {
                     <span class="text-sm font-bold text-primary">
                         {{ $this->product->unit ?? 'Per Unit' }}
                     </span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold mb-2">Associated Sales Teams</h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                    @forelse($this->product->teams as $tm)
+                        <span class="badge badge-primary badge-sm">{{ $tm->name }}</span>
+                    @empty
+                        <span class="text-xs text-gray-400 italic">No specific team associated (available to all teams).</span>
+                    @endforelse
                 </div>
             </div>
 
@@ -132,10 +168,24 @@ new #[Title('Product Details')] class extends Component {
     <x-modal wire:model="editModal" title="Edit Product Specs" class="max-w-lg">
         <div class="space-y-4">
             <x-input label="Product Name" wire:model="name" required />
+            <x-input label="Category" wire:model="category" required />
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <x-input label="Price (₹)" type="number" step="0.01" wire:model="price" required />
                 <x-input label="Unit" wire:model="unit" placeholder="e.g. Module, kWp" />
             </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Associated Teams (Priority for Team Members)</label>
+                <div class="space-y-1.5 max-h-36 overflow-y-auto p-2 border border-base-300 rounded-lg">
+                    @foreach($this->teamsList as $tm)
+                        <label class="flex items-center gap-2 text-xs cursor-pointer">
+                            <input type="checkbox" value="{{ $tm->id }}" wire:model="selectedTeams" class="checkbox checkbox-primary checkbox-xs" />
+                            <span>{{ $tm->name }}</span>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
             <x-textarea label="Description" wire:model="description" rows="3" />
         </div>
         <x-slot:actions>

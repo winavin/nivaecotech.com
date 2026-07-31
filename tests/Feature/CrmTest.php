@@ -3,6 +3,7 @@
 use App\Models\Department;
 use App\Models\Pipeline;
 use App\Models\PipelineStage;
+use App\Models\Product;
 use App\Models\Role;
 use App\Models\Team;
 use App\Models\User;
@@ -23,7 +24,7 @@ test('authenticated user can create a client business', function () {
     $user = User::factory()->create();
 
     Livewire::actingAs($user)
-        ->test('pages::client-businesses')
+        ->test('pages::employee.client-businesses.index')
         ->set('name', 'SunTech Renewable Systems')
         ->set('email', 'contact@suntech.com')
         ->set('phone', '+91 99887 76655')
@@ -63,7 +64,7 @@ test('super admin can access pipelines and products pages', function () {
 });
 
 test('product generates slug automatically on creation', function () {
-    $product = \App\Models\Product::create([
+    $product = Product::create([
         'name' => 'Monocrystalline Solar Panel 550Wp',
         'price' => 14500.00,
         'unit' => 'Module',
@@ -91,7 +92,7 @@ test('super admin can access and create pipeline on dedicated create page', func
         ->assertOk();
 
     Livewire::actingAs($superAdmin)
-        ->test('pages::pipeline-create')
+        ->test('pages::super-admin.pipelines.create')
         ->set('name', 'Procurement Heavy Equipment')
         ->set('type', 'procurement')
         ->set('department_id', $dept->id)
@@ -124,7 +125,7 @@ test('super admin can access and update pipeline on dedicated edit page', functi
         ->assertOk();
 
     Livewire::actingAs($superAdmin)
-        ->test('pages::pipeline-edit', ['pipeline' => $pipeline])
+        ->test('pages::super-admin.pipelines.edit', ['pipeline' => $pipeline])
         ->set('name', 'Updated Pipeline Name')
         ->call('savePipeline')
         ->assertHasNoErrors();
@@ -164,7 +165,7 @@ test('super admin can swap stage order via livewire component', function () {
     ]);
 
     Livewire::actingAs($superAdmin)
-        ->test('pages::pipeline-edit', ['pipeline' => $pipeline])
+        ->test('pages::super-admin.pipelines.edit', ['pipeline' => $pipeline])
         ->call('swapStageOrder', $stg1->id, $stg2->id)
         ->assertHasNoErrors();
 
@@ -188,7 +189,7 @@ test('kanban board filters pipelines by selected team department', function () {
 
     // Select Sales Team - activePipelineId should auto-select to the sales pipeline
     Livewire::actingAs($user)
-        ->test('pages::leads-kanban')
+        ->test('pages::employee.leads.kanban')
         ->set('selectedTeamId', $teamSales->id)
         ->assertSet('activePipelineId', $salesPipeline->id)
         ->assertSee('Sales Pipeline')
@@ -203,7 +204,7 @@ test('kanban board shows all pipelines when no team selected', function () {
     Pipeline::create(['name' => 'Pipeline Beta', 'slug' => 'pipeline-b', 'type' => 'operations', 'department_id' => $dept->id, 'is_active' => true]);
 
     Livewire::actingAs($user)
-        ->test('pages::leads-kanban')
+        ->test('pages::employee.leads.kanban')
         ->set('selectedTeamId', null)
         ->assertSee('Pipeline Alpha')
         ->assertSee('Pipeline Beta');

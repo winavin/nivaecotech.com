@@ -7,7 +7,7 @@
 
         <x-passkey-verify />
 
-        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
+        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6" autocomplete="off">
             @csrf
 
             <!-- Email Address -->
@@ -18,7 +18,7 @@
                 type="email"
                 required
                 autofocus
-                autocomplete="email"
+                autocomplete="off"
                 placeholder="email@example.com"
                 icon="o-envelope"
             />
@@ -30,7 +30,7 @@
                     label="{{ __('Password') }}"
                     type="password"
                     required
-                    autocomplete="current-password"
+                    autocomplete="new-password"
                     placeholder="{{ __('Password') }}"
                     icon="o-key"
                 />
@@ -52,9 +52,11 @@
             </div>
         </form>
 
-        <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-gray-600 dark:text-gray-400">
-            <span>{{ __('Don\'t have an account?') }}</span>
-            <a href="{{ route('register') }}" class="text-primary hover:underline font-medium" wire:navigate>{{ __('Sign up') }}</a>
-        </div>
+        @if (Route::has('register'))
+            <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-gray-600 dark:text-gray-400">
+                <span>{{ __('Don\'t have an account?') }}</span>
+                <a href="{{ route('register') }}" class="text-primary hover:underline font-medium" wire:navigate>{{ __('Sign up') }}</a>
+            </div>
+        @endif
     </div>
 </x-layouts::auth>

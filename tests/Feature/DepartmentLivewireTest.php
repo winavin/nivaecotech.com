@@ -49,7 +49,7 @@ test('super admin can create department via livewire component', function () {
     $user->assignRole($superAdminRole);
 
     Livewire::actingAs($user)
-        ->test('pages::departments')
+        ->test('pages::super-admin.departments.index')
         ->set('name', 'Engineering Department')
         ->set('description', 'Core software development department')
         ->call('saveDepartment')
@@ -69,7 +69,7 @@ test('super admin can edit department via livewire component', function () {
     $dept = Department::create(['name' => 'Old Department Name', 'slug' => 'old-department-name']);
 
     Livewire::actingAs($user)
-        ->test('pages::departments')
+        ->test('pages::super-admin.departments.index')
         ->call('openEditModal', $dept->id)
         ->set('name', 'Updated Department Name')
         ->call('saveDepartment')
@@ -90,7 +90,7 @@ test('super admin can delete department via livewire component when no roles exi
     $dept = Department::create(['name' => 'Temporary Department', 'slug' => 'temp-department']);
 
     Livewire::actingAs($user)
-        ->test('pages::departments')
+        ->test('pages::super-admin.departments.index')
         ->call('deleteDepartment', $dept->id);
 
     $this->assertDatabaseMissing('departments', ['id' => $dept->id]);
@@ -105,8 +105,59 @@ test('super admin cannot delete department if roles belong to it', function () {
     Role::create(['name' => 'Developer', 'slug' => 'developer', 'department_id' => $dept->id]);
 
     Livewire::actingAs($user)
-        ->test('pages::departments')
+        ->test('pages::super-admin.departments.index')
         ->call('deleteDepartment', $dept->id);
 
     $this->assertDatabaseHas('departments', ['id' => $dept->id]);
+});
+
+test('super admin can create child department under parent department', function () {
+    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
+    $user = User::factory()->create();
+    $user->assignRole($superAdminRole);
+
+    $accounts = Department::create(['name' => 'Accounts Department', 'slug' => 'accounts-department']);
+
+    Livewire::actingAs($user)
+        ->test('pages::super-admin.departments.index')
+        ->set('name', 'Bookkeeping')
+        ->set('parent_department_id', $accounts->id)
+        ->set('description', 'Bookkeeping and daily accounting')
+        ->call('saveDepartment')
+        ->assertHasNoErrors();
+
+    $this->assertDatabaseHas('departments', [
+        'name' => 'Bookkeeping',
+        'parent_department_id' => $accounts->id,
+    ]);
+});
+
+test('department cannot be set as its own parent', function () {
+    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
+    $user = User::factory()->create();
+    $user->assignRole($superAdminRole);
+
+    $dept = Department::create(['name' => 'Operations', 'slug' => 'operations']);
+
+    Livewire::actingAs($user)
+        ->test('pages::super-admin.departments.index')
+        ->call('openEditModal', $dept->id)
+        ->set('parent_department_id', $dept->id)
+        ->call('saveDepartment')
+        ->assertHasErrors(['parent_department_id']);
+});
+
+test('super admin cannot delete department if it has sub departments', function () {
+    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
+    $user = User::factory()->create();
+    $user->assignRole($superAdminRole);
+
+    $parent = Department::create(['name' => 'Parent Dept', 'slug' => 'parent-dept']);
+    Department::create(['name' => 'Child Dept', 'slug' => 'child-dept', 'parent_department_id' => $parent->id]);
+
+    Livewire::actingAs($user)
+        ->test('pages::super-admin.departments.index')
+        ->call('deleteDepartment', $parent->id);
+
+    $this->assertDatabaseHas('departments', ['id' => $parent->id]);
 });

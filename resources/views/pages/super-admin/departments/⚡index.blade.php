@@ -21,6 +21,7 @@ new #[Title('Departments Management')] class extends Component {
     // Department Form State
     public bool $departmentModal = false;
     public ?int $editingDepartmentId = null;
+    public ?int $parent_department_id = null;
     public string $name = '';
     public string $description = '';
 
@@ -41,15 +42,37 @@ new #[Title('Departments Management')] class extends Component {
         $department = Department::findOrFail($departmentId);
 
         $this->editingDepartmentId = $department->id;
+        $this->parent_department_id = $department->parent_department_id;
         $this->name = $department->name;
         $this->description = $department->description ?? '';
         $this->departmentModal = true;
+    }
+
+    #[Computed]
+    public function availableParents()
+    {
+        return Department::query()
+            ->when($this->editingDepartmentId, function ($query) {
+                $query->where('id', '!=', $this->editingDepartmentId);
+            })
+            ->orderBy('name')
+            ->get();
     }
 
     public function saveDepartment(): void
     {
         $this->validate([
             'name' => 'required|string|max:255',
+            'parent_department_id' => [
+                'nullable',
+                'integer',
+                'exists:departments,id',
+                function ($attribute, $value, $fail) {
+                    if ($value && $this->editingDepartmentId && (int) $value === (int) $this->editingDepartmentId) {
+                        $fail('A department cannot be its own parent.');
+                    }
+                },
+            ],
             'description' => 'nullable|string',
         ]);
 
@@ -59,6 +82,7 @@ new #[Title('Departments Management')] class extends Component {
             ['id' => $this->editingDepartmentId],
             [
                 'name' => $this->name,
+                'parent_department_id' => $this->parent_department_id ?: null,
                 'slug' => $slug,
                 'description' => $this->description ?: null,
             ]
@@ -72,7 +96,13 @@ new #[Title('Departments Management')] class extends Component {
 
     public function deleteDepartment(int $departmentId): void
     {
-        $department = Department::withCount('roles')->findOrFail($departmentId);
+        $department = Department::withCount(['roles', 'children'])->findOrFail($departmentId);
+
+        if ($department->children_count > 0) {
+            $this->error("Cannot delete department '{$department->name}' because it has {$department->children_count} sub-department(s).");
+
+            return;
+        }
 
         if ($department->roles_count > 0) {
             $this->error("Cannot delete department '{$department->name}' because it has {$department->roles_count} role(s) assigned.");
@@ -89,6 +119,7 @@ new #[Title('Departments Management')] class extends Component {
     private function resetForm(): void
     {
         $this->editingDepartmentId = null;
+        $this->parent_department_id = null;
         $this->name = '';
         $this->description = '';
         $this->resetValidation();
@@ -98,7 +129,8 @@ new #[Title('Departments Management')] class extends Component {
     public function departments()
     {
         return Department::query()
-            ->withCount('roles')
+            ->with(['parent'])
+            ->withCount(['roles', 'children'])
             ->when($this->search, function ($query) {
                 $query->where('name', 'like', '%'.$this->search.'%')
                     ->orWhere('description', 'like', '%'.$this->search.'%');
@@ -109,7 +141,7 @@ new #[Title('Departments Management')] class extends Component {
 }; ?>
 
 <div class="w-full space-y-6">
-    <x-header title="Departments Management" subtitle="Manage organization departments and HR role scopes." separator>
+    <x-header title="Departments Management" subtitle="Manage organization departments, parent-child department trees, and HR role scopes." separator>
         <x-slot:actions>
             <x-button label="New Department" icon="o-plus" class="btn-primary" wire:click="openCreateModal" />
         </x-slot:actions>
@@ -134,8 +166,10 @@ new #[Title('Departments Management')] class extends Component {
                 <thead>
                     <tr class="bg-neutral-50 dark:bg-neutral-800/50 text-gray-500 uppercase text-[10px]">
                         <th>Department Name</th>
+                        <th>Parent Department</th>
                         <th>Slug</th>
                         <th>Description</th>
+                        <th>Sub-Departments</th>
                         <th>Roles Count</th>
                     </tr>
                 </thead>
@@ -149,10 +183,22 @@ new #[Title('Departments Management')] class extends Component {
                                 </a>
                             </td>
                             <td>
+                                @if($dept->parent)
+                                    <span class="badge badge-outline badge-primary badge-sm font-semibold">
+                                        🏢 {{ $dept->parent->name }}
+                                    </span>
+                                @else
+                                    <span class="text-gray-400 italic">Root Department</span>
+                                @endif
+                            </td>
+                            <td>
                                 <span class="font-mono text-gray-400">{{ $dept->slug }}</span>
                             </td>
                             <td class="truncate max-w-xs text-gray-500">
                                 {{ $dept->description ?? 'No description' }}
+                            </td>
+                            <td>
+                                <span class="badge badge-ghost badge-sm font-medium">{{ $dept->children_count }} Sub-depts</span>
                             </td>
                             <td>
                                 <span class="badge badge-neutral badge-sm">{{ $dept->roles_count }} Roles</span>
@@ -160,7 +206,7 @@ new #[Title('Departments Management')] class extends Component {
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-12 text-gray-500">
+                            <td colspan="6" class="text-center py-12 text-gray-500">
                                 <x-icon name="o-user-group" class="w-12 h-12 mx-auto mb-2 text-gray-400" />
                                 <p class="text-lg font-semibold">No departments found</p>
                                 <p class="text-xs text-gray-400 mt-1">
@@ -186,7 +232,20 @@ new #[Title('Departments Management')] class extends Component {
     <!-- Create / Edit Department Modal -->
     <x-modal wire:model="departmentModal" title="{{ $editingDepartmentId ? 'Edit Department' : 'Create New Department' }}">
         <div class="space-y-4">
-            <x-input label="Department Name" wire:model="name" placeholder="e.g. Engineering" required />
+            <x-input label="Department Name" wire:model="name" placeholder="e.g. Engineering or Bookkeeping" required />
+            
+            <div class="form-control w-full">
+                <label class="label">
+                    <span class="label-text font-semibold text-xs">Parent Department (Optional)</span>
+                </label>
+                <select wire:model="parent_department_id" class="select select-bordered w-full text-xs">
+                    <option value="">None (Root Department)</option>
+                    @foreach($this->availableParents as $parentOption)
+                        <option value="{{ $parentOption->id }}">🏢 {{ $parentOption->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
             <x-textarea label="Description" wire:model="description" placeholder="Brief description of the department's responsibilities..." rows="3" />
         </div>
 

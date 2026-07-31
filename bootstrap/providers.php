@@ -2,9 +2,12 @@
 
 use App\Providers\AppServiceProvider;
 use App\Providers\FortifyServiceProvider;
+use Modules\Chat\Providers\ChatServiceProvider;
+use Modules\Webmail\Providers\WebmailServiceProvider;
 
 return [
     AppServiceProvider::class,
     FortifyServiceProvider::class,
-    Modules\Webmail\Providers\WebmailServiceProvider::class,
+    WebmailServiceProvider::class,
+    ChatServiceProvider::class,
 ];

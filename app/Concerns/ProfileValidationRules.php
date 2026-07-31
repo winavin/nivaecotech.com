@@ -18,6 +18,7 @@ trait ProfileValidationRules
         return [
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
+            'mobile' => $this->mobileRules($userId),
         ];
     }
 
@@ -39,10 +40,27 @@ trait ProfileValidationRules
     protected function emailRules(?int $userId = null): array
     {
         return [
-            'required',
+            'nullable',
             'string',
             'email',
             'max:255',
+            $userId === null
+                ? Rule::unique(User::class)
+                : Rule::unique(User::class)->ignore($userId),
+        ];
+    }
+
+    /**
+     * Get the validation rules used to validate user mobile numbers.
+     *
+     * @return array<int, ValidationRule|array<mixed>|string>
+     */
+    protected function mobileRules(?int $userId = null): array
+    {
+        return [
+            'nullable',
+            'string',
+            'max:20',
             $userId === null
                 ? Rule::unique(User::class)
                 : Rule::unique(User::class)->ignore($userId),

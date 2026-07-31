@@ -1,0 +1,11 @@
+{
+    "name": "Chat",
+    "alias": "chat",
+    "description": "In-App Team & Project Chat Module with Multi-File Uploads and Direct Messaging",
+    "keywords": ["chat", "messaging", "teams", "projects", "p2p"],
+    "priority": 0,
+    "providers": [
+        "Modules\\Chat\\Providers\\ChatServiceProvider"
+    ],
+    "files": []
+}

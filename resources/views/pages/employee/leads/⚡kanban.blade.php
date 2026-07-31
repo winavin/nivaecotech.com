@@ -255,9 +255,23 @@ new #[Title('Leads Kanban Board')] class extends Component {
     }
 
     #[Computed]
-    public function productsList(): \Illuminate\Database\Eloquent\Collection
+    public function productsList()
     {
-        return Product::orderBy('name')->get();
+        $userId = $this->assigned_user_id ?: auth()->id();
+        $user = $userId ? User::with('teams')->find($userId) : null;
+        $userTeamIds = $user ? $user->teams->pluck('id')->toArray() : [];
+
+        $associatedProductIds = !empty($userTeamIds)
+            ? Product::whereHas('teams', fn ($q) => $q->whereIn('teams.id', $userTeamIds))->pluck('id')->toArray()
+            : [];
+
+        return Product::all()->map(function ($p) use ($associatedProductIds) {
+            $p->is_priority = in_array($p->id, $associatedProductIds);
+
+            return $p;
+        })->sortBy(function ($p) {
+            return [$p->is_priority ? 0 : 1, $p->name];
+        })->values();
     }
 
     #[Computed]

@@ -38,7 +38,7 @@ new #[Title('Lead Details')] class extends Component {
 
     public function mount(Lead $lead): void
     {
-        $this->lead = $lead->load(['clientBusiness', 'pipeline', 'stage', 'product', 'project', 'assignedUser']);
+        $this->lead = $lead->load(['clientBusiness', 'pipeline', 'stage', 'product', 'project', 'assignedUser', 'chatRooms']);
     }
 
     public function openEditModal(): void
@@ -160,6 +160,9 @@ new #[Title('Lead Details')] class extends Component {
     <x-header title="{{ $this->lead->name }}" subtitle="Lead / Pipeline Opportunity Overview" separator>
         <x-slot:actions>
             <x-button label="Back to Leads" icon="o-arrow-left" class="btn-ghost btn-sm" :link="route('leads.index')" wire:navigate />
+            @if($this->lead->chatRooms->isNotEmpty())
+                <x-button label="Lead Chat" icon="o-chat-bubble-left-right" class="btn-primary btn-sm" :link="route('chat.room', ['room' => $this->lead->chatRooms->first()->id])" />
+            @endif
             <x-button label="Edit Lead" icon="o-pencil" class="btn-outline btn-primary btn-sm" wire:click="openEditModal" />
             <x-button label="Delete" icon="o-trash" class="btn-outline btn-error btn-sm" wire:click="deleteLead" wire:confirm="Are you sure you want to delete lead '{{ $this->lead->name }}'? This action cannot be undone." />
         </x-slot:actions>

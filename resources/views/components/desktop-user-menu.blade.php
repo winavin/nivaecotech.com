@@ -19,7 +19,7 @@
         <x-menu-separator />
         <form method="POST" action="{{ route('logout') }}" class="w-full">
             @csrf
-            <x-menu-item title="{{ __('Log out') }}" icon="o-arrow-right-start-on-rectangle" type="submit" class="text-error" data-test="logout-button" />
+            <x-menu-item title="{{ __('Log out') }}" icon="o-arrow-right-start-on-rectangle" onclick="event.preventDefault(); this.closest('form').submit();" class="text-error cursor-pointer" data-test="logout-button" />
         </form>
     </x-dropdown>
 </div>

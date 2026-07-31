@@ -9,8 +9,10 @@ class WebmailServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
-        $this->loadViewsFrom(__DIR__ . '/../Resources/views', 'webmail');
+        $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+        if (is_dir($viewPath = __DIR__.'/../Resources/views')) {
+            $this->loadViewsFrom($viewPath, 'webmail');
+        }
 
         $this->registerRoutes();
     }
@@ -22,7 +24,7 @@ class WebmailServiceProvider extends ServiceProvider
 
     protected function registerRoutes(): void
     {
-        Route::middleware(['web', 'auth', 'verified'])
-            ->group(__DIR__ . '/../Routes/web.php');
+        Route::middleware(['web', 'auth', 'verified', 'user.type:employee,admin,super_admin'])
+            ->group(__DIR__.'/../Routes/web.php');
     }
 }

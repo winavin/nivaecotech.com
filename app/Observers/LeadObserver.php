@@ -3,7 +3,11 @@
 namespace App\Observers;
 
 use App\Models\Lead;
+use App\Models\Project;
+use App\Models\Team;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Modules\Chat\Models\ChatRoom;
 
 class LeadObserver
 {
@@ -75,5 +79,54 @@ class LeadObserver
                 $lead->position = $newPosition;
             }
         });
+    }
+
+    /**
+     * Handle the Lead "created" event.
+     */
+    public function created(Lead $lead): void
+    {
+        $this->ensureLeadChatRooms($lead);
+    }
+
+    /**
+     * Ensure chat rooms exist for the lead per team.
+     */
+    public function ensureLeadChatRooms(Lead $lead): void
+    {
+        $teams = collect();
+
+        // 1. Teams attached to lead's project
+        if ($lead->project_id) {
+            $project = $lead->project ?: Project::find($lead->project_id);
+            if ($project) {
+                $teams = $teams->merge($project->teams);
+            }
+        }
+
+        // 2. Teams of assigned representative
+        if ($lead->assigned_user_id) {
+            $assignedUser = $lead->assignedUser ?: User::find($lead->assigned_user_id);
+            if ($assignedUser) {
+                $teams = $teams->merge($assignedUser->teams);
+            }
+        }
+
+        $teams = $teams->unique('id');
+
+        if ($teams->isNotEmpty()) {
+            foreach ($teams as $team) {
+                ChatRoom::firstOrCreateForLead($lead, $team);
+            }
+        } else {
+            $allTeams = Team::all();
+            if ($allTeams->isNotEmpty()) {
+                foreach ($allTeams as $team) {
+                    ChatRoom::firstOrCreateForLead($lead, $team);
+                }
+            } else {
+                ChatRoom::firstOrCreateForLead($lead);
+            }
+        }
     }
 }

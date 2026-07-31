@@ -5,7 +5,7 @@
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
-        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
+        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6" autocomplete="off">
             @csrf
             <!-- Name -->
             <x-input
@@ -15,7 +15,7 @@
                 type="text"
                 required
                 autofocus
-                autocomplete="name"
+                autocomplete="off"
                 placeholder="{{ __('Full name') }}"
                 icon="o-user"
             />
@@ -27,7 +27,7 @@
                 value="{{ old('email') }}"
                 type="email"
                 required
-                autocomplete="email"
+                autocomplete="off"
                 placeholder="email@example.com"
                 icon="o-envelope"
             />

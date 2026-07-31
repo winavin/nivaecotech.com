@@ -173,13 +173,13 @@ new #[Title('Security settings')] class extends Component {
     <h1 class="sr-only">{{ __('Security settings') }}</h1>
 
     <x-pages::settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
-        <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6">
+        <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6" autocomplete="off">
             <x-input
                 wire:model="current_password"
                 label="{{ __('Current password') }}"
                 type="password"
                 required
-                autocomplete="current-password"
+                autocomplete="new-password"
                 icon="o-key"
             />
             <x-input

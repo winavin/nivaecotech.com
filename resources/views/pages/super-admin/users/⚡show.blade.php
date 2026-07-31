@@ -54,7 +54,12 @@ new #[Title('User Profile')] class extends Component {
             <div class="space-y-3 text-xs">
                 <div>
                     <span class="text-gray-400 uppercase font-semibold block">Email Address</span>
-                    <span class="font-bold text-base-content">{{ $this->user->email }}</span>
+                    <span class="font-bold text-base-content">{{ $this->user->email ?? 'N/A' }}</span>
+                </div>
+
+                <div>
+                    <span class="text-gray-400 uppercase font-semibold block">Mobile Number</span>
+                    <span class="font-bold text-base-content">{{ $this->user->mobile ?? 'N/A' }}</span>
                 </div>
 
                 <div>

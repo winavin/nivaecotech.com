@@ -5,7 +5,10 @@ namespace App\Models;
 use Database\Factories\DepartmentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Chat\Models\ChatRoom;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -15,10 +18,41 @@ class Department extends Model
     use HasFactory, HasSlug;
 
     protected $fillable = [
+        'parent_department_id',
         'name',
         'slug',
         'description',
     ];
+
+    /**
+     * Get the parent department.
+     *
+     * @return BelongsTo<Department, $this>
+     */
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(Department::class, 'parent_department_id');
+    }
+
+    /**
+     * Get the immediate sub-departments.
+     *
+     * @return HasMany<Department, $this>
+     */
+    public function children(): HasMany
+    {
+        return $this->hasMany(Department::class, 'parent_department_id');
+    }
+
+    /**
+     * Get all recursive sub-departments.
+     *
+     * @return HasMany<Department, $this>
+     */
+    public function allChildren(): HasMany
+    {
+        return $this->children()->with('allChildren');
+    }
 
     /**
      * Get the options for generating the slug.
@@ -58,5 +92,15 @@ class Department extends Model
     public function pipelines(): HasMany
     {
         return $this->hasMany(Pipeline::class);
+    }
+
+    /**
+     * Get associated chat room for department.
+     *
+     * @return HasOne<ChatRoom, $this>
+     */
+    public function chatRoom(): HasOne
+    {
+        return $this->hasOne(ChatRoom::class);
     }
 }

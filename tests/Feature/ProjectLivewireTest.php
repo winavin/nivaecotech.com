@@ -26,7 +26,7 @@ test('user can create capex solar project via livewire component', function () {
     $dept = Department::create(['name' => 'Solar Engineering', 'slug' => 'solar-engineering']);
 
     Livewire::actingAs($user)
-        ->test('pages::projects')
+        ->test('pages::employee.projects.index')
         ->set('code', 'PRJ-CAP-2026-999')
         ->set('name', '5MW Ground Mounted Solar Park')
         ->set('slug', '5mw-ground-mounted-solar-park')
@@ -62,7 +62,7 @@ test('user can create opex and maintenance projects', function () {
 
     // Create OPEX
     Livewire::actingAs($user)
-        ->test('pages::projects')
+        ->test('pages::employee.projects.index')
         ->set('code', 'PRJ-OPX-2026-101')
         ->set('name', 'Rooftop RESCO 500kWp')
         ->set('slug', 'rooftop-resco-500kwp')
@@ -82,7 +82,7 @@ test('user can create opex and maintenance projects', function () {
 
     // Create Maintenance
     Livewire::actingAs($user)
-        ->test('pages::projects')
+        ->test('pages::employee.projects.index')
         ->set('code', 'PRJ-MNT-2026-202')
         ->set('name', '10MW Solar Park O&M Contract')
         ->set('slug', '10mw-solar-park-om-contract')
@@ -108,7 +108,7 @@ test('user can filter projects by project type', function () {
     $opexProject = Project::factory()->create(['type' => 'opex', 'name' => 'Opex Rooftop']);
 
     Livewire::actingAs($user)
-        ->test('pages::projects')
+        ->test('pages::employee.projects.index')
         ->set('typeFilter', 'capex')
         ->assertSee('Capex Solar Park')
         ->assertDontSee('Opex Rooftop');
@@ -119,7 +119,7 @@ test('user can delete solar project via livewire component', function () {
     $project = Project::factory()->create(['name' => 'Project To Delete']);
 
     Livewire::actingAs($user)
-        ->test('pages::projects')
+        ->test('pages::employee.projects.index')
         ->call('deleteProject', $project->id);
 
     $this->assertDatabaseMissing('projects', ['id' => $project->id]);

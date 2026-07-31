@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             PositionSeeder::class,
             ProductSeeder::class,
             PipelineSeeder::class,
+            TeamSeeder::class,
             ClientSeeder::class,
             ProjectSeeder::class,
             ProjectUserPositionSeeder::class,

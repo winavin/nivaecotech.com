@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Product;
+use App\Models\Team;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -16,9 +17,11 @@ new #[Title('Solar Products Catalog')] class extends Component {
     public bool $productModal = false;
     public ?int $editingProductId = null;
     public string $name = '';
+    public string $category = 'Solar Projects';
     public string $description = '';
     public ?float $price = null;
     public string $unit = '';
+    public array $selectedTeams = [];
 
     public function mount(): void
     {
@@ -39,12 +42,14 @@ new #[Title('Solar Products Catalog')] class extends Component {
     public function openEditModal(int $id): void
     {
         $this->resetForm();
-        $prod = Product::findOrFail($id);
+        $prod = Product::with('teams')->findOrFail($id);
         $this->editingProductId = $prod->id;
         $this->name = $prod->name;
+        $this->category = $prod->category ?? 'Solar Projects';
         $this->description = $prod->description ?? '';
         $this->price = (float) $prod->price;
         $this->unit = $prod->unit ?? '';
+        $this->selectedTeams = $prod->teams->pluck('id')->map(fn ($id) => (string) $id)->toArray();
         $this->productModal = true;
     }
 
@@ -52,20 +57,25 @@ new #[Title('Solar Products Catalog')] class extends Component {
     {
         $this->validate([
             'name' => 'required|string|max:255',
+            'category' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'unit' => 'nullable|string|max:50',
+            'selectedTeams' => 'array',
         ]);
 
-        Product::updateOrCreate(
+        $prod = Product::updateOrCreate(
             ['id' => $this->editingProductId],
             [
                 'name' => $this->name,
+                'category' => $this->category ?: 'Solar Projects',
                 'description' => $this->description ?: null,
                 'price' => $this->price ?? 0,
                 'unit' => $this->unit ?: null,
             ]
         );
+
+        $prod->teams()->sync($this->selectedTeams);
 
         $isEdit = (bool) $this->editingProductId;
         $this->productModal = false;
@@ -91,9 +101,11 @@ new #[Title('Solar Products Catalog')] class extends Component {
     {
         $this->editingProductId = null;
         $this->name = '';
+        $this->category = 'Solar Projects';
         $this->description = '';
         $this->price = null;
         $this->unit = '';
+        $this->selectedTeams = [];
         $this->resetValidation();
     }
 
@@ -101,14 +113,22 @@ new #[Title('Solar Products Catalog')] class extends Component {
     public function products()
     {
         return Product::query()
+            ->with(['teams'])
             ->withCount('leads')
             ->when($this->search, function ($query) {
                 $query->where('name', 'like', '%'.$this->search.'%')
+                    ->orWhere('category', 'like', '%'.$this->search.'%')
                     ->orWhere('description', 'like', '%'.$this->search.'%')
                     ->orWhere('unit', 'like', '%'.$this->search.'%');
             })
             ->latest()
             ->paginate(9);
+    }
+
+    #[Computed]
+    public function teamsList()
+    {
+        return Team::orderBy('name')->get();
     }
 }; ?>
 
@@ -123,7 +143,7 @@ new #[Title('Solar Products Catalog')] class extends Component {
     <x-card class="bg-base-100 shadow-sm border border-neutral-200 dark:border-neutral-700">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="w-full md:w-96">
-                <x-input icon="o-magnifying-glass" placeholder="Search by product name, unit..." type="search" name="search_query" wire:model.live.debounce.300ms="search" clearable autocomplete="off" />
+                <x-input icon="o-magnifying-glass" placeholder="Search product name, category, unit..." type="search" name="search_query" wire:model.live.debounce.300ms="search" clearable autocomplete="off" />
             </div>
             <div class="text-xs text-gray-500">
                 Total Products: <strong class="text-primary">{{ $this->products->total() }}</strong>
@@ -151,6 +171,14 @@ new #[Title('Solar Products Catalog')] class extends Component {
 
                     <x-slot:actions>
                         <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-1.5">
+                                @if($prod->category)
+                                    <span class="badge badge-outline badge-sm text-xs">{{ $prod->category }}</span>
+                                @endif
+                                @foreach($prod->teams as $tm)
+                                    <span class="badge badge-primary badge-sm text-xs">{{ $tm->name }}</span>
+                                @endforeach
+                            </div>
                             <div class="text-right">
                                 <span class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
                                     ₹{{ number_format($prod->price, 2) }}
@@ -190,11 +218,25 @@ new #[Title('Solar Products Catalog')] class extends Component {
     <!-- Create / Edit Product Modal -->
     <x-modal wire:model="productModal" title="{{ $editingProductId ? 'Edit Product' : 'Add New Product' }}" class="max-w-lg">
         <div class="space-y-4">
-            <x-input label="Product / Service Name" wire:model="name" placeholder="e.g. Monocrystalline Solar Panel 550Wp" required />
+            <x-input label="Product / Service Name" wire:model="name" placeholder="e.g. Rooftop: New" required />
+
+            <x-input label="Category" wire:model="category" placeholder="e.g. Solar Projects" required />
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <x-input label="Price (₹)" type="number" step="0.01" wire:model="price" placeholder="e.g. 14500" required />
-                <x-input label="Unit of Measurement" wire:model="unit" placeholder="e.g. Module, kWp, Unit, Day" />
+                <x-input label="Price (₹)" type="number" step="0.01" wire:model="price" placeholder="e.g. 45000" required />
+                <x-input label="Unit of Measurement" wire:model="unit" placeholder="e.g. kWp, kWp/Year" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1">Associated Teams (Priority for Team Members)</label>
+                <div class="space-y-1.5 max-h-36 overflow-y-auto p-2 border border-base-300 rounded-lg">
+                    @foreach($this->teamsList as $tm)
+                        <label class="flex items-center gap-2 text-xs cursor-pointer">
+                            <input type="checkbox" value="{{ $tm->id }}" wire:model="selectedTeams" class="checkbox checkbox-primary checkbox-xs" />
+                            <span>{{ $tm->name }}</span>
+                        </label>
+                    @endforeach
+                </div>
             </div>
 
             <x-textarea label="Product Description & Specs" wire:model="description" placeholder="Technical details, warranty notes, manufacturer..." rows="3" />

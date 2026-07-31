@@ -5,7 +5,6 @@ namespace Modules\Webmail\Services;
 use Exception;
 use Illuminate\Support\Facades\Storage;
 use Modules\Webmail\Models\EmailAccount;
-use Modules\Webmail\Models\EmailAttachment;
 use Modules\Webmail\Models\EmailMessage;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
@@ -37,9 +36,10 @@ class EmailService
         try {
             $transport->start();
             $transport->stop();
+
             return true;
         } catch (Exception $e) {
-            throw new Exception("SMTP Connection Failed: " . $e->getMessage());
+            throw new Exception('SMTP Connection Failed: '.$e->getMessage());
         }
     }
 
@@ -57,7 +57,7 @@ class EmailService
 
         // Try PHP imap_open if extension exists
         if (function_exists('imap_open')) {
-            $flags = '/' . $protocol;
+            $flags = '/'.$protocol;
             if ($encryption === 'ssl') {
                 $flags .= '/ssl';
             } elseif ($encryption === 'tls') {
@@ -66,10 +66,11 @@ class EmailService
                 $flags .= '/notls/novalidate-cert';
             }
 
-            $mailbox = '{' . $host . ':' . $port . $flags . '}INBOX';
+            $mailbox = '{'.$host.':'.$port.$flags.'}INBOX';
             $connection = @imap_open($mailbox, $username, $password, OP_HALFOPEN, 1);
             if ($connection) {
                 imap_close($connection);
+
                 return true;
             }
         }
@@ -83,50 +84,50 @@ class EmailService
             ],
         ]);
 
-        $fp = @stream_socket_client($sslPrefix . $host . ':' . $port, $errno, $errstr, 10, STREAM_CLIENT_CONNECT, $context);
-        if (!$fp) {
+        $fp = @stream_socket_client($sslPrefix.$host.':'.$port, $errno, $errstr, 10, STREAM_CLIENT_CONNECT, $context);
+        if (! $fp) {
             throw new Exception("Unable to connect to {$protocol} server at {$host}:{$port} ({$errstr})");
         }
 
         $greeting = fgets($fp, 512);
         if ($protocol === 'pop3') {
             if (str_starts_with($greeting, '+OK')) {
-                fputs($fp, "USER {$username}\r\n");
+                fwrite($fp, "USER {$username}\r\n");
                 $userResp = fgets($fp, 512);
-                fputs($fp, "PASS {$password}\r\n");
+                fwrite($fp, "PASS {$password}\r\n");
                 $passResp = fgets($fp, 512);
-                fputs($fp, "QUIT\r\n");
+                fwrite($fp, "QUIT\r\n");
                 fclose($fp);
 
                 if (str_starts_with($passResp, '+OK')) {
                     return true;
                 }
-                throw new Exception("POP3 authentication failed: " . trim($passResp));
+                throw new Exception('POP3 authentication failed: '.trim($passResp));
             }
         } else {
             // IMAP
             if (str_starts_with($greeting, '* OK')) {
-                fputs($fp, "A001 LOGIN \"{$username}\" \"{$password}\"\r\n");
+                fwrite($fp, "A001 LOGIN \"{$username}\" \"{$password}\"\r\n");
                 $loginResp = '';
-                while (!feof($fp)) {
+                while (! feof($fp)) {
                     $line = fgets($fp, 512);
                     $loginResp .= $line;
                     if (str_contains($line, 'A001 OK') || str_contains($line, 'A001 NO') || str_contains($line, 'A001 BAD')) {
                         break;
                     }
                 }
-                fputs($fp, "A002 LOGOUT\r\n");
+                fwrite($fp, "A002 LOGOUT\r\n");
                 fclose($fp);
 
                 if (str_contains($loginResp, 'A001 OK')) {
                     return true;
                 }
-                throw new Exception("IMAP authentication failed: " . trim($loginResp));
+                throw new Exception('IMAP authentication failed: '.trim($loginResp));
             }
         }
 
         fclose($fp);
-        throw new Exception("Server response invalid: " . trim($greeting));
+        throw new Exception('Server response invalid: '.trim($greeting));
     }
 
     /**
@@ -143,7 +144,7 @@ class EmailService
         $transport->setPassword($account->smtp_password);
 
         $mailer = new Mailer($transport);
-        $email = (new Email())
+        $email = (new Email)
             ->from(new Address($account->email, $account->name))
             ->subject($data['subject'] ?? '(No Subject)');
 
@@ -153,14 +154,14 @@ class EmailService
             $email->addTo($toEmail);
         }
 
-        if (!empty($data['cc'])) {
+        if (! empty($data['cc'])) {
             $cc = is_array($data['cc']) ? array_filter($data['cc']) : array_filter(array_map('trim', explode(',', $data['cc'])));
             foreach ($cc as $ccEmail) {
                 $email->addCc($ccEmail);
             }
         }
 
-        if (!empty($data['bcc'])) {
+        if (! empty($data['bcc'])) {
             $bcc = is_array($data['bcc']) ? array_filter($data['bcc']) : array_filter(array_map('trim', explode(',', $data['bcc'])));
             foreach ($bcc as $bccEmail) {
                 $email->addBcc($bccEmail);
@@ -168,7 +169,7 @@ class EmailService
         }
 
         $email->html($data['body_html'] ?? nl2br(e($data['body_plain'] ?? '')));
-        if (!empty($data['body_plain'])) {
+        if (! empty($data['body_plain'])) {
             $email->text($data['body_plain']);
         }
 
@@ -226,7 +227,7 @@ class EmailService
 
         // Try PHP imap_open if available
         if (function_exists('imap_open')) {
-            $flags = '/' . strtolower($account->protocol);
+            $flags = '/'.strtolower($account->protocol);
             $encryption = strtolower($account->incoming_encryption);
             if ($encryption === 'ssl') {
                 $flags .= '/ssl';
@@ -236,7 +237,7 @@ class EmailService
                 $flags .= '/notls/novalidate-cert';
             }
 
-            $mailbox = '{' . $account->incoming_host . ':' . $account->incoming_port . $flags . '}INBOX';
+            $mailbox = '{'.$account->incoming_host.':'.$account->incoming_port.$flags.'}INBOX';
             $inbox = @imap_open($mailbox, $account->incoming_username, $account->incoming_password);
 
             if ($inbox) {
@@ -246,7 +247,9 @@ class EmailService
                     foreach (array_slice($emails, 0, 20) as $emailNumber) {
                         $overview = imap_fetch_overview($inbox, $emailNumber, 0);
                         $header = $overview[0] ?? null;
-                        if (!$header) continue;
+                        if (! $header) {
+                            continue;
+                        }
 
                         $uid = imap_uid($inbox, $emailNumber);
                         $messageId = $header->message_id ?? (string) $uid;
@@ -283,6 +286,7 @@ class EmailService
         }
 
         $account->update(['last_synced_at' => now()]);
+
         return $fetchedCount;
     }
 }

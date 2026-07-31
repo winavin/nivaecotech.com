@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use Livewire\Volt\Volt;
 use Modules\Webmail\Models\EmailAccount;
 use Modules\Webmail\Models\EmailMessage;
 

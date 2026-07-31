@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Department;
 use App\Models\Project;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -208,11 +209,43 @@ class ProjectSeeder extends Seeder
             ],
         ];
 
+        $rooftopTeam = Team::where('name', 'Rooftop Solar Sales Team')->first();
+        $openAccessTeam = Team::where('name', 'Open Access Sales Team')->first();
+        $epcTeam = Team::where('name', 'Solar EPC & Execution Team')->first();
+        $omTeam = Team::where('name', 'Solar Operations & Maintenance Team')->first();
+
         foreach ($sampleProjects as $projectData) {
-            Project::updateOrCreate(
+            $project = Project::updateOrCreate(
                 ['code' => $projectData['code']],
                 $projectData
             );
+
+            // Connect team(s) with project based on project type & system_type
+            $teamIds = [];
+
+            if ($project->type === 'maintenance') {
+                if ($omTeam) {
+                    $teamIds[$omTeam->id] = ['start_date' => $project->start_date];
+                }
+            } else {
+                if ($project->system_type === 'rooftop') {
+                    if ($rooftopTeam) {
+                        $teamIds[$rooftopTeam->id] = ['start_date' => $project->start_date];
+                    }
+                } else {
+                    if ($openAccessTeam) {
+                        $teamIds[$openAccessTeam->id] = ['start_date' => $project->start_date];
+                    }
+                }
+
+                if ($epcTeam) {
+                    $teamIds[$epcTeam->id] = ['start_date' => $project->start_date];
+                }
+            }
+
+            if (! empty($teamIds)) {
+                $project->teams()->sync($teamIds);
+            }
         }
     }
 }
