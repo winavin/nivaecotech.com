@@ -54,10 +54,6 @@ jobs:
             **/tests/**
             **/phpunit.xml
             **/.env*
-            **/storage/logs/**
-            **/storage/framework/cache/**
-            **/storage/framework/sessions/**
-            **/storage/framework/views/**
             **/_references/**
             **/.agents/**
             **/.claude/**
