@@ -1,695 +1,680 @@
-@extends('layouts.guest')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niva Ecotech Pvt. Ltd. — Solar EPC, BESS, Open Access &amp; Rooftop Power Plants</title>
+<meta name="description" content="Niva Ecotech: Utility-scale solar parks, rooftop solar EPC, open access solar and battery energy storage systems. 9+ years, 2000+ MW delivered across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1614;
+  --deep:#0E2623;
+  --deep-2:#153A35;
+  --deep-3:#1B4941;
+  --paper:#EEF0E7;
+  --paper-2:#E3E6D9;
+  --amber:#EE7532;
+  --brand-gradient:linear-gradient(135deg, #F6A753, #EE7532);
+  --amber-soft:#F6A753;
+  --copper:#C1592C;
+  --white:#F7F5EE;
+  --line-dark:rgba(238,117,50,0.22);
+  --line-light:rgba(10,22,20,0.12);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;line-height:1.08;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:0.5;display:inline-block;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+}
 
-@section('title', 'Niva Ecotech - Sustainable Excellence')
-@section('description', 'Empowering Your Future with Sustainable Excellence - Utility Scale and Rooftop Solar Solutions')
+/* ===== NAV ===== */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(14,38,35,0.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-dark);
+  color:var(--white);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:var(--maxw);margin:0 auto;}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-mark{
+  width:38px;height:38px;border-radius:9px;
+  background:linear-gradient(135deg,var(--amber),var(--copper));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;color:var(--ink);font-size:16px;
+  flex-shrink:0;
+}
+.brand-text{line-height:1.2; padding-left: 6px;}
+.brand-text strong{font-family:var(--font-display);font-size:16.5px;letter-spacing:0.01em;display:block;}
+.brand-text span{font-family:var(--font-mono);font-size:10.5px;color:var(--amber-soft);text-transform:uppercase;letter-spacing:0.08em;}
+nav.links{display:flex;gap:28px;align-items:center;}
+nav.links a{font-size:14.5px;color:rgba(247,245,238,0.78);position:relative;padding:4px 0;transition:color .2s;}
+nav.links a:hover,nav.links a.active{color:var(--white);}
+nav.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--brand-gradient);border-radius:2px;}
+.nav-cta{
+  font-family:var(--font-mono);font-size:13px;
+  background:var(--brand-gradient);color:var(--ink);
+  padding:9px 16px;border-radius:7px;font-weight:500;
+  white-space:nowrap;transition:background .2s, transform .2s;
+}
+.nav-cta:hover{background:var(--amber-soft);transform:translateY(-1px);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.burger span{width:22px;height:2px;background:var(--white);border-radius:2px;}
+@media (max-width:920px){
+  nav.links{position:fixed;top:71px;left:0;right:0;bottom:0;background:var(--deep);flex-direction:column;padding:36px 28px;gap:22px;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto;}
+  nav.links.open{transform:translateX(0);}
+  nav.links a{font-size:19px;}
+  .nav-cta{display:none;}
+  .burger{display:flex;}
+  .brand-text{display:none;}
+}
 
-@section('content')
-    <!-- Premium Hero Section with Auto-Playing Animation -->
-    <section id="hero-section" class="relative h-screen w-full bg-white" x-data="heroAnimation()" x-init="init()">
-        <!-- Canvas Container -->
-        <div class="relative h-full w-full overflow-hidden bg-white">
-            <!-- Placeholder Image (First Frame) - Visible immediately -->
-            <img src="{{ asset('sequence/ezgif-frame-001.jpg') }}" alt="" class="absolute inset-0 w-full h-full object-cover z-0">
+/* ===== HERO ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 900px 500px at 78% -10%, rgba(240,169,59,0.16), transparent 60%),
+    linear-gradient(180deg,var(--deep) 0%, var(--deep-2) 100%);
+  color:var(--white);
+  padding:88px 0 0;
+}
+.panel-grid{
+  position:absolute;inset:0;opacity:0.5;pointer-events:none;
+  background-image:
+    linear-gradient(var(--line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(180deg, transparent, black 15%, black 65%, transparent);
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;padding-bottom:60px;}
+.hero h1{font-size:clamp(34px,4.6vw,58px);margin-bottom:22px;}
+.hero h1 em{font-style:normal;background:var(--brand-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p.lede{font-size:17.5px;color:rgba(247,245,238,0.82);max-width:520px;margin-bottom:30px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px;}
+.btn{
+  font-family:var(--font-body);font-weight:600;font-size:14.5px;
+  padding:14px 24px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;
+  transition:transform .2s, box-shadow .2s, background .2s;
+  border:1px solid transparent;cursor:pointer;
+}
+.btn-primary{background:var(--brand-gradient);color:var(--ink);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(240,169,59,0.5);}
+.btn-ghost{border-color:rgba(247,245,238,0.3);color:var(--white);}
+.btn-ghost:hover{border-color:var(--amber-soft);color:var(--amber-soft);}
 
-            <!-- Canvas -->
-            <canvas x-ref="canvas" class="relative w-full h-full object-cover z-10"
-                :class="{ 'opacity-0': !loaded, 'opacity-100 transition-opacity duration-300': loaded }"></canvas>
+/* power flow meter — signature element */
+.meter{position:relative;}
+.meter-svg{width:100%;height:auto;}
+.meter-label{font-family:var(--font-mono);font-size:10px;fill:rgba(247,245,238,0.55);letter-spacing:0.05em;text-transform:uppercase;}
+.meter-value{font-family:var(--font-mono);font-size:13px;fill:var(--amber-soft);font-weight:500;}
+.flow-dot{animation:flow 3.4s linear infinite;}
+@keyframes flow{
+  0%{offset-distance:0%;opacity:0;}
+  8%{opacity:1;}
+  92%{opacity:1;}
+  100%{offset-distance:100%;opacity:0;}
+}
+.flow-path{offset-path:path('M8,90 C120,90 140,20 260,20 S 400,90 520,90 S 620,20 700,20');}
 
-            <!-- Background Overlay (No Blur, Tint at End) -->
-            <div class="absolute inset-0 transition-colors duration-2000 ease-linear z-20"
-                :class="animationEnded ? 'bg-white/60' : 'bg-white/0'"></div>
+.stat-strip{
+  border-top:1px solid var(--line-dark);
+  background:rgba(0,0,0,0.14);
+  position:relative;
+}
+.stat-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-cell{padding:26px 24px;border-right:1px solid var(--line-dark);}
+.stat-cell:last-child{border-right:none;}
+.stat-num{font-family:var(--font-mono);font-size:clamp(24px,3vw,34px);color:var(--amber-soft);font-weight:500;}
+.stat-num sup{font-size:0.5em;top:-0.9em;background:var(--brand-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-cap{font-size:12.5px;color:rgba(247,245,238,0.65);margin-top:4px;text-transform:uppercase;letter-spacing:0.06em;}
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;}
+  .stat-strip .wrap{grid-template-columns:repeat(2,1fr);}
+  .stat-cell{border-bottom:1px solid var(--line-dark);}
+}
 
-            <!-- Text Overlay -->
-            <div
-                class="absolute inset-0 pointer-events-none flex items-center justify-center text-center px-4 md:px-6 z-30">
-                <div class="relative" x-transition:enter="transition ease-out duration-1000 delay-500"
-                    x-transition:enter-start="opacity-0 translate-y-10"
-                    x-transition:enter-end="opacity-100 translate-y-0">
-                    <div class="relative p-6 md:p-10">
-                        <h1
-                            class="text-3xl sm:text-4xl md:text-7xl font-extrabold text-slate-900 mb-3 md:mb-4 tracking-tight leading-tight">
-                            Engineering Solar. Sustaining Impact.</h1>
-                        <p
-                            class="text-base sm:text-lg md:text-2xl text-slate-900 mb-6 md:mb-8 max-w-3xl mx-auto font-bold px-2">
-                            Reliable solutions across utility-scale and rooftop solar systems.</p>
-                        <div
-                            class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center pointer-events-auto items-center">
-                            <a href="{{ route('guest.contact') }}"
-                                class="btn w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white border-none rounded-full px-8 md:px-10 py-2 md:py-3 font-bold shadow-xl hover:shadow-2xl transition-all hover:scale-105 min-h-[44px] sm:min-h-[48px]">
-                                Get Started
-                            </a>
-                            <a href="#about-section"
-                                class="btn w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white border-none rounded-full px-8 md:px-10 py-2 md:py-3 font-bold shadow-xl transition-all hover:scale-105 min-h-[44px] sm:min-h-[48px]">
-                                Learn More
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+/* ===== GENERIC SECTION ===== */
+section{padding:96px 0;}
+.section-head{max-width:640px;margin-bottom:52px;}
+.section-head h2{font-size:clamp(26px,3.4vw,38px);}
+.section-head p{color:rgba(10,22,20,0.68);font-size:16px;margin-top:14px;}
+.dark{background:var(--deep);color:var(--white);}
+.dark .section-head p{color:rgba(247,245,238,0.7);}
+.dark .eyebrow{color:var(--amber-soft);}
+.light .eyebrow{color:var(--copper);}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.about-copy p{margin-bottom:16px;color:rgba(10,22,20,0.78);}
+.about-points{list-style:none;margin-top:26px;display:grid;gap:14px;}
+.about-points li{display:flex;gap:12px;align-items:flex-start;font-size:15px;}
+.about-points li::before{
+  content:"";flex-shrink:0;width:8px;height:8px;border-radius:2px;background:var(--copper);margin-top:6px;transform:rotate(45deg);
+}
+.about-media{position:relative;}
+.about-photo{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--deep-3),var(--deep));display:flex;align-items:center;justify-content:center;position:relative;}
+.about-photo .sun-icon{width:56px;height:56px;opacity:0.9;}
+.about-badge{
+  position:absolute;bottom:-24px;left:-24px;background:var(--white);border-radius:12px;padding:18px 22px;
+  box-shadow:0 18px 40px -14px rgba(10,22,20,0.35);border:1px solid var(--line-light);
+}
+.about-badge .num{font-family:var(--font-mono);font-size:26px;color:var(--copper);font-weight:500;}
+.about-badge .cap{font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(10,22,20,0.6);}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr;gap:48px;}.about-badge{position:static;margin-top:16px;display:inline-block;}}
+
+/* ===== WORK PROFILE ===== */
+.profile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.profile-card{
+  background:var(--white);border:1px solid var(--line-light);border-radius:14px;padding:30px 24px;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s;position:relative;overflow:hidden;
+}
+.profile-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(10,22,20,0.28);border-color:var(--copper);}
+.profile-card .idx{font-family:var(--font-mono);font-size:12px;color:var(--copper);letter-spacing:0.08em;}
+.profile-icon{
+  width:46px;height:46px;border-radius:10px;background:var(--paper-2);
+  display:flex;align-items:center;justify-content:center;margin:16px 0 18px;
+}
+.profile-icon svg{width:24px;height:24px;stroke:var(--deep);}
+.profile-card h3{font-size:18px;margin-bottom:10px;}
+.profile-card p{font-size:14px;color:rgba(10,22,20,0.68);}
+.profile-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;}
+.profile-tags span{font-family:var(--font-mono);font-size:10.5px;background:var(--paper-2);padding:4px 8px;border-radius:5px;color:rgba(10,22,20,0.65);}
+@media (max-width:980px){.profile-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.profile-grid{grid-template-columns:1fr;}}
+
+/* ===== METHODOLOGY ===== */
+.method-track{position:relative;}
+.method-list{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;}
+.method-list::before{
+  content:"";position:absolute;top:23px;left:5%;right:5%;height:1px;
+  background:repeating-linear-gradient(90deg, var(--amber) 0 8px, transparent 8px 16px);opacity:0.5;
+}
+.method-step{position:relative;padding:0 12px;text-align:left;}
+.method-num{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line-dark);background:var(--deep-2);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:14px;color:var(--amber-soft);
+  margin-bottom:18px;position:relative;z-index:1;
+}
+.method-step h4{font-size:15px;margin-bottom:8px;color:var(--white);}
+.method-step p{font-size:13px;color:rgba(247,245,238,0.62);}
+@media (max-width:920px){
+  .method-list{grid-template-columns:repeat(2,1fr);gap:32px 20px;}
+  .method-list::before{display:none;}
+}
+
+/* ===== TEAM ===== */
+.team-note{font-size:13.5px;color:rgba(10,22,20,0.55);margin-top:-30px;margin-bottom:44px;font-style:italic;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.team-card{background:var(--white);border:1px solid var(--line-light);border-radius:14px;overflow:hidden;transition:transform .25s;}
+.team-card:hover{transform:translateY(-5px);}
+.team-photo{aspect-ratio:1;background:linear-gradient(135deg,var(--deep-3),var(--deep-2));display:flex;align-items:center;justify-content:center;}
+.team-photo span{font-family:var(--font-display);font-size:26px;color:var(--amber-soft);}
+.team-info{padding:16px 18px 20px;}
+.team-info h4{font-size:15.5px;margin-bottom:3px;}
+.team-info .role{font-family:var(--font-mono);font-size:11.5px;color:var(--copper);text-transform:uppercase;letter-spacing:0.05em;}
+@media (max-width:980px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ===== BLOGS ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.blog-card{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--line-light);transition:transform .25s, box-shadow .25s;display:flex;flex-direction:column;}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(10,22,20,0.25);}
+.blog-thumb{aspect-ratio:16/10;background:linear-gradient(140deg,var(--paper-2),var(--amber-soft) 180%);position:relative;overflow:hidden;}
+.blog-thumb .tag{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--white);font-family:var(--font-mono);font-size:10.5px;padding:5px 10px;border-radius:5px;text-transform:uppercase;letter-spacing:0.05em;}
+.blog-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;}
+.blog-date{font-family:var(--font-mono);font-size:11.5px;color:rgba(10,22,20,0.5);margin-bottom:10px;}
+.blog-body h3{font-size:17px;margin-bottom:10px;}
+.blog-body p{font-size:13.5px;color:rgba(10,22,20,0.65);flex:1;}
+.blog-read{margin-top:16px;font-size:13px;font-weight:600;color:var(--copper);display:inline-flex;align-items:center;gap:6px;}
+@media (max-width:980px){.blog-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){.blog-grid{grid-template-columns:1fr;}}
+
+/* ===== GALLERY / VIDEOS ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.video-card{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;cursor:pointer;background:linear-gradient(150deg,var(--deep-3),var(--deep));}
+.video-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(10,22,20,0.85), transparent 55%);}
+.video-meta{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;}
+.video-meta .vtag{font-family:var(--font-mono);font-size:10.5px;color:var(--amber-soft);text-transform:uppercase;letter-spacing:0.05em;}
+.video-meta h4{color:var(--white);font-size:15px;margin-top:4px;}
+.play-btn{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+  width:56px;height:56px;border-radius:50%;background:rgba(247,245,238,0.14);border:1px solid rgba(247,245,238,0.4);
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:background .2s, transform .2s;
+}
+.video-card:hover .play-btn{background:var(--brand-gradient);transform:translate(-50%,-50%) scale(1.08);}
+.play-btn svg{width:18px;height:18px;fill:var(--white);margin-left:2px;}
+.video-card:hover .play-btn svg{fill:var(--ink);}
+.solar-cells{position:absolute;inset:0;opacity:0.35;background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px);background-size:20px 20px;}
+@media (max-width:980px){.gallery-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){.gallery-grid{grid-template-columns:1fr;}}
+
+/* ===== TRUST STRIP ===== */
+.trust{padding:40px 0;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);}
+.trust .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center;}
+.trust-item{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(10,22,20,0.55);display:flex;align-items:center;gap:8px;}
+.trust-item svg{width:16px;height:16px;stroke:var(--copper);}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;}
+.contact-info h3{font-size:20px;margin-bottom:18px;color:var(--white);}
+.contact-line{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start;font-size:14.5px;color:rgba(247,245,238,0.82);}
+.contact-line svg{width:18px;height:18px;stroke:var(--amber-soft);flex-shrink:0;margin-top:2px;}
+.social-row{display:flex;gap:12px;margin-top:26px;}
+.social-row a{width:38px;height:38px;border-radius:8px;border:1px solid var(--line-dark);display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s;}
+.social-row a:hover{background:var(--brand-gradient);border-color:transparent;}
+.social-row a svg{width:16px;height:16px;stroke:var(--amber-soft);}
+.social-row a:hover svg{stroke:var(--ink);}
+.form-card{background:var(--white);color:var(--ink);border-radius:16px;padding:34px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em;color:rgba(10,22,20,0.55);}
+.field input,.field select,.field textarea{
+  border:1px solid var(--line-light);border-radius:8px;padding:12px 14px;font-family:var(--font-body);font-size:14.5px;background:var(--paper);color:var(--ink);
+}
+.field textarea{resize:vertical;min-height:88px;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--copper);outline-offset:1px;}
+.form-card .btn-primary{width:100%;justify-content:center;margin-top:6px;background:var(--copper);color:var(--white);}
+.form-card .btn-primary:hover{background:var(--ink);}
+@media (max-width:920px){.contact-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}}
+
+/* ===== FOOTER ===== */
+footer{background:var(--ink);color:rgba(247,245,238,0.75);padding:56px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px;margin-bottom:44px;}
+.footer-grid h4{color:var(--white);font-size:14px;margin-bottom:16px;text-transform:uppercase;letter-spacing:0.05em;font-family:var(--font-mono);font-weight:500;}
+.footer-grid ul{list-style:none;display:grid;gap:10px;font-size:14px;}
+.footer-grid ul a:hover{color:var(--amber-soft);}
+.footer-bottom{border-top:1px solid rgba(247,245,238,0.12);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(247,245,238,0.45);}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* back to top / whatsapp */
+.float-btn{
+  position:fixed;right:22px;bottom:22px;z-index:90;
+  width:50px;height:50px;border-radius:50%;background:var(--copper);color:var(--white);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -8px rgba(0,0,0,0.4);
+  transition:transform .2s;
+}
+.float-btn:hover{transform:scale(1.06);}
+.float-btn svg{width:22px;height:22px;stroke:var(--white);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="#home" class="brand">
+      <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo" style="height: 48px; width: auto; flex-shrink: 0;">
+      <div class="brand-text">
+        <strong>NIVA ECOTECH</strong>
+        <span>Committed to ecological revolution</span>
+      </div>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#work">Work Profile</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+919890993201" class="nav-cta">+91 989 099 3201</a>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding-top:88px;">
+  <div class="panel-grid"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow" style="color:var(--amber-soft);">Solar EPC · BESS · Open Access · Rooftop</p>
+      <h1>Engineering India's shift to <em>reliable, clean power.</em></h1>
+      <p class="lede">Niva Ecotech designs, builds and operates utility-scale solar parks, rooftop plants, open access solar and battery storage systems &mdash; turning sunlight into dependable, financially sound energy for industry and grid.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+        <a href="#work" class="btn btn-ghost">Explore Work Profile</a>
+      </div>
+    </div>
+    <div class="meter">
+      <svg class="meter-svg" viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg">
+        <path class="flow-path" d="M8,90 C120,90 140,20 260,20 S 400,90 520,90 S 620,20 700,20" fill="none" stroke="rgba(240,169,59,0.35)" stroke-width="1.5" stroke-dasharray="2 6"/>
+        <circle r="4.5" fill="#F0A93B" class="flow-dot flow-path"/>
+        <circle r="4.5" fill="#F0A93B" class="flow-dot flow-path" style="animation-delay:1.2s;"/>
+        <circle r="4.5" fill="#F0A93B" class="flow-dot flow-path" style="animation-delay:2.4s;"/>
+        <g>
+          <circle cx="8" cy="90" r="16" fill="none" stroke="#F0A93B" stroke-width="1.5"/>
+          <text x="8" y="94" text-anchor="middle" font-size="14" fill="#F0A93B">&#9728;</text>
+          <text x="8" y="122" text-anchor="middle" class="meter-label">Sun</text>
+        </g>
+        <g>
+          <rect x="248" y="8" width="24" height="24" rx="4" fill="none" stroke="#F0A93B" stroke-width="1.5"/>
+          <text x="260" y="52" text-anchor="middle" class="meter-label">Array</text>
+        </g>
+        <g>
+          <rect x="508" y="78" width="24" height="24" rx="4" fill="none" stroke="#F0A93B" stroke-width="1.5"/>
+          <text x="520" y="122" text-anchor="middle" class="meter-label">BESS</text>
+        </g>
+        <g>
+          <circle cx="700" cy="20" r="16" fill="none" stroke="#F0A93B" stroke-width="1.5"/>
+          <text x="700" y="24" text-anchor="middle" font-size="11" fill="#F0A93B">GRID</text>
+          <text x="700" y="52" text-anchor="middle" class="meter-label">Export</text>
+        </g>
+        <text x="360" y="165" text-anchor="middle" class="meter-value">Live generation flow &mdash; site to grid</text>
+      </svg>
+    </div>
+  </div>
+  <div class="stat-strip">
+    <div class="wrap">
+      <div class="stat-cell"><div class="stat-num">09<sup>yr</sup></div><div class="stat-cap">Years of Experience</div></div>
+      <div class="stat-cell"><div class="stat-num">2000<sup>+</sup></div><div class="stat-cap">Megawatts Delivered</div></div>
+      <div class="stat-cell"><div class="stat-num">40<sup>+</sup></div><div class="stat-cap">Completed Projects</div></div>
+      <div class="stat-cell"><div class="stat-num">25<sup>+</sup></div><div class="stat-cap">Satisfied Clients</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="light" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About Us</p>
+        <h2 style="margin-bottom:20px;">Empowering your future with sustainable excellence.</h2>
+        <div class="about-copy">
+          <p>Niva Ecotech Pvt. Ltd. is a Pune-headquartered renewable energy company committed to the ecological revolution. For over nine years we've partnered with industries, developers and institutions across India to plan, build and operate solar assets that perform for decades, not just years.</p>
+          <p>From project planning and regulatory documentation to on-grid tie-ups, commissioning and long-term operations &amp; maintenance, we run the full lifecycle of a power plant in-house &mdash; so clients get one accountable partner instead of a chain of contractors.</p>
         </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="py-8 md:py-12 bg-gradient-to-br from-slate-50 via-green-50 to-blue-50 relative overflow-hidden">
-        <!-- Animated Background Blobs -->
-        <div class="blob w-96 h-96 bg-green-400 top-20 left-10"></div>
-        <div class="blob w-96 h-96 bg-blue-400 bottom-20 right-10" style="animation-delay: 2s;"></div>
-
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="text-center mb-12 md:mb-16 px-4" data-aos="fade-up">
-                <div
-                    class="inline-flex items-center gap-2 px-4 md:px-6 py-2 md:py-3 rounded-full bg-white/80 backdrop-blur-md shadow-lg border border-green-100 mb-4 md:mb-6">
-                    <span class="relative flex h-3 w-3">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                    </span>
-                    <span class="text-xs md:text-sm font-bold text-slate-700">Comprehensive Solar Solutions</span>
-                </div>
-                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Our Core <span
-                        class="gradient-text">Solutions</span>
-                </h2>
-                <p class="text-slate-600 text-base md:text-lg max-w-2xl mx-auto px-4">Powering the future with
-                    comprehensive solar
-                    technologies and sustainable energy innovations.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div data-aos="fade-up" data-aos-delay="100"
-                    class="card w-full bg-base-100 shadow-xl image-full card-hover-effect h-96 group rounded-3xl overflow-hidden">
-                    <figure><img src="{{ asset('images/1-bhero.jpg') }}" alt="Utility Scale Parks"
-                            class="group-hover:scale-110 transition-transform duration-700 w-full h-full object-cover" />
-                    </figure>
-                    <div class="card-body justify-end">
-                        <div
-                            class="feature-icon w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
-                            </svg>
-                        </div>
-                        <h2 class="card-title text-2xl mb-2 font-bold">Utility Scale Parks</h2>
-                        <p class="grow-0 text-white/90">Large-scale solar energy installations generating electricity
-                            from sunlight.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div data-aos="fade-up" data-aos-delay="200"
-                    class="card w-full bg-base-100 shadow-xl image-full card-hover-effect h-96 group rounded-3xl overflow-hidden">
-                    <figure><img src="{{ asset('images/2-bhero.jpeg') }}" alt="O&M Services"
-                            class="group-hover:scale-110 transition-transform duration-700 w-full h-full object-cover" />
-                    </figure>
-                    <div class="card-body justify-end">
-                        <div
-                            class="feature-icon w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <h2 class="card-title text-2xl mb-2 font-bold">O&M Services</h2>
-                        <p class="grow-0 text-white/90">Regular monitoring and repair of solar installations.</p>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div data-aos="fade-up" data-aos-delay="300"
-                    class="card w-full bg-base-100 shadow-xl image-full card-hover-effect h-96 group rounded-3xl overflow-hidden">
-                    <figure><img src="{{ asset('images/3-bhero.jpg') }}" alt="Rooftop Solar EPC"
-                            class="group-hover:scale-110 transition-transform duration-700 w-full h-full object-cover" />
-                    </figure>
-                    <div class="card-body justify-end">
-                        <div
-                            class="feature-icon w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                            </svg>
-                        </div>
-                        <h2 class="card-title text-2xl mb-2 font-bold">Rooftop Solar EPC</h2>
-                        <p class="grow-0 text-white/90">Design and construction of rooftop solar installations.</p>
-                    </div>
-                </div>
-            </div>
+        <ul class="about-points">
+          <li><strong>Expertise that matters</strong> &mdash; an in-house team spanning design, structural, electrical and grid-compliance engineering.</li>
+          <li><strong>Turnkey convenience</strong> &mdash; single-window EPC from feasibility study to grid synchronisation.</li>
+          <li><strong>Transparent communication</strong> &mdash; milestone reporting throughout construction and generation.</li>
+          <li><strong>Proven track record</strong> &mdash; 2000+ MW of cumulative project experience across plant types.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="about-photo">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="#F0A93B" stroke-width="1.4"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
         </div>
-    </section>
-
-    <!-- Why Choose Us -->
-    <section class="py-8 md:py-12 bg-base-200 relative overflow-hidden">
-        <div class="blob w-96 h-96 bg-green-300 top-40 right-20" style="animation-delay: 1s;"></div>
-        <div class="blob w-96 h-96 bg-blue-300 bottom-40 left-20" style="animation-delay: 3s;"></div>
-
-        <div class="container mx-auto px-4 relative z-10">
-            <!-- Section Header -->
-            <div class="text-center max-w-4xl mx-auto mb-12 md:mb-20 px-4" data-aos="fade-up">
-                <div
-                    class="inline-flex items-center gap-2 px-4 md:px-6 py-2 md:py-3 rounded-full bg-gradient-to-r from-green-600 to-green-500 text-white shadow-lg mb-4 md:mb-6">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span class="font-bold tracking-widest uppercase text-xs md:text-sm">Why Choose Niva Ecotech?</span>
-                </div>
-                <h2 class="text-2xl md:text-4xl lg:text-5xl font-extrabold mb-6 md:mb-8 leading-tight text-slate-900">
-                    Financial gains,
-                    convenience & <br class="hidden md:block" /> <span class="gradient-text">future-proof
-                        investments</span>.</h2>
-                <p class="text-base md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">At Niva Ecotech, we
-                    stand out as
-                    your ideal partner in harnessing the power of sustainable energy solutions.</p>
-            </div>
-
-            <!-- Features List -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-
-                <!-- Item 1 (Green Card) - Left Column -->
-                <div data-aos="fade-right" data-aos-delay="100"
-                    class="relative bg-gradient-to-r from-green-600 to-green-500 rounded-3xl p-8 overflow-hidden shadow-2xl shadow-green-900/20 text-white flex flex-col md:flex-row items-center gap-8 group hover:-translate-y-2 hover:shadow-3xl transition-all duration-500 ease-out">
-                    <div
-                        class="text-[120px] md:text-[160px] font-black leading-none opacity-20 select-none shrink-0 font-sans tracking-tighter mix-blend-overlay">
-                        1</div>
-                    <div class="relative z-10 text-center md:text-left">
-                        <h3 class="text-2xl md:text-3xl font-bold mb-3">Expertise that Matters</h3>
-                        <p class="text-base md:text-lg opacity-90 leading-relaxed font-medium">Our experienced team
-                            brings a wealth of knowledge ensuring success from conception to completion.</p>
-                    </div>
-                </div>
-
-                <!-- Item 2 (Grey Card) - Right Column -->
-                <div data-aos="fade-left" data-aos-delay="100"
-                    class="relative bg-slate-100 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 md:text-right group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div
-                        class="md:order-2 text-[120px] md:text-[160px] font-black leading-none text-slate-300 select-none shrink-0 font-sans tracking-tighter group-hover:text-green-200 transition-colors duration-500">
-                        2</div>
-                    <div class="md:order-1 relative z-10 text-center md:text-right">
-                        <h3 class="text-2xl md:text-3xl font-bold mb-3 text-slate-800">Comprehensive Solution</h3>
-                        <p class="text-base md:text-lg text-slate-600 leading-relaxed">From project planning to
-                            maintenance, we offer a full-suite service covering every facet of solar energy.</p>
-                    </div>
-                </div>
-
-                <!-- Item 4 (Grey Card) - Left Column -->
-                <div data-aos="fade-right" data-aos-delay="200"
-                    class="relative bg-slate-100 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 md:text-left group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div
-                        class="md:order-1 text-[120px] md:text-[160px] font-black leading-none text-slate-300 select-none shrink-0 font-sans tracking-tighter group-hover:text-green-200 transition-colors duration-500">
-                        4</div>
-                    <div class="md:order-2 relative z-10 text-center md:text-left">
-                        <h3 class="text-2xl md:text-3xl font-bold mb-3 text-slate-800">Client-Centric Approach</h3>
-                        <p class="text-base md:text-lg text-slate-600 leading-relaxed">Your needs are at the heart of
-                            everything we do. We tailor our services to meet your unique requirements.</p>
-                    </div>
-                </div>
-
-                <!-- Item 3 (Green Card) - Right Column -->
-                <div data-aos="fade-left" data-aos-delay="200"
-                    class="relative bg-gradient-to-r from-green-600 to-green-500 rounded-3xl p-8 overflow-hidden shadow-2xl shadow-green-900/20 text-white flex flex-col md:flex-row items-center gap-8 group hover:-translate-y-2 hover:shadow-3xl transition-all duration-500 ease-out">
-                    <div
-                        class="text-[120px] md:text-[160px] font-black leading-none opacity-20 select-none shrink-0 font-sans tracking-tighter mix-blend-overlay">
-                        3</div>
-                    <div class="relative z-10 text-center md:text-left">
-                        <h3 class="text-2xl md:text-3xl font-bold mb-3">Proven Track Record</h3>
-                        <p class="text-base md:text-lg opacity-90 leading-relaxed font-medium">With a portfolio of
-                            successful projects, Niva Ecotech has a track record that speaks to our commitment to
-                            excellence.</p>
-                    </div>
-                </div>
-
-                <!-- Item 5 (Green Card) - Left Column -->
-                <div data-aos="fade-right" data-aos-delay="300"
-                    class="relative bg-gradient-to-r from-green-600 to-green-500 rounded-3xl p-8 overflow-hidden shadow-2xl shadow-green-900/20 text-white flex flex-col md:flex-row items-center gap-8 group hover:-translate-y-2 hover:shadow-3xl transition-all duration-500 ease-out">
-                    <div
-                        class="text-[120px] md:text-[160px] font-black leading-none opacity-20 select-none shrink-0 font-sans tracking-tighter mix-blend-overlay">
-                        5</div>
-                    <div class="relative z-10 text-center md:text-left">
-                        <h3 class="text-2xl md:text-3xl font-bold mb-3">Turnkey Convenience</h3>
-                        <p class="text-base md:text-lg opacity-90 leading-relaxed font-medium">Leave the complexities to
-                            us. Our turnkey solutions free you from technicalities to focus on what you do best.</p>
-                    </div>
-                </div>
-
-                <!-- Item 6 (Grey Card) - Right Column -->
-                <div data-aos="fade-left" data-aos-delay="300"
-                    class="relative bg-slate-100 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 md:text-right group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div
-                        class="md:order-2 text-[120px] md:text-[160px] font-black leading-none text-slate-300 select-none shrink-0 font-sans tracking-tighter group-hover:text-green-200 transition-colors duration-500">
-                        6</div>
-                    <div class="md:order-1 relative z-10 text-center md:text-right">
-                        <h3 class="text-2xl md:text-3xl font-bold mb-3 text-slate-800">Transparent Communication</h3>
-                        <p class="text-base md:text-lg text-slate-600 leading-relaxed">We believe in open and honest
-                            communication. Throughout the project, we keep you informed for well-informed decisions.</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- CTA -->
-            <div data-aos="zoom-in" data-aos-delay="400"
-                class="alert bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-2xl mt-24 flex flex-col md:flex-row items-center justify-between gap-8 rounded-[2.5rem] border-none max-w-5xl mx-auto p-12 overflow-hidden relative pulse-glow">
-                <!-- Background Pattern -->
-                <div class="blob w-64 h-64 bg-green-500 top-0 right-0" style="animation-delay: 0.5s;"></div>
-                <div
-                    class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-green-400 via-transparent to-transparent">
-                </div>
-
-                <div class="flex items-center gap-6 relative z-10">
-                    <div class="p-5 bg-green-500/20 rounded-full text-green-400 shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            class="stroke-current w-10 h-10">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-3xl mb-1">Let's power a brighter future.</h3>
-                        <p class="text-white/60 text-lg">Ready to start your renewable energy journey?</p>
-                    </div>
-                </div>
-                <div class="flex flex-col items-center md:items-end relative z-10">
-                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-green-400 mb-2">Call Us Now</span>
-                    <a href="tel:+919890993201"
-                        class="text-3xl md:text-4xl font-black font-mono hover:text-green-400 transition-colors border-b-2 border-transparent hover:border-green-400">+91
-                        989 099 3201</a>
-                </div>
-            </div>
+        <div class="about-badge">
+          <div class="num">9+</div>
+          <div class="cap">Years in Renewable&nbsp;Energy</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Stats Section -->
-    <section class="relative py-6 overflow-hidden bg-slate-900" x-data="{ 
-            stats: [
-                { label: 'Years Experience', value: 9, current: 0, suffix: '', icon: 'calendar' },
-                { label: 'Mega Watt', value: 2000, current: 0, suffix: '', icon: 'lightning' },
-                { label: 'Satisfied Clients', value: 25, current: 0, suffix: '', icon: 'users' },
-                { label: 'Complete Projects', value: 40, current: 0, suffix: '', icon: 'clipboard' }
-            ],
-            started: false,
-            init() {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting && !this.started) {
-                            this.started = true;
-                            this.startCounting();
-                        }
-                    });
-                }, { threshold: 0.3 });
-                observer.observe(this.$el);
-            },
-            startCounting() {
-                this.stats.forEach(stat => {
-                    const duration = 2000;
-                    const start = performance.now();
-                    const step = (now) => {
-                        const progress = Math.min((now - start) / duration, 1);
-                        // Ease out cubic
-                        const ease = 1 - Math.pow(1 - progress, 3);
-                        stat.current = Math.floor(ease * stat.value);
-                        if (progress < 1) requestAnimationFrame(step);
-                    };
-                    requestAnimationFrame(step);
-                });
-            }
-        }">
+<div class="trust light">
+  <div class="wrap">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>MNRE-aligned EPC practices</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Grid-tie &amp; DISCOM liaison</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>2000+ MW cumulative capacity</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-9-9"/></svg>End-to-end O&amp;M contracts</div>
+  </div>
+</div>
 
-        <!-- Background with Parallax Feel -->
-        <div class="absolute inset-0 z-0">
-            <img src="{{ asset('images/brain.jpg') }}" alt="Neural Network Background"
-                class="w-full h-full object-cover opacity-40 mix-blend-overlay" />
-            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-slate-900/80 to-black/90"></div>
-            <!-- Animated overlay effect -->
-            <div
-                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-30">
-            </div>
+<!-- WORK PROFILE -->
+<section id="work" class="light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Work Profile</p>
+      <h2>Four ways we put sunlight to work.</h2>
+      <p>Every plant type below is delivered by the same in-house EPC team &mdash; from site feasibility through to commissioning and long-term operations.</p>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card reveal">
+        <span class="idx">01 / Utility Scale</span>
+        <div class="profile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="2" y="6" width="9" height="6"/><rect x="13" y="6" width="9" height="6"/><rect x="2" y="14" width="9" height="6"/><rect x="13" y="14" width="9" height="6"/></svg></div>
+        <h3>Solar Power Plants</h3>
+        <p>Large, ground-mounted solar parks engineered for maximum yield and grid stability &mdash; from land assessment and array layout to synchronisation.</p>
+        <div class="profile-tags"><span>Ground-mount</span><span>PPA-ready</span><span>MW-scale</span></div>
+      </div>
+      <div class="profile-card reveal">
+        <span class="idx">02 / Storage</span>
+        <div class="profile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="7" width="16" height="10" rx="1.5"/><path d="M19 10h2v4h-2"/><path d="M8 10l-1.5 3H9L7.5 16"/></svg></div>
+        <h3>BESS &mdash; Battery Storage</h3>
+        <p>Battery Energy Storage Systems that firm up solar output, shift load, and unlock peak-shaving and backup revenue for commercial sites.</p>
+        <div class="profile-tags"><span>Peak shaving</span><span>Hybrid solar+BESS</span><span>Grid firming</span></div>
+      </div>
+      <div class="profile-card reveal">
+        <span class="idx">03 / Group Captive</span>
+        <div class="profile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3>Open Access Solar</h3>
+        <p>Group-captive and third-party open access plants that let industrial &amp; commercial buyers procure clean power directly at a lower landed cost.</p>
+        <div class="profile-tags"><span>Group captive</span><span>Wheeling &amp; banking</span><span>C&amp;I supply</span></div>
+      </div>
+      <div class="profile-card reveal">
+        <span class="idx">04 / Distributed</span>
+        <div class="profile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/><circle cx="17" cy="6" r="1.4"/></svg></div>
+        <h3>Rooftop Solar EPC</h3>
+        <p>Design, procurement and construction of rooftop systems for commercial, industrial and residential buildings, sized to real load profiles.</p>
+        <div class="profile-tags"><span>Net metering</span><span>Commercial roofs</span><span>Residential</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="methodology" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Work Methodology</p>
+      <h2>From feasibility to full generation, in six stages.</h2>
+      <p>A single accountable team carries every project through the same sequence, whether it's a 2 kW rooftop or a 50 MW solar park.</p>
+    </div>
+    <div class="method-list">
+      <div class="method-step reveal"><div class="method-num">01</div><h4>Site Assessment</h4><p>Land/roof survey, shading &amp; irradiance study, load and feasibility analysis.</p></div>
+      <div class="method-step reveal"><div class="method-num">02</div><h4>Design &amp; Approvals</h4><p>System design, structural &amp; electrical drawings, DISCOM and regulatory sign-off.</p></div>
+      <div class="method-step reveal"><div class="method-num">03</div><h4>Procurement</h4><p>Sourcing tier-1 modules, inverters and BOS components with quality traceability.</p></div>
+      <div class="method-step reveal"><div class="method-num">04</div><h4>Construction</h4><p>Civil &amp; structural mounting, module installation, cabling and safety compliance.</p></div>
+      <div class="method-step reveal"><div class="method-num">05</div><h4>Grid Synchronisation</h4><p>Testing, commissioning and grid-tie / net-metering synchronisation with DISCOM.</p></div>
+      <div class="method-step reveal"><div class="method-num">06</div><h4>O&amp;M &amp; Monitoring</h4><p>Remote performance monitoring, preventive maintenance and generation reporting.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our Team</p>
+      <h2>The people behind every plant we commission.</h2>
+    </div>
+    <p class="team-note">Sample leadership layout &mdash; replace with your team's actual names, roles and photos.</p>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-photo"><span>A</span></div><div class="team-info"><h4>Founder &amp; Director</h4><span class="role">Strategy &amp; Client Partnerships</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><span>H</span></div><div class="team-info"><h4>Head of Engineering</h4><span class="role">Design &amp; Structural</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><span>P</span></div><div class="team-info"><h4>Projects Manager</h4><span class="role">Site Execution &amp; QA</span></div></div>
+      <div class="team-card reveal"><div class="team-photo"><span>S</span></div><div class="team-info"><h4>O&amp;M Lead</h4><span class="role">Monitoring &amp; Maintenance</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOGS -->
+<section id="blogs" class="light" style="background:var(--paper-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Blogs &amp; Insights</p>
+      <h2>Notes from the field &mdash; policy, technology and project learnings.</h2>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card reveal">
+        <div class="blog-thumb"><span class="tag">Open Access</span></div>
+        <div class="blog-body">
+          <div class="blog-date">Aug 2026 &middot; 6 min read</div>
+          <h3>Why open access solar is becoming the default for Indian industry</h3>
+          <p>How group-captive structures and wheeling rules are letting manufacturers cut power costs without owning a rooftop.</p>
+          <a href="#" class="blog-read">Read article &rarr;</a>
         </div>
-
-        <div class="relative z-10 container mx-auto px-4">
-            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-12 text-center">
-                <template x-for="stat in stats">
-                    <div
-                        class="flex flex-col items-center group transform hover:-translate-y-2 transition-transform duration-300">
-                        <!-- Icons -->
-                        <div
-                            class="mb-4 md:mb-6 p-3 md:p-4 rounded-full bg-white/5 border border-white/10 group-hover:bg-green-500/20 group-hover:border-green-500/50 transition-all duration-300 backdrop-blur-sm">
-                            <svg x-show="stat.icon === 'calendar'"
-                                class="w-6 h-6 md:w-8 md:h-8 text-white group-hover:text-green-400 transition-colors"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <svg x-show="stat.icon === 'lightning'"
-                                class="w-8 h-8 text-white group-hover:text-green-400 transition-colors" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
-                            </svg>
-                            <svg x-show="stat.icon === 'users'"
-                                class="w-8 h-8 text-white group-hover:text-green-400 transition-colors" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                            </svg>
-                            <svg x-show="stat.icon === 'clipboard'"
-                                class="w-8 h-8 text-white group-hover:text-green-400 transition-colors" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                            </svg>
-                        </div>
-
-                        <div
-                            class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-2 md:mb-3 tracking-tight font-sans">
-                            <span x-text="stat.current"></span><span x-show="stat.value < 100"
-                                class="text-green-400">+</span>
-                        </div>
-                        <div class="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest"
-                            x-text="stat.label">
-                        </div>
-                    </div>
-                </template>
-            </div>
+      </article>
+      <article class="blog-card reveal">
+        <div class="blog-thumb"><span class="tag">BESS</span></div>
+        <div class="blog-body">
+          <div class="blog-date">Jul 2026 &middot; 5 min read</div>
+          <h3>Battery storage 101: sizing a BESS for a commercial solar plant</h3>
+          <p>A practical walkthrough of load profiles, depth of discharge and payback for pairing storage with solar.</p>
+          <a href="#" class="blog-read">Read article &rarr;</a>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about-section" class="py-8 md:py-12 bg-white relative overflow-hidden">
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                <!-- Left Content -->
-                <div data-aos="fade-right">
-                    <div
-                        class="inline-flex items-center gap-2 px-4 py-2 bg-green-50 rounded-full text-green-700 font-bold text-sm mb-6 border border-green-100">
-                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
-                        9+ Years Experience
-                    </div>
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-slate-900 leading-tight">
-                        Niva Ecotech is your ideal partner for <span class="gradient-text">renewable energy
-                            solutions.</span>
-                    </h2>
-                    <p class="text-lg text-slate-600 mb-8 leading-relaxed font-medium">
-                        Our expertise, comprehensive services, proven track record, client-centric approach, turnkey
-                        convenience, and transparent communication set us apart.
-                    </p>
-                    <a href="{{ route('guest.portfolio.solar-parks') }}"
-                        class="btn btn-lg rounded-full px-8 text-white font-bold bg-green-600 hover:bg-green-700 border-none shadow-xl hover:shadow-green-500/40 transition-all hover:-translate-y-1">
-                        Explore Our Projects
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Right Media (Images) -->
-                <div class="relative h-[500px] md:h-[600px] w-full overflow-visible" data-aos="fade-left">
-                    <!-- Main Image - about-1 -->
-                    <div
-                        class="absolute top-5 md:top-10 right-0 w-full md:w-3/4 aspect-square rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-2xl z-10 border-2 md:border-4 border-white hover:scale-[1.02] transition-transform duration-700">
-                        <img src="{{ asset('images/about-1.jpg') }}" alt="Niva Ecotech Renewable Energy Solutions"
-                            class="w-full h-full object-cover">
-
-                        <!-- Inner Image (about-2) positioned inside about-1 -->
-                        <div
-                            class="absolute top-0 left-0 w-1/2 aspect-square rounded-lg md:rounded-xl overflow-hidden shadow-xl border-2 md:border-3 border-white">
-                            <img src="{{ asset('images/about-2.jpg') }}" alt="Solar Installation Detail"
-                                class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </article>
+      <article class="blog-card reveal">
+        <div class="blog-thumb"><span class="tag">Rooftop</span></div>
+        <div class="blog-body">
+          <div class="blog-date">Jun 2026 &middot; 4 min read</div>
+          <h3>Rooftop solar for factories: net metering checklist for 2026</h3>
+          <p>The documentation, structural checks and DISCOM steps that determine how fast a rooftop project goes live.</p>
+          <a href="#" class="blog-read">Read article &rarr;</a>
         </div>
-    </section>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- Leadership Section -->
-    <section class="py-12 md:py-24 bg-slate-950 relative overflow-hidden">
-        <div class="blob w-96 h-96 bg-green-950/40 bottom-10 left-10"></div>
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="text-center mb-12 md:mb-20" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Our <span class="gradient-text">Leadership Team</span></h2>
-                <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto">Guiding Niva Ecotech towards pioneering sustainable energy solutions and ecological revolution.</p>
-            </div>
+<!-- GALLERY / VIDEOS -->
+<section id="gallery" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Site Videos &amp; Gallery</p>
+      <h2>See the plants, not just the numbers.</h2>
+      <p>Drone walkthroughs, commissioning footage and progress reels from live Niva Ecotech sites.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="video-card reveal"><div class="solar-cells"></div><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="video-meta"><span class="vtag">Drone Walkthrough</span><h4>25 MW Solar Park &mdash; Maharashtra</h4></div></div>
+      <div class="video-card reveal"><div class="solar-cells"></div><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="video-meta"><span class="vtag">Commissioning</span><h4>Rooftop EPC &mdash; Industrial Client</h4></div></div>
+      <div class="video-card reveal"><div class="solar-cells"></div><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="video-meta"><span class="vtag">Time-lapse</span><h4>BESS Installation &mdash; C&amp;I Site</h4></div></div>
+    </div>
+  </div>
+</section>
 
-            <!-- Team slider with marquee effect -->
-            <div class="w-full overflow-hidden scroller relative py-4">
-                <ul class="flex gap-8 w-max animate-scroll">
-                    <!-- Item 1: Ajay Mundada -->
-                    <li class="w-[320px] max-w-full relative rounded-2xl border flex-shrink-0 border-slate-700 p-6 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/20 group"
-                        style="background: linear-gradient(135deg, #0f172a, #1e293b);">
-                        <div class="relative z-20">
-                            <div class="relative w-28 h-28 mx-auto mb-5">
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-full blur-md opacity-50 group-hover:opacity-75 transition-opacity">
-                                </div>
-                                <div
-                                    class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-green-500 group-hover:border-green-400 transition-colors">
-                                    <img src="https://ui-avatars.com/api/?name=Ajay+Mundada&background=16a34a&color=fff&size=200"
-                                        alt="Ajay Mundada" class="w-full h-full object-cover">
-                                </div>
-                            </div>
-                            <div class="text-center">
-                                <h3
-                                    class="text-2xl text-white font-bold mb-2 group-hover:text-green-400 transition-colors">
-                                    Ajay Mundada</h3>
-                                <p class="text-green-400 text-sm font-semibold mb-2">Founder and CEO</p>
-                                <div
-                                    class="h-1 w-16 bg-gradient-to-r from-green-400 to-green-600 mx-auto mb-4 rounded-full">
-                                </div>
-                                <p class="text-slate-400 text-sm mb-5 line-clamp-2">Leading Niva Ecotech with vision and commitment.</p>
-                                <div class="flex justify-center gap-4">
-                                    <a href="#"
-                                        class="w-10 h-10 rounded-full bg-slate-800/50 flex items-center justify-center text-slate-400 hover:bg-green-500 hover:text-white transition-all duration-300 transform hover:scale-110">
-                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                            <path
-                                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <!-- Item 2: Aniruddha Pandit -->
-                    <li class="w-[320px] max-w-full relative rounded-2xl border flex-shrink-0 border-slate-700 p-6 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/20 group"
-                        style="background: linear-gradient(135deg, #0f172a, #1e293b);">
-                        <div class="relative z-20">
-                            <div class="relative w-28 h-28 mx-auto mb-5">
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-full blur-md opacity-50 group-hover:opacity-75 transition-opacity">
-                                </div>
-                                <div
-                                    class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-green-500 group-hover:border-green-400 transition-colors">
-                                    <img src="https://ui-avatars.com/api/?name=Aniruddha+Pandit&background=16a34a&color=fff&size=200"
-                                        alt="Aniruddha Pandit" class="w-full h-full object-cover">
-                                </div>
-                            </div>
-                            <div class="text-center">
-                                <h3
-                                    class="text-2xl text-white font-bold mb-2 group-hover:text-green-400 transition-colors">
-                                    Aniruddha Pandit</h3>
-                                <p class="text-green-400 text-sm font-semibold mb-2">Vice President</p>
-                                <div
-                                    class="h-1 w-16 bg-gradient-to-r from-green-400 to-green-600 mx-auto mb-4 rounded-full">
-                                </div>
-                                <p class="text-slate-400 text-sm mb-5 line-clamp-2">Directing operations with excellence.</p>
-                                <div class="flex justify-center gap-4">
-                                    <a href="#"
-                                        class="w-10 h-10 rounded-full bg-slate-800/50 flex items-center justify-center text-slate-400 hover:bg-green-500 hover:text-white transition-all duration-300 transform hover:scale-110">
-                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                            <path
-                                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <!-- Item 3: Deepak Mundada -->
-                    <li class="w-[320px] max-w-full relative rounded-2xl border flex-shrink-0 border-slate-700 p-6 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/20 group"
-                        style="background: linear-gradient(135deg, #0f172a, #1e293b);">
-                        <div class="relative z-20">
-                            <div class="relative w-28 h-28 mx-auto mb-5">
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-full blur-md opacity-50 group-hover:opacity-75 transition-opacity">
-                                </div>
-                                <div
-                                    class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-green-500 group-hover:border-green-400 transition-colors">
-                                    <img src="https://ui-avatars.com/api/?name=Deepak+Mundada&background=16a34a&color=fff&size=200"
-                                        alt="Deepak Mundada" class="w-full h-full object-cover">
-                                </div>
-                            </div>
-                            <div class="text-center">
-                                <h3
-                                    class="text-2xl text-white font-bold mb-2 group-hover:text-green-400 transition-colors">
-                                    Deepak Mundada</h3>
-                                <p class="text-green-400 text-sm font-semibold mb-2">Business Development Manager</p>
-                                <div
-                                    class="h-1 w-16 bg-gradient-to-r from-green-400 to-green-600 mx-auto mb-4 rounded-full">
-                                </div>
-                                <p class="text-slate-400 text-sm mb-5 line-clamp-2">Driving growth and client partnerships.</p>
-                                <div class="flex justify-center gap-4">
-                                    <a href="#"
-                                        class="w-10 h-10 rounded-full bg-slate-800/50 flex items-center justify-center text-slate-400 hover:bg-green-500 hover:text-white transition-all duration-300 transform hover:scale-110">
-                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                            <path
-                                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+<!-- CONTACT -->
+<section id="contact" class="dark">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Get In Touch</p>
+        <h3>Let's power a brighter future together.</h3>
+        <p style="color:rgba(247,245,238,0.68);margin-bottom:28px;">Talk to our team about solar parks, rooftop EPC, open access supply or battery storage for your site.</p>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>16/6 Pinnac Apartment, Ground Floor, Vakil Nagar, Erandwane, Pune, Maharashtra 411004</div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg><a href="tel:+919890993201">+91 989 099 3201</a></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:info@nivaecotech.com">info@nivaecotech.com</a></div>
+        <div class="social-row">
+          <a href="https://www.facebook.com/nivaecotech" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M14 9h3V6h-3a3 3 0 00-3 3v2H9v3h2v6h3v-6h3l1-3h-4V9a1 1 0 011-1z"/></svg></a>
+          <a href="https://www.linkedin.com/company/niva-ecotech-pvt-ltd/people/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="1.6"/><path d="M11 21v-7a3 3 0 016 0v7M17 21v-7"/></svg></a>
         </div>
-    </section>
-@endsection
+      </div>
+      <div class="reveal">
+        <div class="form-card">
+          <div class="form-row">
+            <div class="field"><label for="fname">Your Name</label><input id="fname" type="text" placeholder="Full name"></div>
+            <div class="field"><label for="femail">Your Email</label><input id="femail" type="email" placeholder="you@company.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="fservice">Select a Service</label>
+              <select id="fservice">
+                <option>Solar Power Plant</option>
+                <option>BESS &mdash; Battery Storage</option>
+                <option>Open Access Solar</option>
+                <option>Rooftop Solar EPC</option>
+                <option>Maintenance of Existing Project</option>
+              </select>
+            </div>
+            <div class="field"><label for="fphone">Contact Number</label><input id="fphone" type="tel" placeholder="+91"></div>
+          </div>
+          <div class="field" style="margin-bottom:18px;">
+            <label for="fmsg">Special Request</label>
+            <textarea id="fmsg" placeholder="Tell us about your site and requirement"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary">Request a Callback</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-@push('scripts')
-    <script>
-        // Hero Animation Component - Auto-playing like a video
-        function heroAnimation() {
-            return {
-                frames: [],
-                loaded: false,
-                currentFrame: 0,
-                canvas: null,
-                ctx: null,
-                frameCount: 120,
-                originalFrameCount: 120,
-                animationId: null,
-                fps: 30, // 30 FPS for smooth playback
-                isMobile: false,
-                prefersReducedMotion: false,
-                animationEnded: false,
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo" style="height: 48px; width: auto; filter: brightness(0) invert(1);">
+        </div>
+        <p style="max-width:280px;font-size:13.5px;">"Empowering Your Future with Sustainable Excellence." Solar EPC, BESS, open access and rooftop power plants across India.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul><li><a href="#">Press Releases</a></li><li><a href="#blogs">Blogs</a></li><li><a href="#">Download Center</a></li><li><a href="#">Company Brochures</a></li></ul>
+      </div>
+      <div>
+        <h4>Know More</h4>
+        <ul><li><a href="#work">Work Profile</a></li><li><a href="#methodology">Methodology</a></li><li><a href="#team">Our Team</a></li><li><a href="#">Job Opportunities</a></li></ul>
+      </div>
+      <div>
+        <h4>Stay In Touch</h4>
+        <p style="font-size:13px;margin-bottom:14px;">Get updates on new projects &amp; blog posts. We won't spam.</p>
+        <div class="field"><input type="email" placeholder="Email address" style="background:rgba(247,245,238,0.06);border-color:rgba(247,245,238,0.18);color:var(--white);"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Niva Ecotech Private Limited 2026. All rights reserved.</span>
+      <span>Pune, Maharashtra, India</span>
+    </div>
+  </div>
+</footer>
 
-                init() {
-                    this.canvas = this.$refs.canvas;
-                    if (!this.canvas) return;
-                    this.ctx = this.canvas.getContext('2d');
-                    this.isMobile = window.innerWidth < 768;
-                    this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<a href="tel:+919890993201" class="float-btn" aria-label="Call Niva Ecotech">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
+</a>
 
-                    // Set canvas to match viewport dimensions
-                    this.resizeCanvas();
-                    window.addEventListener('resize', () => this.resizeCanvas());
+<script>
+// mobile menu
+const burger = document.getElementById('burgerBtn');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-                    const startLoading = () => {
-                        if (this.prefersReducedMotion || this.isMobile) {
-                            // Just load and show last frame for mobile/reduced motion
-                            this.loadSingleFrame();
-                        } else {
-                            // Load all frames and auto-play for desktop
-                            this.preloadFrames();
-                        }
-                    };
+// active nav on scroll
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('nav.links a');
+const setActive = () => {
+  let current = sections[0].id;
+  sections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top <= 120) current = sec.id;
+  });
+  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+};
+window.addEventListener('scroll', setActive);
+setActive();
 
-                    if (document.readyState === 'complete') {
-                        setTimeout(startLoading, 100); // Slight delay to ensure paint
-                    } else {
-                        window.addEventListener('load', () => setTimeout(startLoading, 100));
-                    }
-                },
-
-                resizeCanvas() {
-                    if (!this.canvas) return;
-                    this.canvas.width = window.innerWidth;
-                    this.canvas.height = window.innerHeight;
-                    // Redraw current frame after resize
-                    if (this.loaded && this.frames.length > 0) {
-                        this.updateFrame(this.currentFrame);
-                    }
-                },
-
-                loadSingleFrame() {
-                    const img = new Image();
-                    // Load the last frame (fully exploded view)
-                    img.src = `{{ asset('sequence/ezgif-frame-120.jpg') }}`;
-                    img.onload = () => {
-                        this.ctx.drawImage(img, 0, 0, this.canvas.width, this.canvas.height);
-                        this.loaded = true;
-                        this.animationEnded = true;
-                    };
-                },
-
-                preloadFrames() {
-                    let loadedCount = 0;
-
-                    for (let i = 1; i <= this.frameCount; i++) {
-                        const img = new Image();
-                        const frameNum = i.toString().padStart(3, '0');
-                        img.src = `{{ asset('sequence/ezgif-frame-') }}${frameNum}.jpg`;
-
-                        img.onload = () => {
-                            loadedCount++;
-                            if (loadedCount === this.frameCount) {
-                                this.loaded = true;
-                                this.frames.sort((a, b) => { // Ensure frames are ordered correctly by src
-                                    return a.src.localeCompare(b.src, undefined, { numeric: true, sensitivity: 'base' });
-                                });
-                                this.startAnimation();
-                            }
-                        };
-                        img.onerror = () => {
-                            console.error(`Failed to load frame ${frameNum}`);
-                            loadedCount++;
-                            if (loadedCount === this.frameCount) {
-                                this.loaded = true;
-                                this.startAnimation();
-                            }
-                        };
-
-                        this.frames.push(img);
-                    }
-                },
-
-                startAnimation() {
-                    const frameDelay = 1000 / this.fps;
-                    let lastFrameTime = performance.now();
-
-                    // Explicitly start at frame 0
-                    this.currentFrame = 0;
-                    this.updateFrame(0);
-
-                    const animate = (currentTime) => {
-                        const elapsed = currentTime - lastFrameTime;
-
-                        if (elapsed >= frameDelay) {
-                            // Advance frame
-                            this.currentFrame++;
-
-                            // Stop at end
-                            if (this.currentFrame >= this.frames.length) {
-                                this.currentFrame = this.frames.length - 1;
-                                this.animationEnded = true;
-                                this.updateFrame(this.currentFrame);
-                                return;
-                            }
-
-                            this.updateFrame(this.currentFrame);
-                            // Adjust for drift
-                            lastFrameTime = currentTime - (elapsed % frameDelay);
-                        }
-
-                        this.animationId = requestAnimationFrame(animate);
-                    };
-
-                    this.animationId = requestAnimationFrame(animate);
-                },
-
-                updateFrame(frameIndex) {
-                    if (frameIndex >= 0 && frameIndex < this.frames.length && this.frames[frameIndex].complete) {
-                        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                        this.ctx.drawImage(this.frames[frameIndex], 0, 0, this.canvas.width, this.canvas.height);
-                    }
-                }
-            }
-        }
-    </script>
-@endpush
+// reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
