@@ -1,1269 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Niva Ecotech Pvt. Ltd. — Solar EPC, BESS, Open Access &amp; Rooftop Power Plants</title>
-<meta name="description" content="Niva Ecotech: Utility-scale solar parks, rooftop solar EPC, open access solar and battery energy storage systems. 9+ years, 2000+ MW delivered across India.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<x-favicon />
-<meta name="theme-color" content="#0E2623">
-<style>
-:root{
-  --ink:#0A1614;
-  --deep:#0E2623;
-  --deep-2:#153A35;
-  --deep-3:#1B4941;
-  --paper:#EEF0E7;
-  --paper-2:#E3E6D9;
-  --amber:#EE7532;
-  --brand-gradient:linear-gradient(135deg, #F6A753, #EE7532);
-  --amber-soft:#F6A753;
-  --copper:#C1592C;
-  --white:#F7F5EE;
-  --line-dark:rgba(238,117,50,0.22);
-  --line-light:rgba(10,22,20,0.12);
-  --font-display:'Space Grotesk',sans-serif;
-  --font-body:'Inter',sans-serif;
-  --font-mono:'IBM Plex Mono',monospace;
-  --maxw:1200px;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;overflow-x:hidden;}
-body{
-  font-family:var(--font-body);
-  color:var(--ink);
-  background:var(--paper);
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-  width:100%;
-  padding-top:70px;
-}
-@media (max-width:640px){
-  body{padding-top:60px;}
-}
-img,svg{max-width:100%;height:auto;display:block;}
-a{color:inherit;text-decoration:none;}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
-@media (min-width:1024px){.wrap{padding:0 32px;}}
-@media (max-width:640px){.wrap{padding:0 16px;}}
+@extends('layouts.guest')
 
-h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;line-height:1.15;}
-.eyebrow{
-  font-family:var(--font-mono);
-  font-size:12px;
-  letter-spacing:0.12em;
-  text-transform:uppercase;
-  display:inline-flex;align-items:center;gap:8px;
-  margin-bottom:14px;
-}
-.eyebrow::before{content:"";width:18px;height:1px;background:currentColor;opacity:0.5;display:inline-block;}
+@section('title', 'Niva Ecotech Pvt. Ltd. — Solar EPC, BESS, Open Access & Rooftop Power Plants')
+@section('description', 'Niva Ecotech: Utility-scale solar parks, rooftop solar EPC, open access solar and battery energy storage systems. 9+ years, 200+ MW delivered across India.')
 
-@media (prefers-reduced-motion: reduce){
-  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
-}
-
-/* ===== HEADER & NAVIGATION ===== */
-header{
-  position:fixed;top:0;left:0;right:0;width:100%;z-index:100;
-  background:rgba(14,38,35,0.96);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line-dark);
-  color:var(--white);
-  transition:all .3s ease;
-}
-.navbar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 24px;max-width:var(--maxw);margin:0 auto;
-  gap:16px;position:relative;
-}
-@media (max-width:640px){
-  .navbar{padding:12px 16px;}
-}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
-.brand img{height:42px;width:auto;flex-shrink:0;transition:transform .2s ease;}
-.brand:hover img{transform:scale(1.04);}
-.brand-text{line-height:1.15;display:flex;flex-direction:column;}
-.brand-text strong{font-family:var(--font-display);font-size:15.5px;letter-spacing:0.02em;color:var(--white);}
-.brand-text span{font-family:var(--font-mono);font-size:10px;color:var(--amber-soft);text-transform:uppercase;letter-spacing:0.06em;}
-
-@media (max-width:768px){
-  .brand img{height:36px;}
-  .brand-text strong{font-size:14.5px;}
-  .brand-text span{display:none;}
-}
-
-/* Streamlined Desktop Navigation */
-nav.links{display:flex;gap:24px;align-items:center;}
-nav.links > a, nav.links > .nav-dropdown > .dropdown-trigger{
-  font-size:14.5px;font-weight:500;color:rgba(247,245,238,0.85);position:relative;padding:8px 0;
-  transition:color .2s;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
-  background:none;border:none;font-family:inherit;
-}
-nav.links > a:hover, nav.links > .nav-dropdown > .dropdown-trigger:hover,
-nav.links > a.active{color:var(--white);}
-nav.links > a.active::after{
-  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
-  background:var(--brand-gradient);border-radius:2px;
-}
-
-/* Dropdown Container */
-.nav-dropdown{position:relative;}
-.dropdown-trigger svg{width:14px;height:14px;transition:transform .25s ease;opacity:0.8;}
-.nav-dropdown:hover .dropdown-trigger svg,
-.nav-dropdown.active .dropdown-trigger svg,
-.nav-dropdown:focus-within .dropdown-trigger svg{transform:rotate(180deg);opacity:1;}
-
-/* Dropdown Menu Box */
-.dropdown-menu{
-  position:absolute;top:calc(100% + 8px);left:-12px;
-  min-width:270px;
-  background:rgba(14,38,35,0.98);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--line-dark);
-  border-radius:12px;
-  padding:10px;
-  box-shadow:0 20px 40px -10px rgba(0,0,0,0.5), 0 0 1px 1px var(--line-dark);
-  opacity:0;visibility:hidden;transform:translateY(8px);
-  transition:all .25s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index:110;
-  pointer-events:none;
-}
-.dropdown-menu::before{
-  content:"";
-  position:absolute;
-  top:-14px;
-  left:0;
-  right:0;
-  height:14px;
-}
-.nav-dropdown:hover .dropdown-menu,
-.nav-dropdown.active .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu{
-  opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
-}
-.dropdown-menu a{
-  display:flex;align-items:flex-start;gap:12px;padding:10px 12px;
-  border-radius:8px;transition:background .2s, color .2s;
-  color:rgba(247,245,238,0.85);font-size:13.5px;
-}
-.dropdown-menu a:hover{
-  background:rgba(238,117,50,0.12);
-  color:var(--amber-soft);
-}
-.dropdown-icon{
-  width:28px;height:28px;border-radius:6px;background:rgba(238,117,50,0.15);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
-}
-.dropdown-icon svg{width:16px;height:16px;stroke:var(--amber-soft);fill:none;}
-.dropdown-info strong{display:block;font-size:13.5px;font-weight:600;line-height:1.2;color:var(--white);}
-.dropdown-menu a:hover .dropdown-info strong{color:var(--amber-soft);}
-.dropdown-info span{display:block;font-size:11px;color:rgba(247,245,238,0.55);margin-top:2px;}
-
-/* Header Actions */
-.header-actions{display:flex;align-items:center;gap:14px;}
-.nav-phone{
-  font-family:var(--font-mono);font-size:12.5px;color:var(--amber-soft);
-  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
-  border-radius:6px;border:1px solid var(--line-dark);
-  background:rgba(238,117,50,0.08);transition:all .2s;
-  white-space:nowrap;
-}
-.nav-phone svg{width:13px;height:13px;stroke:currentColor;fill:none;}
-.nav-phone:hover{background:rgba(238,117,50,0.2);color:var(--white);border-color:var(--amber-soft);}
-
-.nav-cta{
-  font-family:var(--font-mono);font-size:12.5px;
-  background:var(--brand-gradient);color:var(--ink);
-  padding:8px 16px;border-radius:7px;font-weight:600;
-  white-space:nowrap;transition:background .2s, transform .2s, box-shadow .2s;
-  display:inline-flex;align-items:center;gap:6px;
-}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 16px -4px rgba(240,169,59,0.5);}
-
-/* Burger Button */
-.burger{
-  display:none;flex-direction:column;justify-content:center;align-items:center;
-  gap:5px;background:rgba(255,255,255,0.06);border:1px solid var(--line-dark);
-  cursor:pointer;padding:8px;border-radius:8px;width:40px;height:40px;
-  transition:all .2s;
-}
-.burger:hover{background:rgba(255,255,255,0.12);}
-.burger span{
-  width:20px;height:2px;background:var(--white);border-radius:2px;
-  transition:all .3s ease;display:block;
-}
-.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.burger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
-.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-html.menu-locked, body.menu-locked{
-  overflow:hidden !important;
-  height:100% !important;
-  overscroll-behavior:none !important;
-  touch-action:none !important;
-}
-
-/* Mobile Drawer - Root Level Fixed Element */
-.mobile-nav{
-  display:none;
-}
-@media (max-width:1024px){
-  nav.links{display:none;}
-  .nav-phone{display:none;}
-  .burger{display:flex;}
-  
-  .mobile-nav{
-    display:flex;flex-direction:column;
-    position:fixed;top:70px;left:0;right:0;bottom:0;
-    width:100%;
-    background:rgba(14,38,35,0.98);
-    backdrop-filter:blur(24px);
-    -webkit-backdrop-filter:blur(24px);
-    padding:20px 20px 36px;
-    overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
-    touch-action:pan-y;
-    border-top:1px solid var(--line-dark);
-    transform:translateY(-100%);
-    opacity:0;pointer-events:none;
-    transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1), opacity .3s ease;
-    z-index:99;
-  }
-  @media (max-width:640px){
-    .mobile-nav{top:60px;}
-  }
-  .mobile-nav.open{
-    transform:translateY(0);
-    opacity:1;pointer-events:auto;
-  }
-  .mobile-nav-links{
-    display:flex;flex-direction:column;gap:8px;margin-bottom:24px;
-  }
-  .mobile-nav-links > a{
-    font-size:15.5px;font-weight:600;color:var(--white);padding:12px 14px;
-    border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .mobile-nav-links > a:hover,.mobile-nav-links > a.active{
-    background:rgba(238,117,50,0.15);color:var(--amber-soft);border-color:var(--line-dark);
-  }
-  
-  /* Mobile Accordion */
-  .mobile-accordion{display:flex;flex-direction:column;}
-  .mobile-accordion-toggle{
-    width:100%;font-size:15.5px;font-weight:600;color:var(--white);padding:12px 14px;
-    border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
-    display:flex;align-items:center;justify-content:space-between;cursor:pointer;
-    font-family:inherit;text-align:left;
-  }
-  .mobile-accordion-toggle svg{width:16px;height:16px;transition:transform .25s ease;}
-  .mobile-accordion-toggle.expanded{background:rgba(238,117,50,0.12);color:var(--amber-soft);border-color:var(--line-dark);}
-  .mobile-accordion-toggle.expanded svg{transform:rotate(180deg);}
-  
-  .mobile-accordion-content{
-    display:none;flex-direction:column;gap:4px;
-    padding:8px 8px 8px 14px;margin-top:6px;
-    border-left:2px solid var(--amber);margin-left:8px;
-  }
-  .mobile-accordion-content.open{display:flex;}
-  .mobile-accordion-content a{
-    font-size:14px;color:rgba(247,245,238,0.85);padding:9px 10px;border-radius:6px;
-    display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.02);
-  }
-  .mobile-accordion-content a:hover{color:var(--amber-soft);background:rgba(238,117,50,0.12);}
-  .mobile-accordion-content a svg{width:15px;height:15px;stroke:var(--amber-soft);flex-shrink:0;fill:none;}
-
-  .mobile-nav-actions{
-    display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:18px;
-    border-top:1px solid var(--line-dark);
-  }
-  .mobile-nav-actions .nav-phone{
-    display:flex;justify-content:center;padding:12px;font-size:14px;width:100%;
-  }
-  .mobile-nav-actions .nav-cta{
-    display:flex;justify-content:center;padding:12px;font-size:14px;width:100%;
-  }
-}
-
-/* ===== HERO SECTION ===== */
-.hero{
-  position:relative;overflow:hidden;
-  background:
-    radial-gradient(ellipse 900px 500px at 78% -10%, rgba(240,169,59,0.16), transparent 60%),
-    linear-gradient(180deg,var(--deep) 0%, var(--deep-2) 100%);
-  color:var(--white);
-  padding:44px 0 0;
-}
-@media (min-width:768px){.hero{padding:64px 0 0;}}
-@media (min-width:1024px){.hero{padding:84px 0 0;}}
-
-.panel-grid{
-  position:absolute;inset:0;opacity:0.45;pointer-events:none;
-  background-image:
-    linear-gradient(var(--line-dark) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
-  background-size:46px 46px;
-  mask-image:linear-gradient(180deg, transparent, black 15%, black 65%, transparent);
-  -webkit-mask-image:linear-gradient(180deg, transparent, black 15%, black 65%, transparent);
-}
-.hero-inner{
-  position:relative;display:grid;grid-template-columns:1.15fr 0.85fr;
-  gap:36px;align-items:center;padding-bottom:50px;
-}
-@media (max-width:980px){
-  .hero-inner{grid-template-columns:1fr;gap:36px;padding-bottom:40px;}
-}
-.hero h1{
-  font-size:clamp(28px, 4.6vw, 56px);
-  margin-bottom:18px;
-  font-weight:700;
-  letter-spacing:-0.02em;
-}
-.hero h1 em{
-  font-style:normal;background:var(--brand-gradient);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-.hero p.lede{
-  font-size:clamp(15px, 1.8vw, 17.5px);
-  color:rgba(247,245,238,0.85);max-width:540px;
-  margin-bottom:28px;line-height:1.6;
-}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
-@media (max-width:480px){
-  .hero-ctas{flex-direction:column;gap:10px;}
-  .hero-ctas .btn{width:100%;justify-content:center;}
-}
-
-.btn{
-  font-family:var(--font-body);font-weight:600;font-size:14px;
-  padding:12px 22px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  transition:transform .2s, box-shadow .2s, background .2s, border-color .2s;
-  border:1px solid transparent;cursor:pointer;text-align:center;
-}
-.btn-primary{background:var(--brand-gradient);color:var(--ink);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(240,169,59,0.5);}
-.btn-ghost{border-color:rgba(247,245,238,0.3);color:var(--white);background:rgba(255,255,255,0.04);}
-.btn-ghost:hover{border-color:var(--amber-soft);color:var(--amber-soft);background:rgba(238,117,50,0.1);}
-
-/* Power Flow Meter */
-.meter{
-  position:relative;width:100%;max-width:560px;margin:0 auto;
-  background:rgba(0,0,0,0.18);border:1px solid var(--line-dark);
-  border-radius:16px;padding:16px;box-shadow:inset 0 0 20px rgba(0,0,0,0.3);
-}
-.meter-svg{width:100%;height:auto;display:block;overflow:visible;}
-.meter-label{font-family:var(--font-mono);font-size:10px;fill:rgba(247,245,238,0.6);letter-spacing:0.05em;text-transform:uppercase;}
-.meter-value{font-family:var(--font-mono);font-size:12px;fill:var(--amber-soft);font-weight:500;}
-.flow-dot{animation:flow 3.4s linear infinite;}
-@keyframes flow{
-  0%{offset-distance:0%;opacity:0;}
-  8%{opacity:1;}
-  92%{opacity:1;}
-  100%{offset-distance:100%;opacity:0;}
-}
-.flow-path{offset-path:path('M40,90 C140,90 150,20 250,20 S 370,90 470,90 S 580,20 680,20');}
-
-/* Stat Strip */
-.stat-strip{
-  border-top:1px solid var(--line-dark);
-  background:rgba(0,0,0,0.22);
-  position:relative;
-}
-.stat-strip .wrap{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  padding-left:0;padding-right:0;
-}
-.stat-cell{
-  padding:22px 18px;border-right:1px solid var(--line-dark);
-  text-align:center;
-}
-.stat-cell:last-child{border-right:none;}
-.stat-num{font-family:var(--font-mono);font-size:clamp(22px,2.8vw,34px);color:var(--amber-soft);font-weight:600;}
-.stat-num sup{font-size:0.55em;top:-0.7em;background:var(--brand-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.stat-cap{font-size:11.5px;color:rgba(247,245,238,0.7);margin-top:4px;text-transform:uppercase;letter-spacing:0.06em;}
-
-@media (max-width:820px){
-  .stat-strip .wrap{grid-template-columns:repeat(2,1fr);}
-  .stat-cell{border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
-  .stat-cell:nth-child(2n){border-right:none;}
-  .stat-cell:nth-child(3),.stat-cell:nth-child(4){border-bottom:none;}
-}
-@media (max-width:380px){
-  .stat-cell{padding:16px 10px;}
-  .stat-cap{font-size:10px;}
-}
-
-/* ===== INFINITE CLIENT LOGOS SCROLLER ===== */
-.hero-marquee-section{
-  background: var(--deep);
-  border-top: 1px solid rgba(238,117,50,0.18);
-  border-bottom: 1px solid rgba(238,117,50,0.18);
-  padding: 24px 0 28px;
-  overflow: hidden;
-  position: relative;
-  width: 100%;
-}
-.hero-marquee-section::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background: radial-gradient(circle at 50% 50%, rgba(238,117,50,0.05), transparent 70%);
-  pointer-events:none;
-}
-.marquee-header{
-  text-align: center;
-  margin-bottom: 16px;
-  padding: 0 16px;
-}
-.marquee-title{
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--amber-soft);
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-.marquee-title::before, .marquee-title::after{
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: var(--amber-soft);
-  opacity: 0.4;
-  display: inline-block;
-}
-.marquee-container{
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
-.marquee-track{
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 45s linear infinite;
-  will-change: transform;
-}
-.marquee-track:hover{
-  animation-play-state: paused;
-}
-.marquee-group{
-  display: flex;
-  gap: 20px;
-  padding-right: 20px;
-  align-items: center;
-  flex-shrink: 0;
-}
-.marquee-card{
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 8px 18px;
-  height: 56px;
-  min-width: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,0.25);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  flex-shrink: 0;
-}
-.marquee-card:hover{
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px -4px rgba(238,117,50,0.35);
-  border-color: var(--amber);
-}
-.marquee-card img{
-  height: 36px;
-  width: auto;
-  max-width: 120px;
-  object-fit: contain;
-  filter: grayscale(20%);
-  transition: filter 0.25s ease;
-  display: block;
-}
-.marquee-card:hover img{
-  filter: grayscale(0%);
-}
-@keyframes marqueeScroll{
-  0%{
-    transform: translateX(0);
-  }
-  100%{
-    transform: translateX(-50%);
-  }
-}
-@media (max-width:640px){
-  .hero-marquee-section{padding: 18px 0 22px;}
-  .marquee-title{font-size: 10.5px; letter-spacing: 0.1em;}
-  .marquee-group{gap: 12px; padding-right: 12px;}
-  .marquee-card{height: 48px; min-width: 110px; padding: 6px 14px;}
-  .marquee-card img{height: 30px; max-width: 96px;}
-}
-
-/* ===== GENERIC SECTIONS ===== */
-section{padding:60px 0;}
-@media (min-width:768px){section{padding:84px 0;}}
-@media (max-width:480px){section{padding:46px 0;}}
-
-.section-head{max-width:680px;margin-bottom:40px;}
-@media (max-width:640px){.section-head{margin-bottom:28px;}}
-.section-head h2{font-size:clamp(24px, 3.2vw, 38px);font-weight:700;}
-.section-head p{color:rgba(10,22,20,0.72);font-size:15.5px;margin-top:12px;line-height:1.6;}
-.dark{background:var(--deep);color:var(--white);}
-.dark .section-head p{color:rgba(247,245,238,0.75);}
-.dark .eyebrow{color:var(--amber-soft);}
-.light .eyebrow{color:var(--copper);}
-
-/* ===== ABOUT SECTION ===== */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
-.about-copy p{margin-bottom:14px;color:rgba(10,22,20,0.8);font-size:15px;line-height:1.65;}
-.about-points{list-style:none;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;}
-.about-point-item{display:flex;flex-direction:column;gap:4px;}
-.about-point-header{display:flex;align-items:center;gap:10px;}
-.about-point-bullet{
-  width:16px;height:16px;flex-shrink:0;color:var(--copper);display:flex;align-items:center;justify-content:center;
-}
-.about-point-bullet svg{width:16px;height:16px;}
-.about-point-title{
-  font-family:var(--font-display);font-size:15.5px;font-weight:600;color:var(--ink);margin:0;line-height:1.3;
-}
-.about-point-desc{
-  padding-left:26px;font-size:13.5px;line-height:1.5;color:rgba(10,22,20,0.75);margin:0;
-}
-.about-media{position:relative;margin-top:10px;}
-.about-photo{
-  border-radius:14px;overflow:hidden;aspect-ratio:4/3;
-  position:relative;
-  box-shadow:0 14px 30px -10px rgba(10,22,20,0.25);
-  background:var(--deep);
-}
-.about-photo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transform:translate3d(0, 0, 0) scale(1.12);
-  will-change:transform;
-}
-.about-badge{
-  position:absolute;bottom:-20px;left:-20px;background:var(--white);border-radius:12px;padding:16px 20px;
-  box-shadow:0 18px 40px -14px rgba(10,22,20,0.35);border:1px solid var(--line-light);
-  will-change:transform;
-}
-.about-badge .num{font-family:var(--font-mono);font-size:26px;color:var(--copper);font-weight:600;}
-.about-badge .cap{font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(10,22,20,0.65);}
-
-@media (max-width:860px){
-  .about-grid{grid-template-columns:1fr;gap:32px;}
-  .about-points{grid-template-columns:1fr;gap:14px;}
-  .about-badge{position:static;margin-top:16px;display:inline-block;}
-}
-
-/* ===== TRUST STRIP ===== */
-.trust{padding:30px 0;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);background:var(--paper-2);}
-.trust-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:center;
-}
-.trust-item{
-  font-family:var(--font-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;
-  color:rgba(10,22,20,0.7);display:flex;align-items:center;justify-content:center;gap:8px;
-  text-align:center;
-}
-.trust-item svg{width:16px;height:16px;stroke:var(--copper);flex-shrink:0;}
-
-@media (max-width:920px){
-  .trust-grid{grid-template-columns:repeat(2,1fr);gap:16px 20px;}
-  .trust-item{justify-content:flex-start;}
-}
-@media (max-width:480px){
-  .trust-grid{grid-template-columns:1fr;gap:12px;}
-}
-
-/* ===== WORK PROFILE SECTION ===== */
-.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.profile-card{
-  background:var(--white);border:1px solid var(--line-light);border-radius:14px;padding:26px 20px;
-  transition:transform .25s ease, box-shadow .25s ease, border-color .25s;position:relative;overflow:hidden;
-  display:flex;flex-direction:column;
-}
-.profile-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(10,22,20,0.28);border-color:var(--copper);}
-.profile-card .idx{font-family:var(--font-mono);font-size:11.5px;color:var(--copper);letter-spacing:0.08em;font-weight:500;}
-.profile-icon{
-  width:44px;height:44px;border-radius:10px;background:var(--paper-2);
-  display:flex;align-items:center;justify-content:center;margin:14px 0 16px;
-}
-.profile-icon svg{width:22px;height:22px;stroke:var(--deep);fill:none;}
-.profile-card h3{font-size:17.5px;margin-bottom:8px;font-weight:600;}
-.profile-card p{font-size:13.5px;color:rgba(10,22,20,0.7);line-height:1.55;flex-grow:1;}
-.profile-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;}
-.profile-tags span{font-family:var(--font-mono);font-size:10px;background:var(--paper-2);padding:4px 8px;border-radius:4px;color:rgba(10,22,20,0.7);}
-.profile-link{
-  margin-top:16px;padding-top:12px;border-top:1px solid var(--line-light);
-  font-size:12.5px;font-weight:600;color:var(--copper);display:inline-flex;align-items:center;gap:6px;
-  transition:color .2s, gap .2s;
-}
-.profile-card:hover .profile-link{color:var(--deep);gap:8px;}
-
-@media (max-width:980px){.profile-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:600px){.profile-grid{grid-template-columns:1fr;}}
-
-/* ===== METHODOLOGY SECTION ===== */
-.method-list{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;position:relative;}
-.method-list::before{
-  content:"";position:absolute;top:22px;left:5%;right:5%;height:1px;
-  background:repeating-linear-gradient(90deg, var(--amber) 0 8px, transparent 8px 16px);opacity:0.4;
-}
-.method-step{position:relative;padding:0 8px;text-align:left;}
-.method-num{
-  width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:var(--deep-2);
-  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13.5px;color:var(--amber-soft);
-  margin-bottom:14px;position:relative;z-index:1;font-weight:600;
-}
-.method-step h4{font-size:14.5px;margin-bottom:6px;color:var(--white);}
-.method-step p{font-size:12.5px;color:rgba(247,245,238,0.65);line-height:1.5;}
-
-@media (max-width:1024px){
-  .method-list{grid-template-columns:repeat(3,1fr);gap:28px 16px;}
-  .method-list::before{display:none;}
-}
-@media (max-width:640px){
-  .method-list{grid-template-columns:repeat(2,1fr);gap:24px 14px;}
-}
-@media (max-width:420px){
-  .method-list{grid-template-columns:1fr;gap:20px;}
-}
-
-/* ===== TEAM SECTION ===== */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:0 auto;}
-.team-card{
-  background:var(--white);
-  border:1px solid var(--line-light);
-  border-radius:16px;
-  overflow:hidden;
-  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-  display:flex;
-  flex-direction:column;
-}
-.team-card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 20px 40px -16px rgba(10,22,20,0.22);
-  border-color:var(--copper);
-}
-.team-photo-wrap{
-  position:relative;
-  aspect-ratio:1 / 1.05;
-  overflow:hidden;
-  background:linear-gradient(135deg, var(--deep-3), var(--deep-2));
-}
-.team-photo-wrap img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:top center;
-  transition:transform .4s ease;
-}
-.team-card:hover .team-photo-wrap img{
-  transform:scale(1.04);
-}
-.team-info{
-  padding:20px 22px 24px;
-  display:flex;
-  flex-direction:column;
-  flex-grow:1;
-}
-.team-info h4{
-  font-size:18px;
-  font-weight:700;
-  margin-bottom:4px;
-  color:var(--ink);
-}
-.team-info .role{
-  font-family:var(--font-mono);
-  font-size:11px;
-  font-weight:600;
-  color:var(--copper);
-  text-transform:uppercase;
-  letter-spacing:0.06em;
-  display:block;
-  margin-bottom:10px;
-}
-.team-info p{
-  font-size:13px;
-  color:rgba(10,22,20,0.72);
-  line-height:1.55;
-  margin:0;
-}
-
-@media (max-width:980px){.team-grid{grid-template-columns:repeat(2,1fr);gap:20px;}}
-@media (max-width:640px){.team-grid{grid-template-columns:1fr;max-width:380px;}}
-
-/* ===== ESTEEMED CLIENTS & TESTIMONIALS SECTION ===== */
-.testimonials-section{
-  position: relative;
-  overflow: hidden;
-  padding: 84px 0 90px;
-}
-.testimonials-marquee-wrapper{
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.testimonials-marquee-container{
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-}
-.testimonials-marquee-track{
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.testimonials-marquee-track:hover{
-  animation-play-state: paused;
-}
-.testimonials-scroll-left{
-  animation: testimonialScrollLeft 46s linear infinite;
-}
-.testimonials-scroll-right{
-  animation: testimonialScrollRight 46s linear infinite;
-}
-@keyframes testimonialScrollLeft{
-  0%{ transform: translateX(0); }
-  100%{ transform: translateX(-50%); }
-}
-@keyframes testimonialScrollRight{
-  0%{ transform: translateX(-50%); }
-  100%{ transform: translateX(0); }
-}
-.testimonials-group{
-  display: flex;
-  gap: 22px;
-  padding-right: 22px;
-  align-items: stretch;
-  flex-shrink: 0;
-}
-.testimonial-card{
-  background: var(--white);
-  border: 1px solid var(--line-light);
-  border-radius: 16px;
-  padding: 24px 26px;
-  width: 440px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  flex-shrink: 0;
-  box-shadow: 0 4px 18px -4px rgba(10,22,20,0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.testimonial-card:hover{
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px -10px rgba(10,22,20,0.14);
-  border-color: var(--amber);
-}
-.testimonial-header{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(10,22,20,0.08);
-}
-.testimonial-logo-wrap{
-  background: #ffffff;
-  border: 1px solid rgba(10,22,20,0.1);
-  border-radius: 8px;
-  padding: 6px 12px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-}
-.testimonial-logo-wrap img{
-  max-height: 30px;
-  max-width: 116px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-.testimonial-meta-badge{
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-.testimonial-stars{
-  display: flex;
-  gap: 2px;
-  color: var(--amber);
-}
-.testimonial-stars svg{
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-}
-.testimonial-tag{
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--copper);
-  background: rgba(238,117,50,0.12);
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-  letter-spacing: 0.03em;
-}
-.testimonial-quote{
-  font-size: 13.5px;
-  line-height: 1.62;
-  color: rgba(10,22,20,0.85);
-  margin: 0;
-  flex-grow: 1;
-  font-style: normal;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.testimonial-footer{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(10,22,20,0.08);
-}
-.testimonial-author{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.testimonial-avatar{
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--deep);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 2px solid rgba(238,117,50,0.4);
-}
-.testimonial-author-details h5{
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0 0 2px;
-  line-height: 1.2;
-}
-.testimonial-author-details p{
-  font-size: 11.5px;
-  color: rgba(10,22,20,0.65);
-  margin: 0;
-  line-height: 1.2;
-}
-.testimonial-metric{
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--deep-3);
-  background: rgba(27,73,65,0.08);
-  border: 1px solid rgba(27,73,65,0.15);
-  padding: 4px 8px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.testimonial-metric svg{
-  width: 12px;
-  height: 12px;
-  color: var(--copper);
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2.5;
-}
-@media (max-width:768px){
-  .testimonials-section{
-    padding: 60px 0;
-  }
-  .testimonial-card{
-    width: 320px;
-    padding: 18px 20px;
-  }
-  .testimonial-quote{
-    font-size: 12.5px;
-    -webkit-line-clamp: 5;
-  }
-  .testimonials-marquee-container{
-    mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
-  }
-}
-
-/* ===== FEATURED PORTFOLIO SECTION ===== */
-.portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-.portfolio-card{
-  background:var(--white);border:1px solid var(--line-light);border-radius:14px;overflow:hidden;
-  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-  display:flex;flex-direction:column;
-}
-.portfolio-card:hover{
-  transform:translateY(-6px);box-shadow:0 20px 40px -16px rgba(10,22,20,0.22);border-color:var(--copper);
-}
-.portfolio-image-wrap{
-  background:var(--paper-2);position:relative;overflow:hidden;
-  aspect-ratio:16/10;border-bottom:1px solid var(--line-light);
-}
-.portfolio-image-wrap img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .4s ease;
-}
-.portfolio-card:hover .portfolio-image-wrap img{transform:scale(1.06);}
-.portfolio-body{padding:18px 20px;display:flex;flex-direction:column;flex-grow:1;}
-.portfolio-title-row{
-  display:flex;align-items:center;gap:12px;margin-bottom:8px;
-}
-.portfolio-client-logo{
-  width:38px;height:38px;min-width:38px;border-radius:8px;
-  background:#ffffff;border:1px solid var(--line-light);
-  padding:3px;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 5px rgba(10,22,20,0.06);overflow:hidden;flex-shrink:0;
-}
-.portfolio-client-logo img{
-  max-width:100%;max-height:100%;object-fit:contain;
-}
-.portfolio-title-row h4{
-  font-size:15px;font-weight:700;line-height:1.25;color:var(--ink);margin:0;
-}
-.portfolio-location{
-  font-family:var(--font-mono);font-size:11px;color:rgba(10,22,20,0.6);text-transform:uppercase;letter-spacing:0.05em;
-  display:flex;align-items:center;gap:4px;margin-bottom:14px;
-}
-.portfolio-location svg{width:12px;height:12px;stroke:var(--copper);fill:none;flex-shrink:0;}
-.portfolio-meta{
-  margin-top:auto;padding-top:12px;border-top:1px solid var(--line-light);
-  display:flex;align-items:baseline;justify-content:space-between;
-}
-.portfolio-meta span.label{
-  font-size:11.5px;font-weight:500;color:rgba(10,22,20,0.6);text-transform:uppercase;font-family:var(--font-mono);
-}
-.portfolio-meta span.val{
-  font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--deep);
-}
-.portfolio-meta span.val small{
-  font-size:11px;color:var(--copper);font-weight:600;margin-left:2px;
-}
-
-@media (max-width:1024px){.portfolio-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:560px){.portfolio-grid{grid-template-columns:1fr;}}
-
-/* ===== CTA BANNER ===== */
-.cta-banner{
-  background:linear-gradient(135deg, var(--deep), var(--deep-2));
-  color:var(--white);border-radius:20px;padding:44px 36px;
-  display:flex;align-items:center;justify-content:space-between;gap:32px;
-  position:relative;overflow:hidden;border:1px solid var(--line-dark);
-  box-shadow:0 24px 48px -16px rgba(0,0,0,0.4);
-}
-.cta-banner::before{
-  content:"";position:absolute;top:-50%;right:-20%;width:320px;height:320px;
-  background:radial-gradient(circle, rgba(240,169,59,0.2), transparent 70%);pointer-events:none;
-}
-.cta-banner-content h3{
-  font-size:clamp(22px, 2.5vw, 32px);font-weight:700;margin-bottom:8px;
-}
-.cta-banner-content p{
-  color:rgba(247,245,238,0.8);font-size:15px;max-width:520px;
-}
-.cta-banner-actions{
-  display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex-shrink:0;
-}
-@media (min-width:768px){
-  .cta-banner-actions{align-items:flex-end;}
-}
-.cta-phone-label{
-  font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber-soft);
-}
-.cta-phone-link{
-  font-family:var(--font-mono);font-size:clamp(20px, 2.4vw, 28px);font-weight:700;color:var(--white);
-  transition:color .2s;
-}
-.cta-phone-link:hover{color:var(--amber-soft);}
-
-@media (max-width:768px){
-  .cta-banner{flex-direction:column;align-items:flex-start;padding:32px 24px;gap:24px;}
-}
-
-/* ===== CONTACT SECTION ===== */
-.contact-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:44px;align-items:start;}
-.contact-info h3{font-size:19px;margin-bottom:14px;color:var(--white);}
-.contact-line{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;font-size:14px;color:rgba(247,245,238,0.85);line-height:1.5;}
-.contact-line svg{width:18px;height:18px;stroke:var(--amber-soft);flex-shrink:0;margin-top:2px;fill:none;}
-.social-row{display:flex;gap:10px;margin-top:22px;}
-.social-row a{width:36px;height:36px;border-radius:8px;border:1px solid var(--line-dark);display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s;}
-.social-row a:hover{background:var(--brand-gradient);border-color:transparent;}
-.social-row a svg{width:16px;height:16px;stroke:var(--amber-soft);fill:none;}
-.social-row a:hover svg{stroke:var(--ink);}
-
-.form-card{background:var(--white);color:var(--ink);border-radius:16px;padding:28px;}
-@media (max-width:480px){.form-card{padding:20px 16px;}}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
-.field{display:flex;flex-direction:column;gap:5px;}
-.field label{font-size:11.5px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em;color:rgba(10,22,20,0.6);}
-.field input,.field select,.field textarea{
-  border:1px solid var(--line-light);border-radius:8px;padding:10px 12px;font-family:var(--font-body);font-size:14px;background:var(--paper);color:var(--ink);
-  width:100%;box-sizing:border-box;
-}
-.field textarea{resize:vertical;min-height:80px;}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--copper);outline-offset:1px;}
-.form-card .btn-primary{width:100%;justify-content:center;margin-top:6px;background:var(--copper);color:var(--white);padding:12px;}
-.form-card .btn-primary:hover{background:var(--ink);}
-
-@media (max-width:920px){
-  .contact-grid{grid-template-columns:1fr;gap:36px;}
-}
-@media (max-width:600px){
-  .form-row{grid-template-columns:1fr;gap:12px;margin-bottom:12px;}
-}
-
-/* ===== FOOTER ===== */
-footer{background:var(--ink);color:rgba(247,245,238,0.75);padding:50px 0 24px;}
-.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:36px;margin-bottom:36px;}
-.footer-grid h4{color:var(--white);font-size:13px;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.06em;font-family:var(--font-mono);font-weight:600;}
-.footer-grid ul{list-style:none;display:grid;gap:8px;font-size:13.5px;}
-.footer-grid ul a{color:rgba(247,245,238,0.75);transition:color .2s;}
-.footer-grid ul a:hover{color:var(--amber-soft);}
-.footer-bottom{
-  border-top:1px solid rgba(247,245,238,0.12);padding-top:20px;
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
-  font-size:12px;color:rgba(247,245,238,0.5);
-}
-
-@media (max-width:1024px){
-  .footer-grid{grid-template-columns:repeat(2,1fr);gap:32px 24px;}
-}
-@media (max-width:600px){
-  .footer-grid{grid-template-columns:1fr;gap:28px;}
-  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
-}
-
-/* ===== FLOATING ACTION BUTTON ===== */
-.float-btn{
-  position:fixed;right:20px;bottom:20px;z-index:90;
-  width:48px;height:48px;border-radius:50%;background:var(--copper);color:var(--white);
-  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -6px rgba(0,0,0,0.4);
-  transition:transform .2s, background .2s;
-}
-.float-btn:hover{transform:scale(1.08);background:var(--amber);}
-.float-btn svg{width:20px;height:20px;stroke:var(--white);fill:none;}
-@media (max-width:480px){
-  .float-btn{right:16px;bottom:16px;width:44px;height:44px;}
-}
-
-/* Reveal on scroll */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
-.reveal.in{opacity:1;transform:translateY(0);}
-</style>
-</head>
-<body>
-
-<!-- HEADER -->
-<header id="mainHeader">
-  <div class="navbar">
-    <!-- Brand Logo -->
-    <a href="{{ route('home') }}" class="brand" aria-label="Niva Ecotech Homepage">
-      <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo">
-      <div class="brand-text">
-        <strong>NIVA ECOTECH</strong>
-        <span>Committed to ecological revolution</span>
-      </div>
-    </a>
-
-    <!-- Clean, Streamlined Desktop Links -->
-    <nav class="links" id="navLinks">
-      <!-- Services Dropdown -->
-      <div class="nav-dropdown" id="servicesDropdown">
-        <button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
-          Services
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="dropdown-menu" role="menu">
-          <a href="{{ route('guest.services.solar-park-development') }}" role="menuitem">
-            <div class="dropdown-icon">
-              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <div class="dropdown-info">
-              <strong>Solar Park Development</strong>
-              <span>Utility scale ground mount parks</span>
-            </div>
-          </a>
-          <a href="{{ route('guest.services.rooftop-solar-epc') }}" role="menuitem">
-            <div class="dropdown-icon">
-              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            </div>
-            <div class="dropdown-info">
-              <strong>Rooftop Solar EPC</strong>
-              <span>C&amp;I and residential rooftop systems</span>
-            </div>
-          </a>
-          <a href="{{ route('guest.services.operations-maintenance') }}" role="menuitem">
-            <div class="dropdown-icon">
-              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <div class="dropdown-info">
-              <strong>Operations &amp; Maintenance</strong>
-              <span>Preventive care &amp; plant monitoring</span>
-            </div>
-          </a>
-          <a href="{{ route('guest.services.fund-raising') }}" role="menuitem">
-            <div class="dropdown-icon">
-              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <div class="dropdown-info">
-              <strong>Fund Raising</strong>
-              <span>Project financing &amp; equity structuring</span>
-            </div>
-          </a>
-          <a href="{{ route('guest.services.project-consulting') }}" role="menuitem">
-            <div class="dropdown-icon">
-              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            </div>
-            <div class="dropdown-info">
-              <strong>Project Consulting</strong>
-              <span>Feasibility, regulatory &amp; DISCOM liaison</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Portfolio Dropdown -->
-      <div class="nav-dropdown" id="portfolioDropdown">
-        <button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
-          Portfolio
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="dropdown-menu" role="menu">
-          <a href="{{ route('guest.portfolio.solar-parks') }}" role="menuitem">
-            <div class="dropdown-icon">
-              <svg viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="6" width="9" height="6"/><rect x="13" y="6" width="9" height="6"/><rect x="2" y="14" width="9" height="6"/><rect x="13" y="14" width="9" height="6"/></svg>
-            </div>
-            <div class="dropdown-info">
-              <strong>Solar Parks</strong>
-              <span>Utility-scale projects across India</span>
-            </div>
-          </a>
-          <a href="{{ route('guest.portfolio.rooftop') }}" role="menuitem">
-            <div class="dropdown-icon">
-              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>
-            </div>
-            <div class="dropdown-info">
-              <strong>Rooftop Solar</strong>
-              <span>Commercial &amp; industrial installations</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Header Actions -->
-    <div class="header-actions">
-      <a href="tel:+919890993201" class="nav-phone" aria-label="Call +91 989 099 3201">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
-        <span>+91 989 099 3201</span>
-      </a>
-      <a href="{{ route('guest.contact') }}" class="nav-cta">Contact Us</a>
-      <button class="burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<!-- Mobile Drawer Navigation (Direct Child of Body) -->
-<div class="mobile-nav" id="mobileNav">
-  <div class="mobile-nav-links">
-    <!-- Mobile Services Accordion -->
-    <div class="mobile-accordion">
-      <button type="button" class="mobile-accordion-toggle" id="mobileServicesBtn">
-        <span>Services</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="mobile-accordion-content" id="mobileServicesContent">
-        <a href="{{ route('guest.services.solar-park-development') }}">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          Solar Park Development
-        </a>
-        <a href="{{ route('guest.services.rooftop-solar-epc') }}">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          Rooftop Solar EPC
-        </a>
-        <a href="{{ route('guest.services.operations-maintenance') }}">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          Operations &amp; Maintenance
-        </a>
-        <a href="{{ route('guest.services.fund-raising') }}">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          Fund Raising
-        </a>
-        <a href="{{ route('guest.services.project-consulting') }}">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          Project Consulting
-        </a>
-      </div>
-    </div>
-
-    <!-- Mobile Portfolio Accordion -->
-    <div class="mobile-accordion">
-      <button type="button" class="mobile-accordion-toggle" id="mobilePortfolioBtn">
-        <span>Portfolio</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="mobile-accordion-content" id="mobilePortfolioContent">
-        <a href="{{ route('guest.portfolio.solar-parks') }}">
-          <svg viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="6" width="9" height="6"/><rect x="13" y="6" width="9" height="6"/><rect x="2" y="14" width="9" height="6"/><rect x="13" y="14" width="9" height="6"/></svg>
-          Solar Parks
-        </a>
-        <a href="{{ route('guest.portfolio.rooftop') }}">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>
-          Rooftop Solar
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="mobile-nav-actions">
-    <a href="tel:+919890993201" class="nav-phone">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
-      +91 989 099 3201
-    </a>
-    <a href="{{ route('guest.contact') }}" class="nav-cta">Book Consultation</a>
-  </div>
-</div>
-
+@section('content')
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="panel-grid"></div>
@@ -1273,8 +13,8 @@ footer{background:var(--ink);color:rgba(247,245,238,0.75);padding:50px 0 24px;}
       <h1>Engineering Solar. <em>Sustaining Impact.</em></h1>
       <p class="lede">Reliable solutions across utility-scale and rooftop solar systems. Partnering with industries, developers and institutions across India to plan, build and operate solar assets that perform for decades.</p>
       <div class="hero-ctas">
-        <a href="{{ route('guest.contact') }}" class="btn btn-primary">Get Started</a>
-        <a href="#about" class="btn btn-ghost">Learn More</a>
+        <x-guest.button :href="route('guest.contact')" variant="primary">Get Started</x-guest.button>
+        <x-guest.button href="#about" variant="secondary">Learn More</x-guest.button>
       </div>
     </div>
     <div class="meter">
@@ -1305,15 +45,18 @@ footer{background:var(--ink);color:rgba(247,245,238,0.75);padding:50px 0 24px;}
       </svg>
     </div>
   </div>
-  <div class="stat-strip">
-    <div class="wrap">
-      <div class="stat-cell"><div class="stat-num">09<sup>+</sup></div><div class="stat-cap">Years Experience</div></div>
-      <div class="stat-cell"><div class="stat-num">2000<sup>+</sup></div><div class="stat-cap">Mega Watt Delivered</div></div>
-      <div class="stat-cell"><div class="stat-num">40<sup>+</sup></div><div class="stat-cap">Complete Projects</div></div>
-      <div class="stat-cell"><div class="stat-num">25<sup>+</sup></div><div class="stat-cap">Satisfied Clients</div></div>
-    </div>
-  </div>
 </section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat-cell"><div class="stat-num">09<sup>+</sup></div><div class="stat-cap">Years Experience</div></div>
+    <div class="stat-cell"><div class="stat-num">200<sup>+</sup></div><div class="stat-cap">MW Delivered</div></div>
+    <div class="stat-cell"><div class="stat-num">25<sup>+</sup></div><div class="stat-cap">Ground Mounted Clients</div></div>
+    <div class="stat-cell"><div class="stat-num">200<sup>+</sup></div><div class="stat-cap">Rooftop Clients</div></div>
+    <div class="stat-cell"><div class="stat-num">200<sup>+</sup></div><div class="stat-cap">Satisfied Clients</div></div>
+  </div>
+</div>
 
 <!-- INFINITE CLIENT LOGOS SCROLLER -->
 @php
@@ -1349,7 +92,7 @@ $scrollerClients = [
 
 <section class="hero-marquee-section" aria-label="Trusted Clients">
   <div class="marquee-header">
-    <span class="marquee-title">Trusted by 25+ Leading Industrial Enterprises Across India</span>
+    <span class="marquee-title">Trusted by 200+ Leading Industrial Enterprises Across India</span>
   </div>
   <div class="marquee-container">
     <div class="marquee-track">
@@ -1379,7 +122,7 @@ $scrollerClients = [
         <p class="eyebrow">Why Choose Niva Ecotech?</p>
         <h2 style="margin-bottom:20px;">Financial gains, convenience &amp; <em>future-proof investments.</em></h2>
         <div class="about-copy">
-          <p>At Niva Ecotech, we stand out as your ideal partner in harnessing the power of sustainable energy solutions. With over nine years of experience and 2000+ MW delivered across India, we build renewable assets designed for superior long-term performance.</p>
+          <p>At Niva Ecotech, we stand out as your ideal partner in harnessing the power of sustainable energy solutions. With over nine years of experience, 200+ MW delivered, and 25+ Ground Mounted &amp; 200+ Rooftop satisfied clients across India, we build renewable assets designed for superior long-term performance.</p>
           <p>Our expertise, comprehensive services, proven track record, client-centric approach, turnkey convenience, and transparent communication set us apart.</p>
         </div>
         <ul class="about-points">
@@ -1476,7 +219,7 @@ $scrollerClients = [
     <div class="trust-grid">
       <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>MNRE-aligned EPC practices</div>
       <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Grid-tie &amp; DISCOM liaison</div>
-      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>2000+ MW cumulative capacity</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>200+ MW cumulative capacity</div>
       <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-9-9"/></svg>End-to-end O&amp;M contracts</div>
     </div>
   </div>
@@ -1597,24 +340,99 @@ $scrollerClients = [
       <!-- 2: Ayush Agarwal -->
       <div class="team-card reveal">
         <div class="team-photo-wrap">
-          <img src="{{ asset('images/team/ayush-agarwal.jpeg') }}" alt="Ayush Agarwal - Operation Head" loading="lazy">
+          <img src="{{ asset('images/team/ayush-agarwal.jpeg') }}" alt="Ayush Agarwal - Director and CEO" loading="lazy">
         </div>
         <div class="team-info">
           <h4>Ayush Agarwal</h4>
-          <span class="role">Operation Head</span>
-          <p>Overseeing project engineering, site operations, supply chain resilience, and turnkey EPC execution standards.</p>
+          <span class="role">Director and CEO</span>
+          <p>Overseeing corporate leadership, project engineering, supply chain resilience, and turnkey EPC execution standards.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Team Members Row -->
+    <div class="team-subgrid reveal">
+      <!-- 1: Aniruddha Pandit -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Aniruddha Pandit - VP Administration" loading="lazy">
+        </div>
+        <div class="team-info-sm">
+          <h4>Aniruddha Pandit</h4>
+          <span class="role-sm">VP Administration</span>
+          <p>Driving operational excellence, administrative management, and organizational workflows.</p>
         </div>
       </div>
 
-      <!-- 3: Aniruddha Pandit -->
-      <div class="team-card reveal">
-        <div class="team-photo-wrap">
-          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Aniruddha Pandit - Vice President" loading="lazy">
+      <!-- 2: Dummy Member 2 -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Rajesh Sharma - VP Technical & Projects" loading="lazy">
         </div>
-        <div class="team-info">
-          <h4>Aniruddha Pandit</h4>
-          <span class="role">Vice President</span>
-          <p>Driving operational excellence, technical governance, quality assurance, and end-to-end solar project delivery.</p>
+        <div class="team-info-sm">
+          <h4>Rajesh Sharma</h4>
+          <span class="role-sm">VP Technical &amp; Projects</span>
+          <p>Overseeing high-voltage engineering, technical design, and utility grid interconnections.</p>
+        </div>
+      </div>
+
+      <!-- 3: Dummy Member 3 -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Sneha Deshmukh - Head of Design & Engineering" loading="lazy">
+        </div>
+        <div class="team-info-sm">
+          <h4>Sneha Deshmukh</h4>
+          <span class="role-sm">Head of Design &amp; Engineering</span>
+          <p>Leading solar PV array design, structural analysis, and BOS optimization.</p>
+        </div>
+      </div>
+
+      <!-- 4: Dummy Member 4 -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Vikram Patil - Head of Business Development" loading="lazy">
+        </div>
+        <div class="team-info-sm">
+          <h4>Vikram Patil</h4>
+          <span class="role-sm">Head of Business Development</span>
+          <p>Expanding industrial client partnerships, captive solar models, and open access PPAs.</p>
+        </div>
+      </div>
+
+      <!-- 5: Dummy Member 5 -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Priya Nair - Head of Procurement & BOS" loading="lazy">
+        </div>
+        <div class="team-info-sm">
+          <h4>Priya Nair</h4>
+          <span class="role-sm">Head of Procurement &amp; BOS</span>
+          <p>Managing strategic Tier-1 module procurement, vendor relations, and global supply chains.</p>
+        </div>
+      </div>
+
+      <!-- 6: Dummy Member 6 -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Amit Kulkarni - Head of Quality & Compliance" loading="lazy">
+        </div>
+        <div class="team-info-sm">
+          <h4>Amit Kulkarni</h4>
+          <span class="role-sm">Head of Quality &amp; Compliance</span>
+          <p>Ensuring CEIG safety compliance, standard operating protocols, and statutory sign-offs.</p>
+        </div>
+      </div>
+
+      <!-- 7: Dummy Member 7 -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Rahul Joshi - Head of Operations & Maintenance" loading="lazy">
+        </div>
+        <div class="team-info-sm">
+          <h4>Rahul Joshi</h4>
+          <span class="role-sm">Head of O&amp;M Services</span>
+          <p>Managing 24/7 SCADA monitoring, preventive maintenance, and plant generation uptime.</p>
         </div>
       </div>
     </div>
@@ -2027,7 +845,7 @@ $testimonialsRow2 = [
   </div>
 </section>
 
-<!-- CTA BANNER (from backup) -->
+<!-- CTA BANNER -->
 <section class="light" style="padding-top:0;">
   <div class="wrap">
     <div class="cta-banner reveal">
@@ -2037,7 +855,7 @@ $testimonialsRow2 = [
       </div>
       <div class="cta-banner-actions">
         <span class="cta-phone-label">Call Us Now</span>
-        <a href="tel:+919890993201" class="cta-phone-link">+91 989 099 3201</a>
+        <a href="tel:+919404366896" class="cta-phone-link">+91 9404 366 896</a>
       </div>
     </div>
   </div>
@@ -2060,7 +878,7 @@ $testimonialsRow2 = [
         </div>
         <div class="contact-line">
           <svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
-          <a href="tel:+919890993201">+91 989 099 3201</a>
+          <a href="tel:+919404366896">+91 9404 366 896</a>
         </div>
         <div class="contact-line">
           <svg viewBox="0 0 24 24" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -2087,250 +905,16 @@ $testimonialsRow2 = [
                 <option>Project Consulting</option>
               </select>
             </div>
-            <div class="field"><label for="fphone">Contact Number</label><input id="fphone" type="tel" placeholder="+91 9890993201"></div>
+            <div class="field"><label for="fphone">Contact Number</label><input id="fphone" type="tel" placeholder="+91 9404 366 896"></div>
           </div>
           <div class="field" style="margin-bottom:16px;">
             <label for="fmsg">Special Request / Message</label>
             <textarea id="fmsg" placeholder="Tell us about your project requirements and site details"></textarea>
           </div>
-          <button type="button" class="btn btn-primary" onclick="alert('Thank you for contacting Niva Ecotech! We will reach out shortly.')">Request a Callback</button>
+          <x-guest.button type="button" variant="primary" onclick="alert('Thank you for contacting Niva Ecotech! We will reach out shortly.')" style="width:100%; justify-content:center;">Request a Callback</x-guest.button>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="brand" style="margin-bottom:14px;">
-          <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo" style="height:44px; width:auto; filter:brightness(0) invert(1);">
-        </div>
-        <p style="max-width:280px;font-size:13px;line-height:1.6;color:rgba(247,245,238,0.7);">"Empowering Your Future with Sustainable Excellence." India's trusted partner for solar park development, rooftop solar EPC, O&amp;M, and clean energy financing.</p>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <ul>
-          <li><a href="{{ route('guest.services.solar-park-development') }}">Solar Park Development</a></li>
-          <li><a href="{{ route('guest.services.rooftop-solar-epc') }}">Rooftop Solar EPC</a></li>
-          <li><a href="{{ route('guest.services.operations-maintenance') }}">Operations &amp; Maintenance</a></li>
-          <li><a href="{{ route('guest.services.fund-raising') }}">Fund Raising</a></li>
-          <li><a href="{{ route('guest.services.project-consulting') }}">Project Consulting</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="{{ route('guest.portfolio.solar-parks') }}">Solar Parks Portfolio</a></li>
-          <li><a href="{{ route('guest.portfolio.rooftop') }}">Rooftop Portfolio</a></li>
-          <li><a href="{{ route('home') }}#work">Core Solutions</a></li>
-          <li><a href="{{ route('home') }}#methodology">Methodology</a></li>
-          <li><a href="{{ route('home') }}#team">Leadership Team</a></li>
-          <li><a href="{{ route('home') }}#clients">Esteemed Clients</a></li>
-          <li><a href="{{ route('guest.contact') }}">Contact Us</a></li>
-          <li><a href="{{ route('login') }}">Client / Employee Portal</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Stay In Touch</h4>
-        <p style="font-size:13px;margin-bottom:12px;color:rgba(247,245,238,0.65);">Get updates on new solar projects &amp; clean energy insights.</p>
-        <div class="field"><input type="email" placeholder="Email address" style="background:rgba(247,245,238,0.06);border-color:rgba(247,245,238,0.18);color:var(--white);"></div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; Niva Ecotech Private Limited {{ date('Y') }}. All rights reserved.</span>
-      <span>Pune, Maharashtra, India</span>
-    </div>
-  </div>
-</footer>
-
-<a href="tel:+919890993201" class="float-btn" aria-label="Call Niva Ecotech">
-  <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
-</a>
-
-<script>
-// Desktop Dropdown Click Toggle
-document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
-  const trigger = dropdown.querySelector('.dropdown-trigger');
-  if (trigger) {
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isActive = dropdown.classList.toggle('active');
-      trigger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-      document.querySelectorAll('.nav-dropdown').forEach(other => {
-        if (other !== dropdown) {
-          other.classList.remove('active');
-          const otherTrigger = other.querySelector('.dropdown-trigger');
-          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-  }
-
-  // Prevent clicks inside the dropdown menu (e.g. padding/blank space) from closing it
-  const menu = dropdown.querySelector('.dropdown-menu');
-  if (menu) {
-    menu.addEventListener('click', (e) => {
-      if (!e.target.closest('a')) {
-        e.stopPropagation();
-      }
-    });
-  }
-});
-
-// Close desktop dropdowns only on click outside
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.nav-dropdown')) {
-    document.querySelectorAll('.nav-dropdown.active').forEach(d => {
-      d.classList.remove('active');
-      const t = d.querySelector('.dropdown-trigger');
-      if (t) t.setAttribute('aria-expanded', 'false');
-    });
-  }
-});
-
-// Close desktop dropdowns on Escape key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.nav-dropdown.active').forEach(d => {
-      d.classList.remove('active');
-      const t = d.querySelector('.dropdown-trigger');
-      if (t) t.setAttribute('aria-expanded', 'false');
-    });
-  }
-});
-
-// Mobile Drawer & Burger
-const burger = document.getElementById('burgerBtn');
-const mobileNav = document.getElementById('mobileNav');
-
-const setMobileMenu = (open) => {
-  if (open) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    mobileNav.classList.add('open');
-    burger.classList.add('open');
-    burger.setAttribute('aria-expanded', 'true');
-    document.documentElement.classList.add('menu-locked');
-    document.body.classList.add('menu-locked');
-  } else {
-    mobileNav.classList.remove('open');
-    burger.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-    document.documentElement.classList.remove('menu-locked');
-    document.body.classList.remove('menu-locked');
-  }
-};
-
-if (burger && mobileNav) {
-  burger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = !mobileNav.classList.contains('open');
-    setMobileMenu(isOpen);
-  });
-
-  // Close mobile drawer when clicking a direct nav link
-  mobileNav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      setMobileMenu(false);
-    });
-  });
-}
-
-// Mobile Accordions
-const setupMobileAccordion = (btnId, contentId) => {
-  const btn = document.getElementById(btnId);
-  const content = document.getElementById(contentId);
-  if (btn && content) {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isExpanded = btn.classList.toggle('expanded');
-      content.classList.toggle('open', isExpanded);
-    });
-  }
-};
-
-setupMobileAccordion('mobileServicesBtn', 'mobileServicesContent');
-setupMobileAccordion('mobilePortfolioBtn', 'mobilePortfolioContent');
-
-// Active Nav on Scroll & Sticky Header
-const mainHeader = document.getElementById('mainHeader');
-const sections = document.querySelectorAll('section[id]');
-const navAnchors = document.querySelectorAll('nav.links > a[href*="#"]');
-
-const handleScroll = () => {
-  if (window.scrollY > 20) {
-    mainHeader.style.boxShadow = '0 10px 30px -10px rgba(0,0,0,0.5)';
-  } else {
-    mainHeader.style.boxShadow = 'none';
-  }
-
-  let current = '';
-  sections.forEach(sec => {
-    const top = sec.offsetTop - 140;
-    if (window.pageYOffset >= top) {
-      current = sec.getAttribute('id');
-    }
-  });
-
-  navAnchors.forEach(a => {
-    const href = a.getAttribute('href');
-    if (href && href.includes('#' + current) && current) {
-      a.classList.add('active');
-    } else if (current) {
-      a.classList.remove('active');
-    }
-  });
-};
-
-window.addEventListener('scroll', handleScroll, { passive: true });
-handleScroll();
-
-// Reveal animations on scroll
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// Parallax effect for About Us solar farm image
-const aboutPhoto = document.getElementById('aboutPhotoContainer');
-const aboutImg = document.getElementById('aboutParallaxImg');
-const aboutBadge = document.getElementById('aboutParallaxBadge');
-
-let parallaxTicking = false;
-const updateAboutParallax = () => {
-  if (aboutPhoto && aboutImg) {
-    const rect = aboutPhoto.getBoundingClientRect();
-    const windowH = window.innerHeight;
-    if (rect.top < windowH && rect.bottom > 0) {
-      // Progress from 0 (entering viewport) to 1 (exiting viewport)
-      const progress = (windowH - rect.top) / (windowH + rect.height);
-      const moveY = (progress - 0.5) * 60; // Smooth vertical shift
-      aboutImg.style.transform = `translate3d(0, ${moveY.toFixed(2)}px, 0) scale(1.12)`;
-
-      if (aboutBadge && window.innerWidth > 860) {
-        const badgeMoveY = (progress - 0.5) * -24;
-        aboutBadge.style.transform = `translate3d(0, ${badgeMoveY.toFixed(2)}px, 0)`;
-      }
-    }
-  }
-  parallaxTicking = false;
-};
-
-window.addEventListener('scroll', () => {
-  if (!parallaxTicking) {
-    requestAnimationFrame(updateAboutParallax);
-    parallaxTicking = true;
-  }
-}, { passive: true });
-updateAboutParallax();
-</script>
-</body>
-</html>
+@endsection

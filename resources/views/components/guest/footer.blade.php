@@ -1,114 +1,55 @@
-<footer class="bg-slate-50 border-t border-slate-200">
-    <div class="container mx-auto px-4 py-12 md:py-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-            <!-- About Us -->
-            <div>
-                <div class="flex items-center gap-3 mb-6">
-                    <img src="{{ asset('images/Logo.svg') }}" class="h-10 w-auto" alt="Logo">
-                    <div class="flex flex-col">
-                        <span class="font-black text-lg uppercase text-slate-800">Niva Ecotech Pvt. Ltd.</span>
-                        <span class="text-xs text-slate-600">Committed to ecological revolution</span>
-                    </div>
-                </div>
-                <p class="text-slate-600 mb-6 italic">"Empowering Your Future with Sustainable Excellence"</p>
-
-                <h3 class="font-bold text-slate-900 mb-4 text-sm uppercase tracking-wider">About Us</h3>
-                <div class="space-y-2 text-slate-600">
-                    <div class="flex items-start gap-2">
-                        <svg class="w-5 h-5 text-green-600 mt-0.5 shrink-0" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        <p class="text-sm">2nd Floor, Monte Rosa, 205 A & B, Sinhgad Rd, Hingne Khurd, Pune, Maharashtra 411051</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-600 shrink-0" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                        </svg>
-                        <a href="tel:+919890993201" class="text-sm hover:text-green-600 transition-colors">+91 989
-                            099 3201</a>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-600 shrink-0" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        <a href="mailto:info@nivaecotech.com"
-                            class="text-sm hover:text-green-600 transition-colors">info@nivaecotech.com</a>
-                    </div>
-                </div>
-
-                <!-- Social Links -->
-                <div class="flex items-center gap-3 mt-6">
-                    <a href="#"
-                        class="w-10 h-10 rounded-lg bg-slate-200 hover:bg-green-600 flex items-center justify-center text-slate-700 hover:text-white transition-all">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                        </svg>
-                    </a>
-                    <a href="#"
-                        class="w-10 h-10 rounded-lg bg-slate-200 hover:bg-green-600 flex items-center justify-center text-slate-700 hover:text-white transition-all">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Links -->
-            <div>
-                <h3 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wider">Links</h3>
-                <ul class="space-y-3">
-                    <li><a href="#" class="text-slate-600 hover:text-green-600 transition-colors text-sm">Press
-                            Releases</a></li>
-                    <li><a href="#" class="text-slate-600 hover:text-green-600 transition-colors text-sm">Blogs</a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Know More -->
-            <div>
-                <h3 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wider">Know More</h3>
-                <ul class="space-y-3">
-                    <li><a href="#" class="text-slate-600 hover:text-green-600 transition-colors text-sm">Job
-                            Opportunities</a></li>
-                    <li><a href="{{ route('login') }}" class="text-slate-600 hover:text-green-600 transition-colors text-sm">Login</a></li>
-                </ul>
-            </div>
-
-            <!-- Stay in Touch -->
-            <div>
-                <h3 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wider">Stay in Touch</h3>
-                <p class="text-slate-600 text-sm mb-4">Don't worry, we won't spam.</p>
-                <form class="flex gap-2">
-                    <input type="email" placeholder="Enter your email"
-                        class="input input-sm flex-1 bg-white border-slate-300 focus:border-green-500 focus:ring-1 focus:ring-green-500 text-sm">
-                    <button type="submit"
-                        class="btn btn-sm bg-green-600 hover:bg-green-700 text-white border-none px-4">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                    </button>
-                </form>
-            </div>
-        </div>
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="{{ route('home') }}" class="brand" aria-label="Niva Ecotech Homepage" style="margin-bottom:16px;">
+          <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo">
+          <div class="brand-text">
+            <strong>NIVA ECOTECH</strong>
+            <span>Committed to ecological revolution</span>
+          </div>
+        </a>
+        <p style="max-width:280px;font-size:13px;line-height:1.6;color:rgba(247,245,238,0.7);">"Empowering Your Future with Sustainable Excellence." India's trusted partner for solar park development, rooftop solar EPC, O&amp;M, and clean energy financing.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="{{ route('guest.services.solar-park-development') }}">Solar Park Development</a></li>
+          <li><a href="{{ route('guest.services.rooftop-solar-epc') }}">Rooftop Solar EPC</a></li>
+          <li><a href="{{ route('guest.services.operations-maintenance') }}">Operations &amp; Maintenance</a></li>
+          <li><a href="{{ route('guest.services.fund-raising') }}">Fund Raising</a></li>
+          <li><a href="{{ route('guest.services.project-consulting') }}">Project Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{{ route('guest.portfolio.solar-parks') }}">Solar Parks Portfolio</a></li>
+          <li><a href="{{ route('guest.portfolio.rooftop') }}">Rooftop Portfolio</a></li>
+          <li><a href="{{ route('home') }}#work">Core Solutions</a></li>
+          <li><a href="{{ route('home') }}#methodology">Methodology</a></li>
+          <li><a href="{{ route('home') }}#team">Leadership Team</a></li>
+          <li><a href="{{ route('home') }}#clients">Esteemed Clients</a></li>
+          <li><a href="{{ route('guest.contact') }}">Contact Us</a></li>
+          <li><a href="{{ route('login') }}">Client / Employee Portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay In Touch</h4>
+        <p style="font-size:13px;margin-bottom:12px;color:rgba(247,245,238,0.65);">Get updates on new solar projects &amp; clean energy insights.</p>
+        <div class="field"><input type="email" placeholder="Email address" style="background:rgba(247,245,238,0.06);border-color:rgba(247,245,238,0.18);color:var(--white);"></div>
+      </div>
     </div>
-
-    <!-- Bottom Bar -->
-    <div class="border-t border-slate-200 bg-white">
-        <div class="container mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p class="text-slate-600 text-sm">© {{ date('Y') }} Niva Ecotech Pvt. Ltd. All rights reserved.</p>
-            <a href="{{ route('login') }}" class="text-slate-500 hover:text-green-600 transition-colors text-sm font-medium">Login</a>
-        </div>
+    <div class="footer-bottom">
+      <span>&copy; Niva Ecotech Private Limited {{ date('Y') }}. All rights reserved.</span>
+      <span>Pune, Maharashtra, India</span>
     </div>
+  </div>
 </footer>
 
+<a href="https://wa.me/919404366896" target="_blank" rel="noopener noreferrer" class="float-btn" aria-label="Chat with Niva Ecotech on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.316 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.818-.981zm10.536-7.876c-.279-.14-1.653-.816-1.909-.909-.256-.093-.442-.14-.628.14-.186.279-.721.909-.884 1.095-.163.186-.326.21-.605.07-.279-.14-1.178-.434-2.244-1.385-.829-.739-1.389-1.652-1.552-1.931-.163-.279-.018-.43.122-.569.126-.125.279-.326.419-.489.14-.163.186-.279.279-.465.093-.186.047-.372-.023-.512-.07-.14-.628-1.512-.86-2.07-.226-.542-.456-.468-.628-.477-.163-.008-.349-.01-.535-.01-.186 0-.488.07-.744.349-.256.279-.977.954-.977 2.326s1.001 2.698 1.14 2.884c.14.186 1.968 3.005 4.77 4.213.667.288 1.188.46 1.594.59.67.214 1.28.184 1.763.112.538-.08 1.653-.675 1.886-1.326.233-.651.233-1.21.163-1.326-.07-.116-.256-.186-.535-.326z"/>
+  </svg>
+</a>

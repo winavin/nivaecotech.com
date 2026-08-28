@@ -3,139 +3,99 @@
 @section('title', 'Solar Park Development - Niva Ecotech')
 @section('description', 'Utility Scale Solar Parks Development by Niva Ecotech. India\'s trusted solar park developer crafting vast solar parks for sustainable energy generation.')
 
-@push('styles')
-    <style>
-        #hero-section {
-            background-image: url('{{ asset('images/solar_park_banner.png') }}');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-    </style>
-@endpush
-
 @section('content')
-    <!-- Page Hero Section -->
-    <section id="hero-section" class="relative min-h-screen w-full flex items-center justify-center">
-        <!-- Overlay -->
-        <div class="absolute inset-0 bg-slate-900/40"></div>
+<!-- Hero Section -->
+<section class="hero" style="padding-bottom: 50px;">
+    <div class="panel-grid"></div>
+    <div class="wrap" style="position: relative; text-align: center;">
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Utility Scale · Open Access · Group Captive</p>
+        <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
+            Utility Scale Solar Parks <em>Development</em>
+        </h1>
+        <p class="lede" style="max-width: 680px; margin: 0 auto;">
+            We craft high-yield, vast solar parks that elevate clean energy generation and ensure multi-decade tariff savings for Indian enterprises.
+        </p>
+    </div>
+</section>
 
-        <!-- Content -->
-        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto" data-aos="fade-up">
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
-                Utility Scale Solar Parks <span class="block text-green-400">Development</span>
-            </h1>
-            <p class="text-lg md:text-2xl text-white/90 font-medium max-w-3xl mx-auto">
-                We are dedicated to crafting vast solar parks that elevate energy generation to new height.
-            </p>
-        </div>
-    </section>
+<!-- Main Content Section -->
+<section class="light" style="background: var(--paper);">
+    <div class="wrap">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 40px;" class="lg-grid-layout">
+            <style>
+                @media (min-width: 992px) {
+                    .lg-grid-layout { grid-template-columns: 1.8fr 1fr !important; }
+                }
+            </style>
+            <!-- Left Main Column -->
+            <div class="reveal">
+                <div class="section-head" style="margin-bottom: 24px;">
+                    <p class="eyebrow">Offsite Renewable Sourcing</p>
+                    <h2>India's trusted utility solar park developer.</h2>
+                </div>
 
-    <!-- Main Content Section -->
-    <section class="py-16 md:py-24 bg-white">
-        <div class="container mx-auto px-4 max-w-6xl">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-                <!-- Main Text Content -->
-                <div class="lg:col-span-8 order-2 lg:order-1">
-                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-8" data-aos="fade-up">
-                        India\'s trusted <span class="gradient-text">solar park developer</span>
-                    </h2>
+                <div style="color: rgba(10,22,20,0.8); font-size: 15.5px; line-height: 1.7; display: flex; flex-direction: column; gap: 18px;">
+                    <p>
+                        Today's industrial landscape is marked by a resounding commitment to clean energy sourcing, with a particular emphasis on global initiatives like RE100. While rooftop solar provides an excellent starting point, many high-power enterprises are constrained by limited roof area, requiring large offsite power plants capable of fulfilling 100% of their energy load.
+                    </p>
 
-                    <div class="prose prose-lg text-slate-600 leading-relaxed font-sans text-lg space-y-6"
-                        data-aos="fade-up" data-aos-delay="100">
-                        <p>
-                            Today\'s business landscape is marked by a resounding commitment to renewable energy
-                            sourcing, with a particular emphasis on ambitious global initiatives like RE100. While the
-                            integration of rooftop and distributed solar solutions offers an excellent starting point,
-                            many enterprises find themselves constrained by limited on-site space, hindering their
-                            ability to establish comprehensive power plants capable of meeting substantial energy
-                            demands.
-                        </p>
+                    <p>
+                        <strong>Enter grid-connected Open Access solar power.</strong> By delivering high-voltage clean electricity straight through the state transmission grid, businesses achieve massive tariff reductions while securing price stability for the next 25 years.
+                    </p>
 
-                        <p>
-                            Enter grid-connected, or \'Open Access,\' solar power facilitated by offsite Solar Farms — a
-                            dynamic solution to this challenge. By seamlessly delivering large-scale energy through the
-                            grid, this approach enables businesses to satisfy up to 100% of their energy requirements.
-                            This transformative strategy has already materialized for notable corporations such as Adobe
-                            India, who effectively power their Bangalore facility with 100% renewable energy sourced
-                            from solar farms in Karnataka.
-                        </p>
-
-                        <div class="bg-green-50 p-6 rounded-2xl border-l-4 border-green-500 my-8">
-                            <p class="mb-0 text-slate-700 italic font-medium">
-                                "For businesses, the adoption of renewable energy strategies achieves a dual-fold
-                                objective. It not only translates to significant cost savings on electricity but also
-                                propels strides toward the coveted goal of 100% renewable energy sourcing."
-                            </p>
-                        </div>
-
-                        <p>
-                            Open access solar power presents an increasingly popular avenue, granting enterprises the
-                            opportunity to fulfill their entire electricity needs at tariffs that undercut prevailing
-                            grid electricity rates. Furthermore, these agreements ensure price stability for the next
-                            two to three decades, cementing a secure and sustainable energy future.
-                        </p>
-
-                        <p>
-                            In essence, Solar Park Development, also known as \'Open Source Utility Scale Solar Farms,\'
-                            is a beacon of progress in the realm of sustainable energy solutions. It offers businesses
-                            an instrumental means to revolutionize their energy sourcing paradigm, transcending space
-                            constraints and fostering a cost-effective transition toward a greener, more sustainable
-                            future.
+                    <!-- Quote Box -->
+                    <div style="background: var(--white); border-left: 4px solid var(--amber); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 12px 0; box-shadow: 0 4px 14px -4px rgba(10,22,20,0.06); border-top: 1px solid var(--line-light); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);">
+                        <p style="margin: 0; font-style: italic; color: var(--deep); font-weight: 500;">
+                            “For businesses, open access solar achieves a dual-fold victory: significant reduction in operational power bills alongside verifiable strides toward RE100 zero-carbon compliance.”
                         </p>
                     </div>
 
-                    <div class="mt-12" data-aos="fade-up" data-aos-delay="200">
-                        <a href="{{ route('guest.contact') }}"
-                            class="inline-flex items-center gap-2 btn btn-lg bg-slate-900 hover:bg-slate-800 text-white border-none rounded-full px-8 shadow-xl hover:-translate-y-1 transition-all">
-                            Request a callback
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </a>
+                    <p>
+                        From land identification, topographic surveys, and geotechnical tests to DISCOM connectivity approvals, HT switchyard construction, and central inverter installation—Niva Ecotech manages the complete lifecycle with total accountability.
+                    </p>
+                </div>
+
+                <!-- CTAs -->
+                <div style="margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap;">
+                    <x-guest.button :href="route('guest.contact')" variant="primary">
+                        Request a Consultation &rarr;
+                    </x-guest.button>
+                    <x-guest.button :href="route('guest.portfolio.solar-parks')" variant="secondary">
+                        Explore Solar Parks Portfolio
+                    </x-guest.button>
+                </div>
+            </div>
+
+            <!-- Right Sidebar Rail -->
+            <div class="reveal" style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Highlights Card -->
+                <div style="background: var(--deep); color: var(--white); border-radius: 16px; padding: 28px; border: 1px solid var(--line-dark); box-shadow: 0 20px 40px -16px rgba(0,0,0,0.3); position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -20px; right: -20px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(238,117,50,0.25), transparent 70%); pointer-events: none;"></div>
+                    <span style="font-family: var(--font-mono); font-size: 38px; font-weight: 700; color: var(--amber-soft); display: block; line-height: 1;">200+ <span style="font-size: 20px;">MW</span></span>
+                    <h3 style="font-size: 18px; margin: 8px 0 14px; color: var(--white);">Track Record Delivered</h3>
+                    <p style="font-size: 13.5px; line-height: 1.6; color: rgba(247,245,238,0.75); margin-bottom: 20px;">
+                        Niva Ecotech brings 9+ years of engineering rigor, Tier-1 procurement standards, and zero-compromise execution to utility-scale ground-mounted projects.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-family: var(--font-mono); color: var(--amber-soft);">
+                        <span>✓ Land &amp; HT Evacuation Approvals</span>
+                        <span>✓ CEIG &amp; DISCOM Synchronization</span>
+                        <span>✓ Dedicated SCADA Monitoring</span>
                     </div>
                 </div>
 
-                <!-- Sidebar / Right Rail -->
-                <div class="lg:col-span-4 order-1 lg:order-2 space-y-8">
-                    <!-- Experience Card -->
-                    <div class="bg-slate-900 text-white p-8 rounded-[2rem] shadow-2xl relative overflow-hidden group"
-                        data-aos="fade-left">
-                        <div
-                            class="absolute top-0 right-0 w-32 h-32 bg-green-500 rounded-bl-full opacity-20 transition-transform group-hover:scale-150 duration-700 ease-in-out">
-                        </div>
-
-                        <div class="relative z-10">
-                            <div class="text-5xl font-black text-green-400 mb-2">9+</div>
-                            <div class="text-xl font-bold mb-6 tracking-wide">Years Experience</div>
-
-                            <p class="text-white/80 mb-6 leading-relaxed">
-                                Niva Ecotech is your ideal partner for renewable energy solutions. Our expertise,
-                                comprehensive services, proven track record, client-centric approach, turnkey
-                                convenience, and transparent communication set us apart.
-                            </p>
-
-                            <a href="{{ route('guest.portfolio.solar-parks') }}"
-                                class="btn btn-outline btn-accent text-green-400 hover:bg-green-400 hover:text-slate-900 w-full rounded-xl group-hover:bg-green-400 group-hover:text-slate-900 transition-all">
-                                Explore Our Projects
-                            </a>
-                        </div>
+                <!-- Fast Contact Banner -->
+                <div class="cta-banner" style="padding: 26px; flex-direction: column; align-items: flex-start; gap: 16px;">
+                    <div>
+                        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 6px;">Need Project Sizing?</h4>
+                        <p style="font-size: 13px; color: rgba(247,245,238,0.8); margin: 0;">Speak directly with our solar park engineering team.</p>
                     </div>
-
-                    <!-- Contact Card -->
-                    <div class="bg-gradient-to-br from-green-600 to-green-700 text-white p-8 rounded-[2rem] shadow-2xl"
-                        data-aos="fade-left" data-aos-delay="100">
-                        <h3 class="text-2xl font-bold mb-4">GET IN TOUCH</h3>
-                        <p class="mb-6 text-white/90">Ready to start your solar journey? Contact our experts today.</p>
-                        <a href="{{ route('guest.contact') }}"
-                            class="btn bg-white text-green-700 hover:bg-slate-100 border-none w-full rounded-xl font-bold">
-                            Contact Us
-                        </a>
-                    </div>
+                    <a href="tel:+919404366896" class="cta-phone-link" style="font-size: 20px;">+91 9404 366 896</a>
+                    <x-guest.button :href="route('guest.contact')" variant="primary" style="width: 100%; justify-content: center;">
+                        Book Site Assessment
+                    </x-guest.button>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 @endsection

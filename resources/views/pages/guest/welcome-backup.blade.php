@@ -287,7 +287,7 @@
     <section class="relative py-6 overflow-hidden bg-slate-900" x-data="{ 
             stats: [
                 { label: 'Years Experience', value: 9, current: 0, suffix: '', icon: 'calendar' },
-                { label: 'Mega Watt', value: 2000, current: 0, suffix: '', icon: 'lightning' },
+                { label: 'Mega Watt', value: 200, current: 0, suffix: '+', icon: 'lightning' },
                 { label: 'Satisfied Clients', value: 25, current: 0, suffix: '', icon: 'users' },
                 { label: 'Complete Projects', value: 40, current: 0, suffix: '', icon: 'clipboard' }
             ],

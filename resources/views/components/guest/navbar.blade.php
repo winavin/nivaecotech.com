@@ -1,201 +1,191 @@
-<!-- Full Width Header Navigation -->
-<div class="fixed top-0 left-0 w-full z-50 border-b transition-all duration-300"
-    :class="{ 'bg-white/95 shadow-lg border-gray-100': scrolled, 'bg-slate-900 border-slate-800': !scrolled }"
-    x-data="{ mobileMenuOpen: false }">
-    <nav class="container mx-auto max-w-7xl flex items-center justify-between px-4 py-3">
-        <!-- Logo -->
-        <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-            <img src="{{ asset('images/Logo.svg') }}" alt="Logo"
-                class="h-8 md:h-10 w-auto transition-transform group-hover:scale-110">
-            <div class="flex flex-col">
-                <span
-                    class="font-black text-sm md:text-lg uppercase tracking-wide leading-none transition-colors duration-300"
-                    :class="scrolled ? 'text-slate-800' : 'text-white'">Niva
-                    Ecotech</span>
-                <span class="text-[9px] md:text-[11px] font-medium tracking-wide transition-colors duration-300"
-                    :class="scrolled ? 'text-slate-600' : 'text-white/80'">Committed to
-                    ecological revolution</span>
-            </div>
-        </a>
-
-        <!-- Desktop Links -->
-        <div class="hidden md:flex items-center gap-8">
-            <div class="relative group" x-data="{ open: false }" @mouseenter="open = true"
-                @mouseleave="open = false">
-                <button
-                    class="flex items-center gap-1 text-sm font-bold transition-colors uppercase tracking-wider focus:outline-none py-4"
-                    :class="scrolled ? 'text-slate-600 group-hover:text-green-600' : 'text-white group-hover:text-green-400'">
-                    Services
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-200"
-                        :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </button>
-                <div x-show="open" x-transition:enter="transition ease-out duration-200"
-                    x-transition:enter-start="opacity-0 translate-y-2"
-                    x-transition:enter-end="opacity-100 translate-y-0"
-                    x-transition:leave="transition ease-in duration-150"
-                    x-transition:leave-start="opacity-100 translate-y-0"
-                    x-transition:leave-end="opacity-0 translate-y-2"
-                    class="absolute top-full -left-2 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-slate-100 overflow-hidden py-3 z-50 ring-1 ring-black/5"
-                    style="display: none;">
-
-                    <a href="{{ route('guest.services.solar-park-development') }}"
-                        class="block px-6 py-3 text-[15px] font-medium text-slate-700 hover:text-green-600 hover:bg-slate-50 transition-colors">
-                        Solar Park Development
-                    </a>
-                    <a href="{{ route('guest.services.rooftop-solar-epc') }}"
-                        class="block px-6 py-3 text-[15px] font-medium text-slate-700 hover:text-green-600 hover:bg-slate-50 transition-colors">
-                        Rooftop Solar EPC
-                    </a>
-                    <a href="{{ route('guest.services.operations-maintenance') }}"
-                        class="block px-6 py-3 text-[15px] font-medium text-slate-700 hover:text-green-600 hover:bg-slate-50 transition-colors">
-                        Operations and Maintenance
-                    </a>
-                    <a href="{{ route('guest.services.fund-raising') }}"
-                        class="block px-6 py-3 text-[15px] font-medium text-slate-700 hover:text-green-600 hover:bg-slate-50 transition-colors">
-                        Fund Raising
-                    </a>
-                    <a href="{{ route('guest.services.project-consulting') }}"
-                        class="block px-6 py-3 text-[15px] font-medium text-slate-700 hover:text-green-600 hover:bg-slate-50 transition-colors">
-                        Project Consulting
-                    </a>
-                </div>
-            </div>
-            <div class="relative group" x-data="{ open: false }" @mouseenter="open = true"
-                @mouseleave="open = false">
-                <button
-                    class="flex items-center gap-1 text-sm font-bold transition-colors uppercase tracking-wider focus:outline-none py-4"
-                    :class="scrolled ? 'text-slate-600 group-hover:text-green-600' : 'text-white group-hover:text-green-400'">
-                    Portfolio
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-200"
-                        :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </button>
-                <!-- Mega Menu Dropdown -->
-                <div x-show="open" x-transition:enter="transition ease-out duration-200"
-                    x-transition:enter-start="opacity-0 translate-y-2"
-                    x-transition:enter-end="opacity-100 translate-y-0"
-                    x-transition:leave="transition ease-in duration-150"
-                    x-transition:leave-start="opacity-100 translate-y-0"
-                    x-transition:leave-end="opacity-0 translate-y-2"
-                    class="absolute top-full -left-20 w-[600px] bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden p-6 z-50 ring-1 ring-black/5"
-                    style="display: none;">
-
-                    <div class="grid grid-cols-2 gap-6">
-                        <!-- Solar Parks Card -->
-                        <a href="{{ route('guest.portfolio.solar-parks') }}"
-                            class="flex gap-4 group/card p-2 rounded-xl hover:bg-slate-50 transition-colors">
-                            <div class="w-24 h-24 shrink-0 overflow-hidden rounded-lg">
-                                <img src="{{ asset('images/solar_park_banner.png') }}" alt="Solar Parks"
-                                    class="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-500">
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <h4
-                                    class="font-bold text-slate-800 text-lg mb-1 group-hover/card:text-green-600 transition-colors">
-                                    Solar Parks</h4>
-                                <p class="text-xs text-slate-500 leading-relaxed">Transforming sunlight into
-                                    sustainable power.</p>
-                            </div>
-                        </a>
-
-                        <!-- Rooftop Card -->
-                        <a href="{{ route('guest.portfolio.rooftop') }}"
-                            class="flex gap-4 group/card p-2 rounded-xl hover:bg-slate-50 transition-colors">
-                            <div class="w-24 h-24 shrink-0 overflow-hidden rounded-lg">
-                                <img src="{{ asset('images/rooftop_solar_banner.png') }}" alt="Rooftop"
-                                    class="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-500">
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <h4
-                                    class="font-bold text-slate-800 text-lg mb-1 group-hover/card:text-green-600 transition-colors">
-                                    Rooftop</h4>
-                                <p class="text-xs text-slate-500 leading-relaxed">Converting sunlight into clean
-                                    energy.</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
+<!-- HEADER -->
+<header id="mainHeader">
+  <div class="navbar">
+    <!-- Brand Logo & ISO 9001:2015 Badge -->
+    <div class="header-brand-group">
+      <a href="{{ route('home') }}" class="brand" aria-label="Niva Ecotech Homepage">
+        <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo">
+        <div class="brand-text">
+          <strong>NIVA ECOTECH</strong>
+          <span>Committed to ecological revolution</span>
         </div>
+      </a>
 
-        <!-- Right Side -->
-        <div class="flex items-center gap-2">
-            <a href="{{ route('guest.contact') }}"
-                class="hidden md:inline-flex btn btn-sm rounded-full px-6 text-white font-bold shadow-md hover:shadow-green-500/50 border-none bg-green-600 hover:bg-green-700 transition-all">Contact
-                Us</a>
-
-            <!-- Mobile Menu Trigger -->
-            <button @click="mobileMenuOpen = !mobileMenuOpen"
-                class="btn btn-sm btn-square btn-ghost md:hidden transition-colors duration-300"
-                :class="scrolled ? 'text-slate-800' : 'text-white'">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M4 6h16M4 12h8m-8 6h16" />
-                </svg>
-            </button>
+      <div class="header-iso-badge" title="ISO 9001:2015 Certified Company">
+        <img src="{{ asset('images/iso-9001-2015.svg') }}" alt="ISO 9001:2015 Certified Logo" class="header-iso-img">
+        <div class="header-iso-info">
+          <span class="header-iso-code">ISO 9001:2015</span>
+          <span class="header-iso-tag">CERTIFIED</span>
         </div>
+      </div>
+    </div>
+
+    <!-- Clean, Streamlined Desktop Links -->
+    <nav class="links" id="navLinks">
+      <!-- Services Dropdown -->
+      <div class="nav-dropdown" id="servicesDropdown">
+        <button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <a href="{{ route('guest.services.solar-park-development') }}" role="menuitem">
+            <div class="dropdown-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div class="dropdown-info">
+              <strong>Solar Park Development</strong>
+              <span>Utility scale ground mount parks</span>
+            </div>
+          </a>
+          <a href="{{ route('guest.services.rooftop-solar-epc') }}" role="menuitem">
+            <div class="dropdown-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <div class="dropdown-info">
+              <strong>Rooftop Solar EPC</strong>
+              <span>C&amp;I and residential rooftop systems</span>
+            </div>
+          </a>
+          <a href="{{ route('guest.services.operations-maintenance') }}" role="menuitem">
+            <div class="dropdown-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="dropdown-info">
+              <strong>Operations &amp; Maintenance</strong>
+              <span>Preventive care &amp; plant monitoring</span>
+            </div>
+          </a>
+          <a href="{{ route('guest.services.fund-raising') }}" role="menuitem">
+            <div class="dropdown-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="dropdown-info">
+              <strong>Fund Raising</strong>
+              <span>Project financing &amp; equity structuring</span>
+            </div>
+          </a>
+          <a href="{{ route('guest.services.project-consulting') }}" role="menuitem">
+            <div class="dropdown-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div class="dropdown-info">
+              <strong>Project Consulting</strong>
+              <span>Feasibility, regulatory &amp; DISCOM liaison</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Portfolio Dropdown -->
+      <div class="nav-dropdown" id="portfolioDropdown">
+        <button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Portfolio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <a href="{{ route('guest.portfolio.solar-parks') }}" role="menuitem">
+            <div class="dropdown-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="6" width="9" height="6"/><rect x="13" y="6" width="9" height="6"/><rect x="2" y="14" width="9" height="6"/><rect x="13" y="14" width="9" height="6"/></svg>
+            </div>
+            <div class="dropdown-info">
+              <strong>Solar Parks</strong>
+              <span>Utility-scale projects across India</span>
+            </div>
+          </a>
+          <a href="{{ route('guest.portfolio.rooftop') }}" role="menuitem">
+            <div class="dropdown-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <div class="dropdown-info">
+              <strong>Rooftop Solar</strong>
+              <span>Commercial &amp; industrial installations</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- About Us Link -->
+      <a href="{{ route('home') }}#about">About Us</a>
     </nav>
 
-    <!-- Mobile Menu Sheet -->
-    <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
-        x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-        x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
-        x-transition:leave-end="opacity-0 -translate-y-2"
-        class="absolute top-full left-0 w-full border-b border-white/20 shadow-xl bg-white/95 backdrop-blur-xl p-4 flex flex-col gap-2 md:hidden overflow-hidden"
-        style="display: none;">
-
-        <div x-data="{ servicesOpen: false }">
-            <button @click="servicesOpen = !servicesOpen"
-                class="btn btn-ghost justify-between w-full text-left font-bold text-slate-700">
-                Services
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-200"
-                    :class="{ 'rotate-180': servicesOpen }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-            </button>
-            <div x-show="servicesOpen" class="pl-4 flex flex-col gap-1 bg-slate-50/50 rounded-lg pb-2">
-                <a href="{{ route('guest.services.solar-park-development') }}"
-                    class="btn btn-ghost btn-sm justify-start font-medium text-slate-600 hover:text-green-600 h-auto py-2 text-wrap text-left">Solar
-                    Park Development</a>
-                <a href="{{ route('guest.services.rooftop-solar-epc') }}"
-                    class="btn btn-ghost btn-sm justify-start font-medium text-slate-600 hover:text-green-600 h-auto py-2 text-wrap text-left">Rooftop
-                    Solar EPC</a>
-                <a href="{{ route('guest.services.operations-maintenance') }}"
-                    class="btn btn-ghost btn-sm justify-start font-medium text-slate-600 hover:text-green-600 h-auto py-2 text-wrap text-left">Operations
-                    & Maintenance</a>
-                <a href="{{ route('guest.services.fund-raising') }}"
-                    class="btn btn-ghost btn-sm justify-start font-medium text-slate-600 hover:text-green-600 h-auto py-2 text-wrap text-left">Fund
-                    Raising</a>
-                <a href="{{ route('guest.services.project-consulting') }}"
-                    class="btn btn-ghost btn-sm justify-start font-medium text-slate-600 hover:text-green-600 h-auto py-2 text-wrap text-left">Project
-                    Consulting</a>
-            </div>
-        </div>
-        
-        <div x-data="{ portfolioOpen: false }">
-            <button @click="portfolioOpen = !portfolioOpen"
-                class="btn btn-ghost justify-between w-full text-left font-bold text-slate-700">
-                Portfolio
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-200"
-                    :class="{ 'rotate-180': portfolioOpen }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-            </button>
-            <div x-show="portfolioOpen" class="pl-4 flex flex-col gap-1 bg-slate-50/50 rounded-lg pb-2">
-                <a href="{{ route('guest.portfolio.solar-parks') }}"
-                    class="btn btn-ghost btn-sm justify-start font-medium text-slate-600 hover:text-green-600 h-auto py-2 text-wrap text-left">Solar Parks</a>
-                <a href="{{ route('guest.portfolio.rooftop') }}"
-                    class="btn btn-ghost btn-sm justify-start font-medium text-slate-600 hover:text-green-600 h-auto py-2 text-wrap text-left">Rooftop</a>
-            </div>
-        </div>
-
-        <div class="divider my-1"></div>
-        <a href="{{ route('guest.contact') }}"
-            class="btn rounded-full text-white font-bold shadow-lg border-none bg-gradient-to-r from-green-600 to-green-500 w-full">Contact
-            Us</a>
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <a href="tel:+919404366896" class="nav-phone" aria-label="Call +91 9404 366 896">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
+        <span>+91 9404 366 896</span>
+      </a>
+      <x-guest.button :href="route('guest.contact')" size="sm">Book a Consultation</x-guest.button>
+      <button class="burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer Navigation (Direct Child of Body) -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-links">
+    <!-- Mobile Services Accordion -->
+    <div class="mobile-accordion">
+      <button type="button" class="mobile-accordion-toggle" id="mobileServicesBtn">
+        <span>Services</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-accordion-content" id="mobileServicesContent">
+        <a href="{{ route('guest.services.solar-park-development') }}">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Solar Park Development
+        </a>
+        <a href="{{ route('guest.services.rooftop-solar-epc') }}">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Rooftop Solar EPC
+        </a>
+        <a href="{{ route('guest.services.operations-maintenance') }}">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Operations &amp; Maintenance
+        </a>
+        <a href="{{ route('guest.services.fund-raising') }}">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Fund Raising
+        </a>
+        <a href="{{ route('guest.services.project-consulting') }}">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Project Consulting
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Portfolio Accordion -->
+    <div class="mobile-accordion">
+      <button type="button" class="mobile-accordion-toggle" id="mobilePortfolioBtn">
+        <span>Portfolio</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-accordion-content" id="mobilePortfolioContent">
+        <a href="{{ route('guest.portfolio.solar-parks') }}">
+          <svg viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="6" width="9" height="6"/><rect x="13" y="6" width="9" height="6"/><rect x="2" y="14" width="9" height="6"/><rect x="13" y="14" width="9" height="6"/></svg>
+          Solar Parks
+        </a>
+        <a href="{{ route('guest.portfolio.rooftop') }}">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>
+          Rooftop Solar
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile About Us Link -->
+    <a href="{{ route('home') }}#about">
+      <span>About Us</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+  </div>
+
+  <div class="mobile-nav-actions">
+    <a href="tel:+919404366896" class="nav-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
+      +91 9404 366 896
+    </a>
+    <x-guest.button :href="route('guest.contact')" size="md" style="width:100%;">Book a Consultation</x-guest.button>
+  </div>
 </div>
