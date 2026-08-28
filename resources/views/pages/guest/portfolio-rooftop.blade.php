@@ -181,7 +181,7 @@
                         .replace(/--+/g, '-') // Remove multiple dashes
                         .trim();
 
-                    return `{{ asset('images/esteemed-clients') }}/${filename}.jpg`;
+                    return `{{ asset('images/clients') }}/${filename}.jpg`;
                 },
 
                 formatCapacity(capacity) {

@@ -48,7 +48,7 @@
                     data-aos="fade-up">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/menon-pistons.jpg') }}" alt="Menon Pistons"
+                        <img src="{{ asset('images/clients/menon-pistons.jpg') }}" alt="Menon Pistons"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -76,7 +76,7 @@
                     data-aos="fade-up" data-aos-delay="50">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/sanstar.jpg') }}" alt="Sanstar"
+                        <img src="{{ asset('images/clients/sanstar.jpg') }}" alt="Sanstar"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -104,7 +104,7 @@
                     data-aos="fade-up" data-aos-delay="100">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/menon-pistons-and-rings.jpg') }}" alt="Menon Pistons and Rings"
+                        <img src="{{ asset('images/clients/menon-pistons-and-rings.jpg') }}" alt="Menon Pistons and Rings"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -132,7 +132,7 @@
                     data-aos="fade-up" data-aos-delay="150">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/veeresha-techno-industries-private-limited.jpg') }}"
+                        <img src="{{ asset('images/clients/veeresha-techno-industries-private-limited.jpg') }}"
                             alt="Veeresha Techno Industries"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
@@ -161,7 +161,7 @@
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/castco.jpg') }}" alt="Castco"
+                        <img src="{{ asset('images/clients/castco.jpg') }}" alt="Castco"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -189,7 +189,7 @@
                     data-aos="fade-up" data-aos-delay="250">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/kasturi-foundry.jpg') }}" alt="Kasturi Foundry"
+                        <img src="{{ asset('images/clients/kasturi-foundry.jpg') }}" alt="Kasturi Foundry"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -217,7 +217,7 @@
                     data-aos="fade-up" data-aos-delay="300">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/western-coal-india.jpg') }}" alt="Western Coal India"
+                        <img src="{{ asset('images/clients/western-coal-india.jpg') }}" alt="Western Coal India"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -245,7 +245,7 @@
                     data-aos="fade-up" data-aos-delay="350">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/precision-camshaft-limited.jpg') }}" alt="Precision Camshaft"
+                        <img src="{{ asset('images/clients/precision-camshaft-limited.jpg') }}" alt="Precision Camshaft"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -273,7 +273,7 @@
                     data-aos="fade-up" data-aos-delay="400">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/mayura-steels-private-limited.jpg') }}" alt="Mayura Steels"
+                        <img src="{{ asset('images/clients/mayura-steels-private-limited.jpg') }}" alt="Mayura Steels"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
@@ -301,7 +301,7 @@
                     data-aos="fade-up" data-aos-delay="450">
                     <div
                         class="bg-white p-4 flex items-center justify-center h-48 relative overflow-hidden border-b border-slate-50">
-                        <img src="{{ asset('images/esteemed-clients/kie-engineering.jpg') }}" alt="KIE Engineering"
+                        <img src="{{ asset('images/clients/kie-engineering.jpg') }}" alt="KIE Engineering"
                             class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-5">
