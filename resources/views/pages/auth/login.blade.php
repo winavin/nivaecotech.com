@@ -1,6 +1,6 @@
 <x-layouts::auth :title="__('Log in')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
+        <x-auth-header :title="__('Sign In to Account')" :description="__('Enter your credentials below to access your portal')" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -20,7 +20,7 @@
                 required
                 autofocus
                 autocomplete="off"
-                placeholder="email@example.com"
+                placeholder="name@nivaecotech.com"
                 icon="o-envelope"
             />
 
@@ -33,13 +33,13 @@
                     type="password"
                     required
                     autocomplete="new-password"
-                    placeholder="{{ __('Password') }}"
+                    placeholder="{{ __('Enter password') }}"
                     icon="o-key"
                 />
 
                 @if (Route::has('password.request'))
-                    <a class="absolute top-0 text-sm end-0 text-primary hover:underline" href="{{ route('password.request') }}" wire:navigate>
-                        {{ __('Forgot your password?') }}
+                    <a class="absolute top-0 text-xs sm:text-sm end-0 text-[#F6A753] hover:text-[#EE7532] hover:underline font-medium transition-colors" href="{{ route('password.request') }}" wire:navigate>
+                        {{ __('Forgot password?') }}
                     </a>
                 @endif
             </div>
@@ -48,16 +48,16 @@
             <x-checkbox name="remember" label="{{ __('Remember me') }}" :checked="old('remember')" />
 
             <x-slot:actions>
-                <x-button type="submit" class="btn-primary w-full" data-test="login-button">
-                    {{ __('Log in') }}
+                <x-button type="submit" class="btn-primary w-full shadow-lg" data-test="login-button">
+                    {{ __('Sign In') }}
                 </x-button>
             </x-slot:actions>
         </x-form>
 
         @if (Route::has('register'))
-            <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-gray-600 dark:text-gray-400">
+            <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-[#F7F5EE]/75">
                 <span>{{ __('Don\'t have an account?') }}</span>
-                <a href="{{ route('register') }}" class="text-primary hover:underline font-medium" wire:navigate>{{ __('Sign up') }}</a>
+                <a href="{{ route('register') }}" class="text-[#F6A753] hover:text-[#EE7532] hover:underline font-semibold transition-colors" wire:navigate>{{ __('Sign up') }}</a>
             </div>
         @endif
     </div>

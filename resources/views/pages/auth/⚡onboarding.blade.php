@@ -124,61 +124,61 @@ new #[Title('Complete Onboarding')] #[Layout('layouts.auth.card')] class extends
 <div class="flex flex-col gap-6 w-full max-w-xl mx-auto">
     <!-- Header -->
     <div class="text-center space-y-2">
-        <div class="inline-flex items-center justify-center p-3 bg-primary/10 text-primary rounded-2xl mb-1 shadow-xs">
+        <div class="inline-flex items-center justify-center p-3.5 bg-[#EE7532]/15 text-[#F6A753] border border-[#EE7532]/30 rounded-2xl mb-1 shadow-md">
             <x-icon name="o-sparkles" class="w-8 h-8" />
         </div>
-        <h1 class="text-2xl font-bold tracking-tight text-stone-900 dark:text-white">
+        <h1 class="font-['Space_Grotesk'] text-2xl sm:text-3xl font-bold tracking-tight text-[#F7F5EE]">
             {{ __('Welcome to :app', ['app' => config('app.name', 'Niva Ecotech')]) }}
         </h1>
-        <p class="text-sm text-stone-500 dark:text-stone-400">
-            {{ __('Please complete your profile details to finalize your onboarding and activate your account.') }}
+        <p class="text-sm text-[#F7F5EE]/75 font-['Inter']">
+            {{ __('Please complete your profile details to finalize your onboarding and activate your portal.') }}
         </p>
     </div>
 
     <!-- Onboarding Step Indicator -->
-    <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 text-xs font-medium text-stone-600 dark:text-stone-300">
-        <div class="flex items-center gap-2">
-            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white font-bold text-[10px]">1</span>
-            <span>{{ __('Profile Setup') }}</span>
+    <div class="flex items-center justify-between px-5 py-3 rounded-xl bg-[#0A1614]/60 border border-[#EE7532]/25 text-xs font-medium text-[#F7F5EE]">
+        <div class="flex items-center gap-2.5">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-r from-[#F6A753] to-[#EE7532] text-[#0A1614] font-bold text-xs font-['IBM_Plex_Mono'] shadow-sm">1</span>
+            <span class="font-['Space_Grotesk'] font-semibold text-[#F6A753]">{{ __('Profile Setup') }}</span>
         </div>
-        <div class="h-px w-8 bg-stone-300 dark:bg-stone-700"></div>
-        <div class="flex items-center gap-2 text-stone-400">
-            <span class="flex h-5 w-5 items-center justify-center rounded-full border border-stone-300 dark:border-stone-700 text-[10px]">2</span>
-            <span>{{ __('Ready to Explore') }}</span>
+        <div class="h-px flex-1 mx-4 bg-[#EE7532]/25"></div>
+        <div class="flex items-center gap-2.5 text-[#F7F5EE]/50">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full border border-[#EE7532]/30 text-xs font-['IBM_Plex_Mono']">2</span>
+            <span class="font-['Space_Grotesk']">{{ __('Ready to Explore') }}</span>
         </div>
     </div>
 
     <!-- Form -->
     <form wire:submit="completeOnboarding" class="space-y-6">
         <!-- Avatar Upload Section -->
-        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border border-dashed border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-900/30">
+        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border border-dashed border-[#EE7532]/30 bg-[#0A1614]/40">
             <div class="relative shrink-0">
                 @if ($avatar)
-                    <img src="{{ $avatar->temporaryUrl() }}" alt="Preview" class="w-20 h-20 rounded-full object-cover border-2 border-primary shadow-sm" />
+                    <img src="{{ $avatar->temporaryUrl() }}" alt="Preview" class="w-20 h-20 rounded-full object-cover border-2 border-[#EE7532] shadow-md" />
                 @else
-                    <div class="w-20 h-20 rounded-full bg-stone-200 dark:bg-stone-800 flex items-center justify-center text-stone-400 text-2xl font-bold border border-stone-300 dark:border-stone-700">
+                    <div class="w-20 h-20 rounded-full bg-[#153A35] flex items-center justify-center text-[#F6A753] text-2xl font-bold font-['Space_Grotesk'] border border-[#EE7532]/30 shadow-inner">
                         {{ substr($name ?: 'U', 0, 1) }}
                     </div>
                 @endif
-                <div wire:loading wire:target="avatar" class="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
-                    <span class="loading loading-spinner loading-sm text-white"></span>
+                <div wire:loading wire:target="avatar" class="absolute inset-0 bg-black/60 rounded-full flex items-center justify-center">
+                    <span class="loading loading-spinner loading-sm text-[#F6A753]"></span>
                 </div>
             </div>
 
             <div class="flex-1 space-y-1 text-center sm:text-left">
-                <label class="font-medium text-sm text-stone-800 dark:text-stone-200 block">
+                <label class="font-semibold text-sm text-[#F7F5EE] block font-['Space_Grotesk']">
                     {{ __('Profile Photo') }}
                 </label>
-                <p class="text-xs text-stone-500 dark:text-stone-400">
+                <p class="text-xs text-[#F7F5EE]/70">
                     {{ __('Upload a photo for your team directory (PNG, JPG up to 3MB).') }}
                 </p>
-                <div class="pt-1">
+                <div class="pt-1.5">
                     <input
                         type="file"
                         wire:model="avatar"
                         id="avatar_input"
                         accept="image/png,image/jpeg,image/webp"
-                        class="file-input file-input-bordered file-input-primary file-input-xs w-full max-w-xs"
+                        class="file-input file-input-bordered file-input-primary file-input-xs w-full max-w-xs border-[#EE7532]/30 text-[#F7F5EE]"
                     />
                 </div>
                 @error('avatar') <p class="text-xs text-error font-medium pt-1">{{ $message }}</p> @enderror
@@ -187,7 +187,8 @@ new #[Title('Complete Onboarding')] #[Layout('layouts.auth.card')] class extends
 
         <!-- Personal Info Section -->
         <div class="space-y-4">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#F6A753] font-['IBM_Plex_Mono'] flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#EE7532]"></span>
                 {{ __('Personal Information') }}
             </h2>
 
@@ -211,7 +212,7 @@ new #[Title('Complete Onboarding')] #[Layout('layouts.auth.card')] class extends
                         icon="o-envelope"
                         readonly
                         disabled
-                        class="opacity-75 cursor-not-allowed bg-stone-100 dark:bg-stone-800/50"
+                        class="opacity-75 cursor-not-allowed"
                         hint="{{ __('Connected mail account') }}"
                     />
                 </div>
@@ -230,7 +231,8 @@ new #[Title('Complete Onboarding')] #[Layout('layouts.auth.card')] class extends
 
         <!-- Address Info Section -->
         <div class="space-y-4 pt-2">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#F6A753] font-['IBM_Plex_Mono'] flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#EE7532]"></span>
                 {{ __('Location & Address') }}
             </h2>
 
@@ -283,11 +285,11 @@ new #[Title('Complete Onboarding')] #[Layout('layouts.auth.card')] class extends
         </div>
 
         <!-- Actions -->
-        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-stone-200 dark:border-stone-800">
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#EE7532]/20">
             <button
                 type="button"
                 wire:click="logout"
-                class="btn btn-ghost btn-sm text-stone-500 hover:text-error order-2 sm:order-1"
+                class="btn btn-ghost btn-sm text-[#F7F5EE]/70 hover:text-error order-2 sm:order-1"
             >
                 <x-icon name="o-arrow-left-on-rectangle" class="w-4 h-4" />
                 {{ __('Log out & finish later') }}
@@ -295,7 +297,7 @@ new #[Title('Complete Onboarding')] #[Layout('layouts.auth.card')] class extends
 
             <button
                 type="submit"
-                class="btn btn-primary w-full sm:w-auto px-8 order-1 sm:order-2"
+                class="btn-primary w-full sm:w-auto px-8 py-2.5 rounded-lg font-bold shadow-lg order-1 sm:order-2 flex items-center justify-center gap-2 cursor-pointer"
                 wire:loading.attr="disabled"
             >
                 <span wire:loading.remove wire:target="completeOnboarding">{{ __('Complete Setup & Get Started') }}</span>
@@ -303,7 +305,7 @@ new #[Title('Complete Onboarding')] #[Layout('layouts.auth.card')] class extends
                     <span class="loading loading-spinner loading-xs"></span>
                     {{ __('Saving profile...') }}
                 </span>
-                <x-icon name="o-arrow-right" class="w-4 h-4 ml-1" wire:loading.remove wire:target="completeOnboarding" />
+                <x-icon name="o-arrow-right" class="w-4 h-4" wire:loading.remove wire:target="completeOnboarding" />
             </button>
         </div>
     </form>

@@ -1,6 +1,6 @@
 <x-layouts::auth :title="__('Register')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+        <x-auth-header :title="__('Create an Account')" :description="__('Enter your details below to get started')" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -30,7 +30,7 @@
                 type="email"
                 required
                 autocomplete="off"
-                placeholder="email@example.com"
+                placeholder="name@nivaecotech.com"
                 icon="o-envelope"
             />
 
@@ -42,7 +42,7 @@
                 type="password"
                 required
                 autocomplete="new-password"
-                placeholder="{{ __('Password') }}"
+                placeholder="{{ __('Create password') }}"
                 icon="o-key"
             />
 
@@ -59,15 +59,15 @@
             />
 
             <x-slot:actions>
-                <x-button type="submit" class="btn-primary w-full" data-test="register-user-button">
-                    {{ __('Create account') }}
+                <x-button type="submit" class="btn-primary w-full shadow-lg" data-test="register-user-button">
+                    {{ __('Create Account') }}
                 </x-button>
             </x-slot:actions>
         </x-form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-gray-600 dark:text-gray-400">
+        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-[#F7F5EE]/75">
             <span>{{ __('Already have an account?') }}</span>
-            <a href="{{ route('login') }}" class="text-primary hover:underline font-medium" wire:navigate>{{ __('Log in') }}</a>
+            <a href="{{ route('login') }}" class="text-[#F6A753] hover:text-[#EE7532] hover:underline font-semibold transition-colors" wire:navigate>{{ __('Log in') }}</a>
         </div>
     </div>
 </x-layouts::auth>

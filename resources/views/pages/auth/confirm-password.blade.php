@@ -1,7 +1,7 @@
 <x-layouts::auth :title="__('Confirm password')">
     <div class="flex flex-col gap-6">
         <x-auth-header
-            :title="__('Confirm password')"
+            :title="__('Confirm Password')"
             :description="__('This is a secure area of the application. Please confirm your password before continuing.')"
         />
 
@@ -25,12 +25,12 @@
                 type="password"
                 required
                 autocomplete="current-password"
-                placeholder="{{ __('Password') }}"
+                placeholder="{{ __('Enter current password') }}"
                 icon="o-key"
             />
 
             <x-slot:actions>
-                <x-button type="submit" class="btn-primary w-full" data-test="confirm-password-button">
+                <x-button type="submit" class="btn-primary w-full shadow-lg" data-test="confirm-password-button">
                     {{ __('Confirm') }}
                 </x-button>
             </x-slot:actions>

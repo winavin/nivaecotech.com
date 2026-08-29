@@ -1,6 +1,6 @@
 <x-layouts::auth :title="__('Reset password')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Reset password')" :description="__('Please enter your new password below')" />
+        <x-auth-header :title="__('Set New Password')" :description="__('Please enter your new password below')" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -30,7 +30,7 @@
                 type="password"
                 required
                 autocomplete="new-password"
-                placeholder="{{ __('Password') }}"
+                placeholder="{{ __('Enter new password') }}"
                 icon="o-key"
             />
 
@@ -42,13 +42,13 @@
                 type="password"
                 required
                 autocomplete="new-password"
-                placeholder="{{ __('Confirm password') }}"
+                placeholder="{{ __('Confirm new password') }}"
                 icon="o-key"
             />
 
             <x-slot:actions>
-                <x-button type="submit" class="btn-primary w-full" data-test="reset-password-button">
-                    {{ __('Reset password') }}
+                <x-button type="submit" class="btn-primary w-full shadow-lg" data-test="reset-password-button">
+                    {{ __('Reset Password') }}
                 </x-button>
             </x-slot:actions>
         </x-form>
