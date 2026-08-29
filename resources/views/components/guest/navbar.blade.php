@@ -1,24 +1,14 @@
 <!-- HEADER -->
 <header id="mainHeader">
   <div class="navbar">
-    <!-- Brand Logo & ISO 9001:2015 Badge -->
-    <div class="header-brand-group">
-      <a href="{{ route('home') }}" class="brand" aria-label="Niva Ecotech Homepage">
-        <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo">
-        <div class="brand-text">
-          <strong>NIVA ECOTECH</strong>
-          <span>Committed to ecological revolution</span>
-        </div>
-      </a>
-
-      <div class="header-iso-badge" title="ISO 9001:2015 Certified Company">
-        <img src="{{ asset('images/iso-9001-2015.svg') }}" alt="ISO 9001:2015 Certified Logo" class="header-iso-img">
-        <div class="header-iso-info">
-          <span class="header-iso-code">ISO 9001:2015</span>
-          <span class="header-iso-tag">CERTIFIED</span>
-        </div>
+    <!-- Brand Logo -->
+    <a href="{{ route('home') }}" class="brand" aria-label="Niva Ecotech Homepage">
+      <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo">
+      <div class="brand-text">
+        <strong>NIVA ECOTECH</strong>
+        <span>Committed to ecological revolution</span>
       </div>
-    </div>
+    </a>
 
     <!-- Clean, Streamlined Desktop Links -->
     <nav class="links" id="navLinks">
@@ -111,9 +101,12 @@
 
     <!-- Header Actions -->
     <div class="header-actions">
-      <a href="tel:+919404366896" class="nav-phone" aria-label="Call +91 9404 366 896">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
-        <span>+91 9404 366 896</span>
+      <a href="{{ route('home') }}#about" class="nav-iso-btn" title="ISO 9001:2015 Certified Company" aria-label="ISO 9001:2015 Certified Company">
+        <img src="{{ asset('images/iso-9001-2015.svg') }}" alt="ISO 9001:2015 Certified" class="nav-iso-icon">
+        <div class="nav-iso-text">
+          <span class="nav-iso-code">ISO 9001:2015</span>
+          <span class="nav-iso-tag">CERTIFIED</span>
+        </div>
       </a>
       <x-guest.button :href="route('guest.contact')" size="sm">Book a Consultation</x-guest.button>
       <button class="burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -182,9 +175,12 @@
   </div>
 
   <div class="mobile-nav-actions">
-    <a href="tel:+919404366896" class="nav-phone">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 006 6l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
-      +91 9404 366 896
+    <a href="{{ route('home') }}#about" class="mobile-iso-badge" title="ISO 9001:2015 Certified Company">
+      <img src="{{ asset('images/iso-9001-2015.svg') }}" alt="ISO 9001:2015 Certified" class="nav-iso-icon">
+      <div class="mobile-iso-text">
+        <span class="mobile-iso-code">ISO 9001:2015</span>
+        <span class="mobile-iso-tag">CERTIFIED COMPANY</span>
+      </div>
     </a>
     <x-guest.button :href="route('guest.contact')" size="md" style="width:100%;">Book a Consultation</x-guest.button>
   </div>

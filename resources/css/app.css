@@ -387,78 +387,6 @@ header#mainHeader {
   }
 }
 
-.header-brand-group {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
-.header-iso-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px 4px 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(246, 167, 83, 0.3);
-  border-radius: 24px;
-  transition: all 0.25s ease;
-  cursor: default;
-  user-select: none;
-  backdrop-filter: blur(4px);
-}
-
-.header-iso-badge:hover {
-  background: rgba(246, 167, 83, 0.08);
-  border-color: rgba(246, 167, 83, 0.6);
-  transform: translateY(-1px);
-}
-
-.header-iso-img {
-  width: 30px;
-  height: 30px;
-  display: block;
-  flex-shrink: 0;
-}
-
-.header-iso-info {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.header-iso-code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--white);
-  letter-spacing: 0.02em;
-}
-
-.header-iso-tag {
-  font-family: var(--font-display);
-  font-size: 8.5px;
-  font-weight: 700;
-  color: var(--amber-soft);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-@media (max-width: 1200px) {
-  .header-iso-info {
-    display: none;
-  }
-  .header-iso-badge {
-    padding: 3px;
-    border-radius: 50%;
-  }
-}
-
-@media (max-width: 900px) {
-  .header-iso-badge {
-    display: none;
-  }
-}
 
 /* Streamlined Desktop Navigation */
 nav.links {
@@ -617,35 +545,61 @@ nav.links > a.active::after {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-.nav-phone {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--amber-soft);
+.nav-iso-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--line-dark);
+  gap: 8px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(246, 167, 83, 0.35);
   background: rgba(238, 117, 50, 0.08);
-  transition: all 0.2s;
-  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
 }
 
-.nav-phone svg {
-  width: 13px;
-  height: 13px;
-  stroke: currentColor;
-  fill: none;
-}
-
-.nav-phone:hover {
-  background: rgba(238, 117, 50, 0.2);
-  color: var(--white);
+.nav-iso-btn:hover {
+  background: rgba(238, 117, 50, 0.18);
   border-color: var(--amber-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(238, 117, 50, 0.15);
+}
+
+.nav-iso-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.nav-iso-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.nav-iso-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.nav-iso-tag {
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--amber-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .nav-cta {
@@ -728,7 +682,7 @@ body.menu-locked {
   nav.links {
     display: none;
   }
-  .nav-phone {
+  .nav-iso-btn {
     display: none;
   }
   .burger {
@@ -885,12 +839,44 @@ body.menu-locked {
     border-top: 1px solid var(--line-dark);
   }
 
-  .mobile-nav-actions .nav-phone {
+  .mobile-nav-actions .mobile-iso-badge {
     display: flex;
+    align-items: center;
     justify-content: center;
-    padding: 12px;
-    font-size: 14px;
-    width: 100%;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(238, 117, 50, 0.08);
+    border: 1px solid rgba(246, 167, 83, 0.3);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .mobile-nav-actions .mobile-iso-badge:hover {
+    background: rgba(238, 117, 50, 0.16);
+    border-color: var(--amber-soft);
+  }
+
+  .mobile-iso-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+  }
+
+  .mobile-iso-code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .mobile-iso-tag {
+    font-family: var(--font-display);
+    font-size: 8.5px;
+    font-weight: 700;
+    color: var(--amber-soft);
+    letter-spacing: 0.08em;
   }
 
   .mobile-nav-actions .nav-cta {
