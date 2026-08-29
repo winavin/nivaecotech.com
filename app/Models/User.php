@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UserStatus;
 use App\Enums\UserType;
 use App\Traits\HasPositions;
 use App\Traits\HasRoles;
@@ -31,6 +32,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property string|null $email
  * @property string|null $mobile
  * @property UserType $type
+ * @property UserStatus $status
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property string|null $two_factor_secret
@@ -42,7 +44,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property Carbon|null $updated_at
  * @property-read string $avatar_url
  */
-#[Fillable(['name', 'email', 'mobile', 'password', 'type', 'current_team_id'])]
+#[Fillable(['name', 'email', 'mobile', 'password', 'type', 'status', 'current_team_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements HasMedia, PasskeyUser
 {
@@ -98,6 +100,22 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
     }
 
     /**
+     * Determine if user is currently onboarding.
+     */
+    public function isOnboarding(): bool
+    {
+        return $this->status === UserStatus::Onboarding;
+    }
+
+    /**
+     * Determine if user is active.
+     */
+    public function isActive(): bool
+    {
+        return $this->status === UserStatus::Active;
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -108,6 +126,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'type' => UserType::class,
+            'status' => UserStatus::class,
         ];
     }
 

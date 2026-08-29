@@ -20,6 +20,10 @@ Route::prefix('portfolio')->name('guest.portfolio.')->group(function () {
 
 Route::view('contact', 'pages.guest.contact')->name('guest.contact');
 
+Route::middleware(['auth'])->group(function () {
+    Route::livewire('onboarding', 'pages::auth.onboarding')->name('onboarding');
+});
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 

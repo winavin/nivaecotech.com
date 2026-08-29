@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserStatus;
 use App\Enums\UserType;
 use App\Models\Role;
 use App\Models\User;
@@ -27,6 +28,7 @@ new #[Title('Users Management')] class extends Component {
     public string $createMobile = '';
     public string $createPassword = '';
     public string $createType = 'employee';
+    public string $createStatus = 'onboarding';
 
     // Role Assignment Modal State
     public bool $assignRoleModal = false;
@@ -53,6 +55,7 @@ new #[Title('Users Management')] class extends Component {
             'createMobile' => 'nullable|string|max:20',
             'createPassword' => 'required|string|min:8',
             'createType' => 'required|string|in:super_admin,admin,employee,customer,vendor',
+            'createStatus' => 'required|string|in:onboarding,active,inactive,suspended',
         ]);
 
         $user = User::create([
@@ -61,11 +64,12 @@ new #[Title('Users Management')] class extends Component {
             'mobile' => $this->createMobile ?: null,
             'password' => bcrypt($this->createPassword),
             'type' => UserType::from($this->createType),
+            'status' => UserStatus::from($this->createStatus),
         ]);
 
         $this->userModal = false;
         $this->resetUserForm();
-        $this->success("User '{$user->name}' created successfully with type '{$user->type->label()}'.");
+        $this->success("User '{$user->name}' created successfully with status '{$user->status->label()}'.");
     }
 
     public function deleteUser(int $userId): void
@@ -160,6 +164,7 @@ new #[Title('Users Management')] class extends Component {
         $this->createMobile = '';
         $this->createPassword = '';
         $this->createType = UserType::Employee->value;
+        $this->createStatus = UserStatus::Onboarding->value;
         $this->resetValidation();
     }
 
@@ -187,6 +192,12 @@ new #[Title('Users Management')] class extends Component {
     public function userTypes(): array
     {
         return UserType::cases();
+    }
+
+    #[Computed]
+    public function userStatuses(): array
+    {
+        return UserStatus::cases();
     }
 }; ?>
 
@@ -216,8 +227,9 @@ new #[Title('Users Management')] class extends Component {
                 <thead>
                     <tr class="bg-neutral-50 dark:bg-neutral-800/50 text-gray-500 uppercase text-[10px]">
                         <th>User & Contact</th>
-                        <th>Assigned Human Resource Roles</th>
+                        <th>Assigned HR Roles</th>
                         <th>Account Type</th>
+                        <th>Status</th>
                         <th class="text-right">Actions</th>
                     </tr>
                 </thead>
@@ -236,7 +248,7 @@ new #[Title('Users Management')] class extends Component {
                                             {{ $user->name }}
                                         </a>
                                         @if($user->email)
-                                            <span class="text-gray-400 font-mono text-[11px] block">{{ $user->email }}</span>
+                                             <span class="text-gray-400 font-mono text-[11px] block">{{ $user->email }}</span>
                                         @endif
                                         @if($user->mobile)
                                             <span class="text-gray-400 font-mono text-[11px] block flex items-center gap-1">
@@ -264,6 +276,11 @@ new #[Title('Users Management')] class extends Component {
                                     {{ $user->type?->label() ?? 'Standard User' }}
                                 </span>
                             </td>
+                            <td>
+                                <span class="badge {{ $user->status?->badgeColor() ?? 'badge-info' }} badge-sm font-semibold">
+                                    {{ $user->status?->label() ?? 'Onboarding' }}
+                                </span>
+                            </td>
                             <td class="text-right space-x-1">
                                 <a href="{{ route('users.edit', $user->id) }}" wire:navigate class="btn btn-ghost btn-xs text-info">
                                     <x-icon name="o-pencil-square" class="w-4 h-4" />
@@ -277,7 +294,7 @@ new #[Title('Users Management')] class extends Component {
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-12 text-gray-500">
+                            <td colspan="5" class="text-center py-12 text-gray-500">
                                 <x-icon name="o-user" class="w-12 h-12 mx-auto mb-2 text-gray-400" />
                                 <p class="text-lg font-semibold">No users found</p>
                                 <p class="text-xs text-gray-400 mt-1">Get started by adding your first user account.</p>
@@ -302,13 +319,24 @@ new #[Title('Users Management')] class extends Component {
             <x-input label="Mobile Number (Optional)" type="tel" wire:model="createMobile" placeholder="e.g. +91 9876543210" />
             <x-input label="Initial Password" type="password" wire:model="createPassword" placeholder="Minimum 8 characters" required />
 
-            <div>
-                <label class="block text-sm font-medium mb-1">User Account Type</label>
-                <select wire:model="createType" class="select select-bordered w-full text-sm">
-                    @foreach($this->userTypes as $type)
-                        <option value="{{ $type->value }}">{{ $type->label() }}</option>
-                    @endforeach
-                </select>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">User Account Type</label>
+                    <select wire:model="createType" class="select select-bordered w-full text-sm">
+                        @foreach($this->userTypes as $type)
+                            <option value="{{ $type->value }}">{{ $type->label() }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Account Status</label>
+                    <select wire:model="createStatus" class="select select-bordered w-full text-sm">
+                        @foreach($this->userStatuses as $st)
+                            <option value="{{ $st->value }}">{{ $st->label() }}</option>
+                        @endforeach
+                    </select>
+                </div>
             </div>
         </div>
 

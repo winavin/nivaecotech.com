@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserStatus;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -18,6 +19,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Super Administrator',
                 'password' => bcrypt('password'),
+                'status' => UserStatus::Active,
             ]
         );
         $superAdmin->assignRole('super-administrator');
@@ -104,6 +106,7 @@ class UserSeeder extends Seeder
                     'email' => $userData['email'] ?? null,
                     'mobile' => $userData['mobile'] ?? null,
                     'password' => bcrypt('password'),
+                    'status' => UserStatus::Active,
                 ]
             );
         }

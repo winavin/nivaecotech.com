@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserStatus;
 use App\Enums\UserType;
 use App\Models\Position;
 use App\Models\User;
@@ -19,6 +20,7 @@ new #[Title('Edit User')] class extends Component {
     public string $mobile = '';
     public string $password = '';
     public string $type = 'employee';
+    public string $status = 'onboarding';
 
     // Address & Verification State
     public string $address_line_1 = '';
@@ -53,6 +55,7 @@ new #[Title('Edit User')] class extends Component {
         $this->email = $user->email ?? '';
         $this->mobile = $user->mobile ?? '';
         $this->type = $user->type?->value ?? UserType::Employee->value;
+        $this->status = $user->status?->value ?? UserStatus::Onboarding->value;
 
         $this->address_line_1 = $user->address_line_1 ?? '';
         $this->address_line_2 = $user->address_line_2 ?? '';
@@ -82,6 +85,7 @@ new #[Title('Edit User')] class extends Component {
             'mobile' => 'nullable|string|max:20',
             'password' => 'nullable|string|min:8',
             'type' => 'required|string|in:super_admin,admin,employee,customer,vendor',
+            'status' => 'required|string|in:onboarding,active,inactive,suspended',
             'postal_code' => 'nullable|digits:6',
             'aadhar_number' => 'nullable|digits:12',
             'verification_status' => 'required|string|in:to_be_verified,verified,rejected',
@@ -95,6 +99,7 @@ new #[Title('Edit User')] class extends Component {
             'email' => $this->email ?: null,
             'mobile' => $this->mobile ?: null,
             'type' => UserType::from($this->type),
+            'status' => UserStatus::from($this->status),
             'address_line_1' => $this->address_line_1 ?: null,
             'address_line_2' => $this->address_line_2 ?: null,
             'city' => $this->city ?: null,
@@ -195,6 +200,12 @@ new #[Title('Edit User')] class extends Component {
     }
 
     #[Computed]
+    public function userStatusesOptions(): array
+    {
+        return array_map(fn ($status) => ['id' => $status->value, 'name' => $status->label()], UserStatus::cases());
+    }
+
+    #[Computed]
     public function verificationStatusOptions(): array
     {
         return array_map(fn ($status) => ['id' => $status->value, 'name' => $status->label()], \App\Enums\VerificationStatus::cases());
@@ -225,9 +236,10 @@ new #[Title('Edit User')] class extends Component {
                         <x-input label="Email Address (Optional)" type="email" wire:model="email" placeholder="john@example.com" />
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <x-input label="Mobile Number (Optional)" type="tel" wire:model="mobile" placeholder="+91 9876543210" />
                         <x-select label="User Account Type" wire:model="type" :options="$this->userTypesOptions" />
+                        <x-select label="Account Status" wire:model="status" :options="$this->userStatusesOptions" />
                     </div>
 
                     <x-input label="New Password (leave blank to keep current)" type="password" wire:model="password" placeholder="••••••••" />

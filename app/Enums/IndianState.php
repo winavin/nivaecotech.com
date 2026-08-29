@@ -44,6 +44,14 @@ enum IndianState: string
     case Puducherry = 'Puducherry';
 
     /**
+     * Get label for display.
+     */
+    public function label(): string
+    {
+        return $this->value;
+    }
+
+    /**
      * Get array of all states and UTs for dropdowns.
      *
      * @return array<string, string>

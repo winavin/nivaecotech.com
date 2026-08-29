@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserStatus;
 use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
@@ -19,6 +20,7 @@ return new class extends Migration
             $table->string('email')->nullable()->unique();
             $table->string('mobile')->nullable();
             $table->string('type')->default(UserType::Employee->value);
+            $table->string('status')->default(UserStatus::Onboarding->value);
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

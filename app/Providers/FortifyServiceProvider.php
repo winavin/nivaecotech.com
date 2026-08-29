@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Services\Auth\MailAuthService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -38,6 +39,20 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::createUsersUsing(CreateNewUser::class);
+
+        Fortify::authenticateUsing(function (Request $request) {
+            $email = (string) $request->input(Fortify::username());
+            $password = (string) $request->input('password');
+
+            if (empty($email) || empty($password)) {
+                return null;
+            }
+
+            /** @var MailAuthService $authService */
+            $authService = app(MailAuthService::class);
+
+            return $authService->authenticate($email, $password);
+        });
     }
 
     /**
