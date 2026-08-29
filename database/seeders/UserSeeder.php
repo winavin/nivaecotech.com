@@ -13,18 +13,10 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Super Administrator
-        $superAdmin = User::updateOrCreate(
-            ['email' => 'super-admin@nivaecotech.com'],
-            [
-                'name' => 'Super Administrator',
-                'password' => bcrypt('password'),
-                'status' => UserStatus::Active,
-            ]
-        );
-        $superAdmin->assignRole('super-administrator');
+        // Remove deprecated super-admin account if present
+        User::where('email', 'super-admin@nivaecotech.com')->delete();
 
-        // 2. All Personnel from Organization Chart PDF
+        // All Personnel from Organization Chart & Company Directory
         $orgChartUsers = [
             // Executive & Direct Reports
             ['name' => 'Ajay Ramesh Mundada', 'email' => 'ajaymundada@nivaecotech.com'],
@@ -96,10 +88,16 @@ class UserSeeder extends Seeder
             ['name' => 'Laljee Singh Yadav'],
             ['name' => 'Akshay Anant Patil'],
             ['name' => 'Umesh Uddhavrao'],
+
+            // Additional Team Members
+            ['name' => 'Ankita', 'email' => 'ankita@nivaecotech.com'],
+            ['name' => 'Jenish', 'email' => 'jenish@nivaecotech.com'],
+            ['name' => 'Manasi', 'email' => 'manasi@nivaecotech.com'],
+            ['name' => 'Naved', 'email' => 'naved@nivaecotech.com'],
         ];
 
         foreach ($orgChartUsers as $userData) {
-            User::updateOrCreate(
+            $user = User::updateOrCreate(
                 ['name' => $userData['name']],
                 [
                     'name' => $userData['name'],
@@ -109,6 +107,10 @@ class UserSeeder extends Seeder
                     'status' => UserStatus::Active,
                 ]
             );
+
+            if (in_array($user->email, ['ajaymundada@nivaecotech.com', 'praveshbhargava@nivaecotech.com'], true)) {
+                $user->assignRole('super-administrator');
+            }
         }
     }
 }
