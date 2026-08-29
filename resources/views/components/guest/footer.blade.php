@@ -32,7 +32,7 @@
           <li><a href="{{ route('home') }}#team">Leadership Team</a></li>
           <li><a href="{{ route('home') }}#clients">Esteemed Clients</a></li>
           <li><a href="{{ route('guest.contact') }}">Contact Us</a></li>
-          <li><a href="{{ route('login') }}">Client / Employee Portal</a></li>
+          <li><a href="{{ route('login') }}">Login</a></li>
         </ul>
       </div>
       <div>
@@ -43,7 +43,11 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; Niva Ecotech Private Limited {{ date('Y') }}. All rights reserved.</span>
-      <span>Pune, Maharashtra, India</span>
+      <div class="footer-bottom-links">
+        <a href="{{ route('login') }}">Login</a>
+        <span>•</span>
+        <span>Pune, Maharashtra, India</span>
+      </div>
     </div>
   </div>
 </footer>
