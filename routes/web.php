@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Guest\BlogController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.guest.welcome')->name('home');
@@ -20,12 +21,21 @@ Route::prefix('portfolio')->name('guest.portfolio.')->group(function () {
 
 Route::view('contact', 'pages.guest.contact')->name('guest.contact');
 
+Route::get('blogs', [BlogController::class, 'index'])->name('guest.blogs.index');
+Route::get('blogs/{blog:slug}', [BlogController::class, 'show'])->name('guest.blogs.show');
+
 Route::middleware(['auth'])->group(function () {
     Route::livewire('onboarding', 'pages::auth.onboarding')->name('onboarding');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
+
+    // Blogs & Articles (All authenticated users manage their own; Super Admin manages all)
+    Route::livewire('manage-blogs', 'pages::super-admin.blogs.index')->name('blogs.index');
+    Route::livewire('manage-blogs/create', 'pages::super-admin.blogs.edit')->name('blogs.create');
+    Route::livewire('manage-blogs/{blog}/edit', 'pages::super-admin.blogs.edit')->name('blogs.edit');
+    Route::livewire('manage-blogs/{slug}', 'pages::super-admin.blogs.show')->name('blogs.show');
 
     // Client Businesses & Leads (Employee, Admin, Super Admin)
     Route::middleware(['user.type:employee,admin,super_admin'])->group(function () {

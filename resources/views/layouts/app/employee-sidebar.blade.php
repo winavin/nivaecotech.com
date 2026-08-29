@@ -18,6 +18,7 @@
                             <x-menu-item title="{{ __('Emails') }}" icon="o-envelope" :link="route('emails.index')" wire:navigate />
                             <x-menu-item title="{{ __('Client Businesses') }}" icon="o-building-office" :link="route('client-businesses.index')" wire:navigate />
                             <x-menu-item title="{{ __('Leads') }}" icon="o-funnel" :link="route('leads.index')" wire:navigate />
+                            <x-menu-item title="{{ __('Blogs') }}" icon="o-document-text" :link="route('blogs.index')" wire:navigate />
                             <x-menu-item title="{{ __('Chat') }}" icon="o-chat-bubble-left-right" :link="route('chat.index')" wire:navigate />
                         </x-menu>
                     </div>

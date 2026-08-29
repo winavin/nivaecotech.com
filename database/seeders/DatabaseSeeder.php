@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ClientSeeder::class,
             ProjectSeeder::class,
             ProjectUserPositionSeeder::class,
+            BlogSeeder::class,
         ]);
     }
 }

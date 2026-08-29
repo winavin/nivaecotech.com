@@ -31,6 +31,7 @@
           <li><a href="{{ route('home') }}#methodology">Methodology</a></li>
           <li><a href="{{ route('home') }}#team">Leadership Team</a></li>
           <li><a href="{{ route('home') }}#clients">Esteemed Clients</a></li>
+          <li><a href="{{ route('guest.blogs.index') }}">Blog &amp; Insights</a></li>
           <li><a href="{{ route('guest.contact') }}">Contact Us</a></li>
           <li><a href="{{ route('login') }}">Login</a></li>
         </ul>

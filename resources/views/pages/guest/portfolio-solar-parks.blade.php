@@ -56,14 +56,6 @@ $solarParks = [
         'image' => 'portfolio/solar-park-3.jpg',
     ],
     [
-        'title' => 'VEERESHA TECHNO',
-        'location' => 'Kupwad, Sangli',
-        'capacity' => '3.00',
-        'unit' => 'MWh',
-        'logo' => 'veeresha-techno-industries-private-limited.jpg',
-        'image' => 'about-solar-farm.jpg',
-    ],
-    [
         'title' => 'CASTCO',
         'location' => 'Toap Sambhapur',
         'capacity' => '2.80',

@@ -20,6 +20,7 @@
                             <x-menu-item title="{{ __('User Verifications') }}" icon="o-check-badge" :link="route('users.verifications')" wire:navigate />
                             <x-menu-item title="{{ __('Teams') }}" icon="o-user-group" :link="route('teams.index')" wire:navigate />
                             <x-menu-item title="{{ __('Projects') }}" icon="o-briefcase" :link="route('projects.index')" wire:navigate />
+                            <x-menu-item title="{{ __('Blogs') }}" icon="o-document-text" :link="route('blogs.index')" wire:navigate />
                             <x-menu-item title="{{ __('Chat') }}" icon="o-chat-bubble-left-right" :link="route('chat.index')" wire:navigate />
 
                             <x-menu-sub title="{{ __('System Settings') }}" icon="o-cog-6-tooth">

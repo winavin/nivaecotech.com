@@ -25,7 +25,7 @@ $rooftopImages = [
     'portfolio/rooftop-menon-pistons.jpg',
     'portfolio/rooftop-sanstar.jpg',
     'portfolio/rooftop-menon-pistons-rings.jpg',
-    'portfolio/rooftop-veeresha-techno.jpg',
+    'hero/4_SolarPark-banner.jpg',
     'hero/5_Rooftop.jpg',
     'rooftop_solar_banner.png',
 ];
@@ -54,7 +54,6 @@ $rooftopRawProjects = [
     ['name' => 'SATISH PATIL', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
     ['name' => 'SAURABH PATIL', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
     ['name' => 'SUBHASHRAO PATIL', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'VEERESHA CASTINGS', 'location' => 'KUPWAD, SANGLI', 'capacity' => '455 kWh', 'logo' => 'veeresha-castings.jpg'],
     ['name' => 'KW POLYPACK', 'location' => 'SHIRUR MIDC', 'capacity' => '410 kWh', 'logo' => 'kw-polypack.jpg'],
     ['name' => 'SAPRE AUTO ANCILARY', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '360 kWh', 'logo' => 'sapre-auto-ancilary.jpg'],
     ['name' => 'ADM JOINFLEX PRIVATE LIMITED', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '340 kWh', 'logo' => 'adm-joinflex-private-limited.jpg'],

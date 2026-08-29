@@ -95,6 +95,9 @@
         </div>
       </div>
 
+      <!-- Blog Link -->
+      <a href="{{ route('guest.blogs.index') }}">Blog</a>
+
       <!-- About Us Link -->
       <a href="{{ route('home') }}#about">About Us</a>
     </nav>
@@ -166,6 +169,12 @@
         </a>
       </div>
     </div>
+
+    <!-- Mobile Blog Link -->
+    <a href="{{ route('guest.blogs.index') }}">
+      <span>Blog &amp; Insights</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
 
     <!-- Mobile About Us Link -->
     <a href="{{ route('home') }}#about">

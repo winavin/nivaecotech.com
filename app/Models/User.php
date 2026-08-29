@@ -309,4 +309,14 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
     {
         return $this->hasMedia('avatar');
     }
+
+    /**
+     * Get blog posts authored by this user.
+     *
+     * @return HasMany<Blog, $this>
+     */
+    public function blogs(): HasMany
+    {
+        return $this->hasMany(Blog::class);
+    }
 }

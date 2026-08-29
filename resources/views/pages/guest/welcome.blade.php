@@ -64,7 +64,6 @@ $scrollerClients = [
     ['file' => 'menon-pistons.jpg', 'name' => 'Menon Pistons'],
     ['file' => 'sanstar.jpg', 'name' => 'Sanstar'],
     ['file' => 'menon-pistons-and-rings.jpg', 'name' => 'Menon Pistons and Rings'],
-    ['file' => 'veeresha-techno-industries-private-limited.jpg', 'name' => 'Veeresha Techno Industries'],
     ['file' => 'finolex-plasson.jpg', 'name' => 'Finolex Plasson'],
     ['file' => 'precision-camshaft-limited.jpg', 'name' => 'Precision Camshafts Limited'],
     ['file' => 'bajaj-castings.jpg', 'name' => 'Bajaj Castings'],
@@ -85,7 +84,6 @@ $scrollerClients = [
     ['file' => 'seinumero-nirman-private-limited.jpg', 'name' => 'Seinumero Nirman'],
     ['file' => 'siddhivinayak-hospital.jpg', 'name' => 'Siddhivinayak Hospital'],
     ['file' => 'sumit-packaging.jpg', 'name' => 'Sumit Packaging'],
-    ['file' => 'veeresha-castings.jpg', 'name' => 'Veeresha Castings'],
     ['file' => 'hotel-ssk-solitaire.jpg', 'name' => 'Hotel SSK Solitaire'],
 ];
 @endphp
@@ -537,11 +535,11 @@ $testimonialsRow2 = [
     ],
     [
         'quote' => 'Outstanding engineering and project handover. Niva’s team managed every single clearance with DISCOM seamlessly and delivered peak generation figures right from month one.',
-        'author' => 'Sunil Jagadeesh',
-        'role' => 'Managing Director',
-        'company' => 'Veeresha Techno Industries',
-        'initials' => 'SJ',
-        'logo' => 'veeresha-techno-industries-private-limited.jpg',
+        'author' => 'Prakash Joshi',
+        'role' => 'VP - Infrastructure',
+        'company' => 'Finolex Plasson Industries',
+        'initials' => 'PJ',
+        'logo' => 'finolex-plasson.jpg',
         'tag' => 'Industrial Rooftop EPC',
         'metric' => '35% Carbon Offset',
     ],
@@ -816,22 +814,22 @@ $testimonialsRow2 = [
       <!-- Project 4 -->
       <div class="portfolio-card reveal">
         <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/portfolio/rooftop-veeresha-techno.jpg') }}" alt="Veeresha Techno Industries Rooftop Solar" loading="lazy">
+          <img src="{{ asset('images/hero/3_Solarpark.jpg') }}" alt="Castco Solar Park" loading="lazy">
         </div>
         <div class="portfolio-body">
           <div class="portfolio-title-row">
             <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/veeresha-techno-industries-private-limited.jpg') }}" alt="Veeresha Techno Industries Logo" loading="lazy">
+              <img src="{{ asset('images/clients/castco.jpg') }}" alt="Castco Logo" loading="lazy">
             </div>
-            <h4>VEERESHA TECHNO</h4>
+            <h4>CASTCO</h4>
           </div>
           <div class="portfolio-location">
             <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Kupwad
+            Toap Sambhapur
           </div>
           <div class="portfolio-meta">
             <span class="label">Capacity</span>
-            <span class="val">2.00 <small>MWh</small></span>
+            <span class="val">2.80 <small>MWh</small></span>
           </div>
         </div>
       </div>
@@ -844,6 +842,67 @@ $testimonialsRow2 = [
     </div>
   </div>
 </section>
+
+@php
+    $homeBlogs = \App\Models\Blog::query()
+        ->with('author')
+        ->published()
+        ->showOnHome()
+        ->latest('published_at')
+        ->take(3)
+        ->get();
+@endphp
+
+@if($homeBlogs->isNotEmpty())
+<!-- LATEST INSIGHTS & ARTICLES -->
+<section id="insights" class="light" style="background:var(--paper-2);padding:80px 0;">
+  <div class="wrap">
+    <div class="section-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:40px;">
+      <div>
+        <p class="eyebrow">Intelligence &amp; Case Studies</p>
+        <h2>Latest Solar Insights.</h2>
+        <p>Market trends, engineering perspectives, and regulatory updates from our solar specialists.</p>
+      </div>
+      <a href="{{ route('guest.blogs.index') }}" class="btn btn-ghost" style="color:var(--deep);border-color:var(--line-light);">
+        View All Articles &rarr;
+      </a>
+    </div>
+
+    <div class="blog-home-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:24px;">
+      @foreach($homeBlogs as $hBlog)
+        <article class="reveal" style="background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--line-light);display:flex;flex-direction:column;box-shadow:0 4px 16px -4px rgba(10,22,20,0.06);transition:transform .3s ease, box-shadow .3s ease;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 32px -8px rgba(10,22,20,0.12)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 16px -4px rgba(10,22,20,0.06)'">
+          <a href="{{ route('guest.blogs.show', $hBlog->slug) }}" style="display:block;height:190px;overflow:hidden;position:relative;">
+            <img src="{{ $hBlog->featured_image_url }}" alt="{{ $hBlog->title }}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" loading="lazy">
+            <div style="position:absolute;top:12px;left:12px;background:rgba(14,38,35,0.85);backdrop-filter:blur(4px);color:var(--amber-soft);padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;">
+              {{ $hBlog->category }}
+            </div>
+          </a>
+          <div style="padding:22px;display:flex;flex-direction:column;flex:1;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:12px;font-family:var(--font-mono);color:rgba(10,22,20,0.6);">
+              <span>{{ $hBlog->published_at?->format('M d, Y') }}</span>
+              <span>{{ $hBlog->reading_time }} min read</span>
+            </div>
+            <h3 style="font-size:17px;font-weight:700;margin-bottom:10px;line-height:1.35;color:var(--ink);font-family:var(--font-display);">
+              <a href="{{ route('guest.blogs.show', $hBlog->slug) }}" style="color:inherit;text-decoration:none;">
+                {{ $hBlog->title }}
+              </a>
+            </h3>
+            <p style="font-size:13px;line-height:1.6;color:rgba(10,22,20,0.7);margin-bottom:16px;flex:1;">
+              {{ $hBlog->excerpt ?: Str::limit(strip_tags($hBlog->content), 100) }}
+            </p>
+            <div style="padding-top:12px;border-top:1px solid var(--line-light);display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:12px;font-weight:600;color:var(--ink);">{{ $hBlog->author?->name ?? 'Niva Team' }}</span>
+              <a href="{{ route('guest.blogs.show', $hBlog->slug) }}" style="font-size:12px;font-weight:700;color:var(--copper);text-decoration:none;">
+                Read &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      @endforeach
+    </div>
+  </div>
+</section>
+@endif
 
 <!-- CTA BANNER -->
 <section class="light" style="padding-top:0;">
