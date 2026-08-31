@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Enums\UserType;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,7 +26,7 @@ class EnsureUserType
             return $next($request);
         }
 
-        $userTypeValue = $user->type?->value ?? UserType::Employee->value;
+        $userTypeValue = $user->type->value;
 
         if (empty($allowedTypes) || in_array($userTypeValue, $allowedTypes, true)) {
             return $next($request);

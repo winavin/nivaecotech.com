@@ -16,8 +16,8 @@ class LeadObserver
      */
     public function creating(Lead $lead): void
     {
-        if (is_null($lead->position) && $lead->pipeline_stage_id) {
-            $max = Lead::where('pipeline_stage_id', $lead->pipeline_stage_id)->max('position');
+        if (! $lead->position && $lead->pipeline_stage_id) {
+            $max = (int) Lead::where('pipeline_stage_id', $lead->pipeline_stage_id)->max('position');
             $lead->position = $max ? $max + 1 : 1;
         }
     }
@@ -46,37 +46,37 @@ class LeadObserver
                         ->decrement('position');
                 }
 
-                $max = Lead::where('pipeline_stage_id', $newStage)->max('position') ?? 0;
-                $newPosition = $newPosition ?? ($max + 1);
-                $newPosition = max(1, min($newPosition, $max + 1));
+                $max = (int) (Lead::where('pipeline_stage_id', $newStage)->max('position') ?? 0);
+                $targetPos = $newPosition ? (int) $newPosition : ($max + 1);
+                $targetPos = max(1, min($targetPos, $max + 1));
 
                 Lead::where('pipeline_stage_id', $newStage)
-                    ->where('position', '>=', $newPosition)
+                    ->where('position', '>=', $targetPos)
                     ->increment('position');
 
-                $lead->position = $newPosition;
+                $lead->position = $targetPos;
 
                 return;
             }
 
             // SAME STAGE MOVE
             if ($originalPosition != $newPosition) {
-                $max = Lead::where('pipeline_stage_id', $newStage)->max('position') ?? 1;
-                $newPosition = max(1, min($newPosition, $max));
+                $max = (int) (Lead::where('pipeline_stage_id', $newStage)->max('position') ?? 1);
+                $targetPos = max(1, min((int) $newPosition, $max));
 
-                if ($newPosition > $originalPosition) {
+                if ($targetPos > $originalPosition) {
                     Lead::where('pipeline_stage_id', $newStage)
                         ->where('id', '!=', $lead->id)
-                        ->whereBetween('position', [$originalPosition + 1, $newPosition])
+                        ->whereBetween('position', [$originalPosition + 1, $targetPos])
                         ->decrement('position');
                 } else {
                     Lead::where('pipeline_stage_id', $newStage)
                         ->where('id', '!=', $lead->id)
-                        ->whereBetween('position', [$newPosition, $originalPosition - 1])
+                        ->whereBetween('position', [$targetPos, $originalPosition - 1])
                         ->increment('position');
                 }
 
-                $lead->position = $newPosition;
+                $lead->position = $targetPos;
             }
         });
     }
@@ -98,6 +98,7 @@ class LeadObserver
 
         // 1. Teams attached to lead's project
         if ($lead->project_id) {
+            /** @var Project|null $project */
             $project = $lead->project ?: Project::find($lead->project_id);
             if ($project) {
                 $teams = $teams->merge($project->teams);
@@ -106,6 +107,7 @@ class LeadObserver
 
         // 2. Teams of assigned representative
         if ($lead->assigned_user_id) {
+            /** @var User|null $assignedUser */
             $assignedUser = $lead->assignedUser ?: User::find($lead->assigned_user_id);
             if ($assignedUser) {
                 $teams = $teams->merge($assignedUser->teams);

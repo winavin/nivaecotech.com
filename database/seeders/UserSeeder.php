@@ -101,8 +101,8 @@ class UserSeeder extends Seeder
                 ['name' => $userData['name']],
                 [
                     'name' => $userData['name'],
-                    'email' => $userData['email'] ?? null,
-                    'mobile' => $userData['mobile'] ?? null,
+                    'email' => isset($userData['email']) ? $userData['email'] : null,
+                    'mobile' => null,
                     'password' => bcrypt('password'),
                     'status' => UserStatus::Active,
                 ]

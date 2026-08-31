@@ -44,7 +44,7 @@ class PositionSeeder extends Seeder
             );
 
             $user = User::where('email', $email)->first();
-            if ($user && $position) {
+            if ($user) {
                 $user->assignPosition($position);
                 if ($role) {
                     $user->assignRole($role);

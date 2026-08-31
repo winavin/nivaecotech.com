@@ -44,10 +44,8 @@ class EnsureUserStatus
         }
 
         // Active Status: Redirect away from onboarding page to dashboard
-        if ($user->status === UserStatus::Active) {
-            if ($request->routeIs('onboarding')) {
-                return redirect()->route('dashboard');
-            }
+        if ($request->routeIs('onboarding')) {
+            return redirect()->route('dashboard');
         }
 
         return $next($request);

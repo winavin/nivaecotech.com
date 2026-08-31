@@ -16,7 +16,7 @@ class TeamFactory extends Factory
 
     public function definition(): array
     {
-        $name = $this->faker->unique()->words(2, true).' Team';
+        $name = implode(' ', (array) $this->faker->unique()->words(2)).' Team';
 
         return [
             'department_id' => Department::factory(),

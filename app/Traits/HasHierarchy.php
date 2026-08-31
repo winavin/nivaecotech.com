@@ -48,7 +48,10 @@ trait HasHierarchy
             SELECT * FROM cte WHERE `{$key}` != ?
         ", [$parentId, $this->getKey()]);
 
-        return static::hydrate(array_map(static fn ($r) => (array) $r, $rows));
+        /** @var Collection<int, static> $collection */
+        $collection = static::hydrate(array_map(static fn ($r) => (array) $r, $rows));
+
+        return $collection;
     }
 
     /**
@@ -72,6 +75,9 @@ trait HasHierarchy
             SELECT * FROM cte WHERE `{$key}` != ?
         ", [$this->getKey(), $this->getKey()]);
 
-        return static::hydrate(array_map(static fn ($r) => (array) $r, $rows));
+        /** @var Collection<int, static> $collection */
+        $collection = static::hydrate(array_map(static fn ($r) => (array) $r, $rows));
+
+        return $collection;
     }
 }

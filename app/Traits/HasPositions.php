@@ -28,7 +28,7 @@ trait HasPositions
         if ($positionModel !== null) {
             $this->positions()->syncWithoutDetaching([$positionModel->id]);
 
-            if ($positionModel->role_id && method_exists($this, 'assignRole')) {
+            if ($positionModel->role_id) {
                 $this->assignRole($positionModel->role_id);
             }
         }

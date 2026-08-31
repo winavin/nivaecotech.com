@@ -20,7 +20,7 @@ class ProductFactory extends Factory
      */
     public function definition(): array
     {
-        $name = $this->faker->words(3, true).' Solar Module';
+        $name = implode(' ', (array) $this->faker->words(3)).' Solar Module';
 
         return [
             'name' => ucfirst($name),

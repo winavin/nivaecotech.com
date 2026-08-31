@@ -20,6 +20,7 @@ class ProjectFactory extends Factory
             'capex' => $this->faker->city().' Ground-Mount Solar Park EPC',
             'opex' => $this->faker->company().' Rooftop Solar RESCO Project',
             'maintenance' => 'Annual O&M Services - '.$this->faker->company(),
+            default => $this->faker->company().' Solar Project',
         };
 
         return [
@@ -29,7 +30,7 @@ class ProjectFactory extends Factory
             'type' => $type,
             'system_type' => $this->faker->randomElement(array_keys(Project::SYSTEM_TYPES)),
             'client_name' => $this->faker->company(),
-            'location' => $this->faker->city().', '.$this->faker->state(),
+            'location' => $this->faker->city().', '.$this->faker->city(),
             'capacity_kwp' => $this->faker->randomElement([250.00, 500.00, 1000.00, 2500.00, 5000.00, 10000.00]),
             'budget' => $this->faker->numberBetween(5000000, 500000000),
             'contract_value' => $this->faker->numberBetween(6000000, 550000000),

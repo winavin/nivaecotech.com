@@ -175,6 +175,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
                 return $team;
             }
             if ($this->isAdmin()) {
+                /** @var Team|null $adminTeam */
                 $adminTeam = Team::find(session('current_team_id'));
                 if ($adminTeam) {
                     return $adminTeam;
@@ -185,6 +186,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
         if ($this->current_team_id) {
             $team = $this->teams->firstWhere('id', $this->current_team_id);
             if (! $team && $this->isAdmin()) {
+                /** @var Team|null $team */
                 $team = Team::find($this->current_team_id);
             }
 

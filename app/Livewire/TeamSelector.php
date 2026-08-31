@@ -18,7 +18,7 @@ class TeamSelector extends Component
         $user = auth()->user();
 
         if ($user) {
-            $this->selectedTeamId = $user->currentTeam?->id;
+            $this->selectedTeamId = $user->currentTeam()?->id;
         }
     }
 

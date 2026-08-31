@@ -3,6 +3,7 @@
 namespace App\Services\Auth;
 
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
@@ -37,7 +38,7 @@ class MailAuthService
             // Keep local password hash in sync
             $user->password = Hash::make($password);
             if (! $user->email_verified_at) {
-                $user->email_verified_at = now();
+                $user->email_verified_at = Carbon::now();
             }
             $user->save();
 

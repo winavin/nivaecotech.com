@@ -41,6 +41,7 @@ class PositionApiController extends Controller
             'parent_position_id' => 'nullable|exists:positions,id',
         ]);
 
+        /** @var Role|null $role */
         $role = Role::find($validated['role_id']);
         if ($role && $role->slug === 'super-admin') {
             return response()->json(['message' => 'The Super Admin role cannot be assigned to position seats.'], 403);
@@ -79,6 +80,7 @@ class PositionApiController extends Controller
         ]);
 
         if (isset($validated['role_id'])) {
+            /** @var Role|null $role */
             $role = Role::find($validated['role_id']);
             if ($role && $role->slug === 'super-admin') {
                 return response()->json(['message' => 'The Super Admin role cannot be assigned to position seats.'], 403);
@@ -126,6 +128,7 @@ class PositionApiController extends Controller
             'user_id' => 'required|exists:users,id',
         ]);
 
+        /** @var User $user */
         $user = User::findOrFail($validated['user_id']);
         $user->assignPosition($position);
 
@@ -148,6 +151,7 @@ class PositionApiController extends Controller
             'user_id' => 'required|exists:users,id',
         ]);
 
+        /** @var User $user */
         $user = User::findOrFail($validated['user_id']);
         $user->removePosition($position);
 

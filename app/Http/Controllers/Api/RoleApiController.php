@@ -103,6 +103,7 @@ class RoleApiController extends Controller
             'user_id' => 'required|exists:users,id',
         ]);
 
+        /** @var User $user */
         $user = User::findOrFail($validated['user_id']);
         $user->assignRole($role);
 
@@ -121,6 +122,7 @@ class RoleApiController extends Controller
             'user_id' => 'required|exists:users,id',
         ]);
 
+        /** @var User $user */
         $user = User::findOrFail($validated['user_id']);
         $user->removeRole($role);
 
