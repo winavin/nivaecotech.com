@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1e1b"/>
+      <stop offset="50%" stop-color="#122d28"/>
+      <stop offset="100%" stop-color="#081412"/>
+    </linearGradient>
+    <linearGradient id="avatarGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c89355" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2a7258" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c89355"/>
+      <stop offset="100%" stop-color="#e2ba86"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#avatarBg)"/>
+  
+  <!-- Subtle circular grid / ring -->
+  <circle cx="200" cy="190" r="130" fill="none" stroke="url(#avatarGlow)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
+  <circle cx="200" cy="190" r="150" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  
+  <!-- User Silhouette -->
+  <g fill="url(#iconGrad)" opacity="0.85">
+    <!-- Head -->
+    <circle cx="200" cy="145" r="54"/>
+    <!-- Shoulders & Torso -->
+    <path d="M 105 310 C 105 240, 142 225, 200 225 C 258 225, 295 240, 295 310 Z" />
+  </g>
+  
+  <!-- Solar Sun subtle badge at bottom right -->
+  <g transform="translate(290, 290) scale(0.65)" opacity="0.7">
+    <circle cx="20" cy="20" r="14" fill="#c89355" fill-opacity="0.2" stroke="#c89355" stroke-width="2"/>
+    <path d="M20,2 L20,8 M20,32 L20,38 M2,20 L8,20 M32,20 L38,20 M7.3,7.3 L11.5,11.5 M28.5,28.5 L32.7,32.7 M7.3,32.7 L11.5,28.5 M28.5,11.5 L32.7,7.3" stroke="#c89355" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
