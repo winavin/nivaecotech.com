@@ -390,275 +390,47 @@ $scrollerClients = [
     </div>
 
     @php
-$teamMembersRow3 = [
-    [
-        'name' => 'Sashank Laxman Sapre',
-        'role' => 'Channel Management Associate',
-        'desc' => 'Provides professional advisory support and assists management on assigned organizational matters.',
-        'photo' => 'shashank-sapre.jpeg',
-    ],
-    [
-        'name' => 'Sagar Sanjeev Dalvi',
-        'role' => 'Manager - HR',
-        'desc' => 'Leads HR operations, recruitment, employee engagement, payroll coordination, compliance and workforce development.',
-        'photo' => 'sagar-dalvi.jpeg',
-    ],
-    [
-        'name' => 'Santosh Deoraoji Kadu',
-        'role' => 'Head - Business Development (Rooftop)',
-        'desc' => 'Santosh Deoraoji Kadu is a seasoned solar energy professional with 26+ years of experience in business development, sales, mark...',
-        'photo' => 'santosh-kadu.jpeg',
-    ],
-    [
-        'name' => 'Raj Raju Pandit',
-        'role' => 'Design & Project Engineer',
-        'desc' => 'Raj Pandit is a Design & Project Engineer with 6+ years of experience in the solar industry, handling solar PV design, engineer...',
-        'photo' => 'raj-pandit.jpeg',
-    ],
-    [
-        'name' => 'Praphulla Purandar Kamble',
-        'role' => 'Project Management Executive',
-        'desc' => 'Praphulla Kamble is an experienced solar project and O&M professional with 5+ years of experience in utility-scale solar projec...',
-        'photo' => 'praphulla-kamble.jpeg',
-    ],
-    [
-        'name' => 'Ketaki Sahebrao Gudadhe',
-        'role' => 'Junior Design Engineer',
-        'desc' => 'Ketaki Gudadhe is a Junior Design Engineer with 6 months of experience, supporting solar PV design and engineering activities.',
-        'photo' => 'ketaki-gudadhe.jpeg',
-    ],
-    [
-        'name' => 'Mahesh Pralhad Patil',
-        'role' => 'Facility Manager - Site Operations',
-        'desc' => 'Manages site administration, records, coordination and project documentation support.',
-        'photo' => 'mahesh-patil.jpeg',
-    ],
-    [
-        'name' => 'Somnath Panditrao Ghatage',
-        'role' => 'Site Admin Head',
-        'desc' => 'Leads site administration, documentation, coordination and workforce support across assigned sites.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Aniket Vaman Shinde',
-        'role' => 'Cluster Incharge',
-        'desc' => 'Oversees assigned site clusters, manpower, technicians, materials, progress, safety and coordination.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Rahul Dattatray Khadatare',
-        'role' => 'Site Incharge',
-        'desc' => 'Leads site execution, contractor coordination, manpower, materials, quality, safety and progress.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Vivek Dattatraya Yadav',
-        'role' => 'O&M Engineer',
-        'desc' => 'Handles solar plant O&M, performance monitoring, troubleshooting, maintenance and operational reporting.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Ankush Narayan Dethe',
-        'role' => 'Site Incharge',
-        'desc' => 'Supervises site execution, contractors, manpower, materials, quality, safety and project schedules.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Abdul Samad Yonnus Shaikh',
-        'role' => 'Site Incharge',
-        'desc' => 'Supervises solar site activities, manpower, contractor coordination, quality, safety and material control.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Sambhaji Shivaji Bodare',
-        'role' => 'Junior Site Supervisor',
-        'desc' => 'Supports site supervision, installation activities, manpower coordination, safety and daily reporting.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Jayesh Jitendra Rajput',
-        'role' => 'Operations Support',
-        'desc' => 'Supports assigned Operations and project activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Shubham Dilip Surwase',
-        'role' => 'Operations Support',
-        'desc' => 'Supports assigned Operations and project activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Dharmendra Bahadur Singh',
-        'role' => 'Site Incharge',
-        'desc' => 'Supervises site execution, manpower, contractors, quality, safety, materials and documentation.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Tushar Sanjay Howal',
-        'role' => 'Operations Support',
-        'desc' => 'Supports site administration and project coordination activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Ajay Namdev Budhavle',
-        'role' => 'Operations Support',
-        'desc' => 'Supports site administration and operational coordination activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Gaibee Balu Sutar',
-        'role' => 'Sr. Technician',
-        'desc' => 'Leads technical installation, electrical works, troubleshooting, maintenance and technician support.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Sandipakumar Irayya Swami',
-        'role' => 'Sr. Technician',
-        'desc' => 'Handles senior technical installation, electrical works, troubleshooting and maintenance activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Sudhir Balaso Dhage',
-        'role' => 'Technician',
-        'desc' => 'Supports solar PV installation, cabling, equipment installation, testing and maintenance.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Ajit Shrimant Khandekar',
-        'role' => 'Technician',
-        'desc' => 'Supports module mounting, electrical works, equipment handling, testing and maintenance.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Amar Balbhim Metkari',
-        'role' => 'Technician',
-        'desc' => 'Supports solar installation, electrical works, material handling and safe site execution.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Digambar Mayapa Yedave',
-        'role' => 'Technician',
-        'desc' => 'Supports module and electrical installation, maintenance, testing and material handling.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Shrikant Jayant Gove',
-        'role' => 'Sr. Technician',
-        'desc' => 'Handles senior technical activities, installation support, troubleshooting and maintenance.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Ankush Namdev Dodake',
-        'role' => 'Technician',
-        'desc' => 'Supports solar installation, cabling, equipment installation, maintenance and safety.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Mahesh Mohan Hembade',
-        'role' => 'Technician',
-        'desc' => 'Supports solar PV installation, electrical works, maintenance and site execution.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Akshay Balaso Kamble',
-        'role' => 'Technician',
-        'desc' => 'Supports solar installation, cabling, equipment handling, maintenance and safety compliance.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Akshay Murlidhar Ghule',
-        'role' => 'Technician',
-        'desc' => 'Supports solar installation, electrical works, maintenance and testing activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Abhishek Suresh Mane',
-        'role' => 'Technician',
-        'desc' => 'Supports solar PV installation, cable works, equipment handling and maintenance.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Tushar Tanaji Mali',
-        'role' => 'Technician',
-        'desc' => 'Supports solar installation, electrical works, material handling and site activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Vijay Vikas Lokhande',
-        'role' => 'Technician',
-        'desc' => 'Supports solar PV installation, cabling, maintenance and testing activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Kundlik Uttam Solanakar',
-        'role' => 'Technician',
-        'desc' => 'Supports solar installation, electrical works, maintenance and safe site execution.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Vikram Vijaykumar Chavan',
-        'role' => 'Electrical Engineer',
-        'desc' => 'Supports electrical engineering, installation, testing, commissioning and technical troubleshooting.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Ganesh Rajendr Dodkule',
-        'role' => 'Electrical Engineer',
-        'desc' => 'Supports electrical installation, testing, commissioning, troubleshooting and project documentation.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Ravikiran Dnyaneshwar Nagane',
-        'role' => 'Technician',
-        'desc' => 'Supports solar PV installation, electrical works, maintenance and site execution.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Dinesh Dattatray Jadhav',
-        'role' => 'Technician',
-        'desc' => 'Supports solar plant O&M, maintenance, inspections and basic troubleshooting.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Prashant Limbaji Dudhal',
-        'role' => 'Technician',
-        'desc' => 'Supports preventive maintenance, fault identification, cleaning and solar plant O&M.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Shivraj Gundappa Bandgar',
-        'role' => 'Technician',
-        'desc' => 'Supports O&M activities, inspections, maintenance and basic fault identification.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Om Vijay Kokare',
-        'role' => 'Technician',
-        'desc' => 'Supports solar site installation, electrical works, maintenance and safe execution.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Sudhir Dada Shinde',
-        'role' => 'Technician',
-        'desc' => 'Supports solar PV installation, cabling, equipment handling and maintenance.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Suraj Sampatrav Gurav',
-        'role' => 'Technician',
-        'desc' => 'Supports solar PV installation, electrical works, maintenance and site safety.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-    [
-        'name' => 'Laljee Singh Yadav',
-        'role' => 'Site Technician',
-        'desc' => 'Supports site-level solar installation, structures, cabling, maintenance and technical activities.',
-        'photo' => 'placeholder-avatar.svg',
-    ],
-];
-@endphp
+    $teamMembersRow3 = [
+        [
+            'name' => 'Sashank Sapre',
+            'role' => 'Channel Management Associate',
+            'desc' => 'Provides professional advisory support and assists management on assigned organizational matters.',
+            'photo' => 'shashank-sapre.jpeg',
+        ],
+        [
+            'name' => 'Sagar Dalvi',
+            'role' => 'Manager - HR',
+            'desc' => 'Leads HR operations, recruitment, employee engagement, payroll coordination, compliance and workforce development.',
+            'photo' => 'sagar-dalvi.jpeg',
+        ],
+        [
+            'name' => 'Santosh Kadu',
+            'role' => 'Head - Business Development (Rooftop)',
+            'desc' => 'Seasoned solar energy professional with 26+ years of experience in business development, sales, and rooftop solutions.',
+            'photo' => 'santosh-kadu.jpeg',
+        ],
+        [
+            'name' => 'Raj Pandit',
+            'role' => 'Design & Project Engineer',
+            'desc' => 'Solar design and engineering specialist with 6+ years of experience handling solar PV layouts, BOQ/BOM, and site execution.',
+            'photo' => 'raj-pandit.jpeg',
+        ],
+        [
+            'name' => 'Praphulla Kamble',
+            'role' => 'Project Management Executive',
+            'desc' => 'Utility-scale solar project and O&M professional with 5+ years of experience in project delivery and performance analysis.',
+            'photo' => 'praphulla-kamble.jpeg',
+        ],
+        [
+            'name' => 'Ketaki Gudadhe',
+            'role' => 'Junior Design Engineer',
+            'desc' => 'Junior Design Engineer supporting solar PV engineering designs, drawings, automation, and project documentation.',
+            'photo' => 'ketaki-gudadhe.jpeg',
+        ],
+    ];
+    @endphp
 
-    <!-- Row 3: Operational & Engineering Team (All team members from presentation, 6 columns per row) -->
+    <!-- Row 3: Operational & Engineering Team (6 members in one row) -->
     <div class="team-microgrid reveal">
       @foreach($teamMembersRow3 as $member)
         <div class="team-card-micro">
