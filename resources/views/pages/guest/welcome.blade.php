@@ -346,6 +346,18 @@ $scrollerClients = [
           <p>Overseeing corporate leadership, project engineering, supply chain resilience, and turnkey EPC execution standards.</p>
         </div>
       </div>
+
+      <!-- 3: Dr. Sudhir Muthyala -->
+      <div class="team-card reveal">
+        <div class="team-photo-wrap">
+          <img src="{{ asset('images/team/dr-sudhir-muthyala.jpeg') }}" alt="Dr. Sudhir Muthyala - Director, Technology & Strategy" loading="lazy">
+        </div>
+        <div class="team-info">
+          <h4>Dr. Sudhir Muthyala</h4>
+          <span class="role">Director - Technology &amp; Strategy</span>
+          <p>Spearheading clean energy technology innovation, BESS &amp; Green Hydrogen, IPP financial structuring, and multi-sector venture scaling.</p>
+        </div>
+      </div>
     </div>
 
     <!-- Secondary Team Members Row -->
@@ -359,6 +371,18 @@ $scrollerClients = [
           <h4>Aniruddha Pandit</h4>
           <span class="role-sm">VP Administration</span>
           <p>Driving operational excellence, administrative management, and organizational workflows.</p>
+        </div>
+      </div>
+
+      <!-- 2: Deepak Mundada -->
+      <div class="team-card-sm">
+        <div class="team-photo-wrap-sm">
+          <img src="{{ asset('images/team/deepak-mundada.jpeg') }}" alt="Deepak Mundada - Head of Operations" loading="lazy">
+        </div>
+        <div class="team-info-sm">
+          <h4>Deepak Mundada</h4>
+          <span class="role-sm">Head of Operations</span>
+          <p>Leading turnkey project execution, site operations, supply logistics, and client partnerships.</p>
         </div>
       </div>
     </div>

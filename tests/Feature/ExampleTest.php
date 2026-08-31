@@ -7,7 +7,9 @@ test('returns a successful response and contains login link in guest footer', fu
         ->assertSee(route('login'), false)
         ->assertSee('Ajay Mundada')
         ->assertSee('Ayush Agarwal')
-        ->assertSee('Aniruddha Pandit');
+        ->assertSee('Dr. Sudhir Muthyala')
+        ->assertSee('Aniruddha Pandit')
+        ->assertSee('Deepak Mundada');
 });
 
 test('welcome page renders infinite scrolling client logos section below hero', function () {
