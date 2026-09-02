@@ -410,10 +410,10 @@ $scrollerClients = [
             'photo' => 'santosh-kadu.jpeg',
         ],
         [
-            'name' => 'Raj Pandit',
-            'role' => 'Design & Project Engineer',
-            'desc' => 'Solar design and engineering specialist with 6+ years of experience handling solar PV layouts, BOQ/BOM, and site execution.',
-            'photo' => 'raj-pandit.jpeg',
+            'name' => 'Mahesh Patil',
+            'role' => 'Site Administrator',
+            'desc' => 'Oversees project site administration, operational workflow execution, documentation, and on-site logistics.',
+            'photo' => 'mahesh-patil.jpeg',
         ],
         [
             'name' => 'Praphulla Kamble',
