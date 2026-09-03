@@ -410,6 +410,12 @@ $scrollerClients = [
             'photo' => 'santosh-kadu.jpeg',
         ],
         [
+            'name' => 'Raj Pandit',
+            'role' => 'Assistant Manager – Projects (Design & Execution)',
+            'desc' => 'Managing end-to-end solar project planning, design coordination, and execution. Responsible for design review, vendor coordination, site execution, quality, timelines, commissioning, and project handover.',
+            'photo' => 'raj-pandit.jpeg',
+        ],
+        [
             'name' => 'Mahesh Patil',
             'role' => 'Site Administrator',
             'desc' => 'Oversees project site administration, operational workflow execution, documentation, and on-site logistics.',
@@ -430,7 +436,7 @@ $scrollerClients = [
     ];
     @endphp
 
-    <!-- Row 3: Operational & Engineering Team (6 members in one row) -->
+    <!-- Row 3: Operational & Engineering Team (4 members per row, flex centered) -->
     <div class="team-microgrid reveal">
       @foreach($teamMembersRow3 as $member)
         <div class="team-card-micro">

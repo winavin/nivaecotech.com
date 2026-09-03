@@ -9,7 +9,9 @@ test('returns a successful response and contains login link in guest footer', fu
         ->assertSee('Ayush Agarwal')
         ->assertSee('Dr. Sudhir Muthyala')
         ->assertSee('Aniruddha Pandit')
-        ->assertSee('Deepak Mundada');
+        ->assertSee('Deepak Mundada')
+        ->assertSee('Raj Pandit')
+        ->assertSee('Assistant Manager – Projects (Design & Execution)');
 });
 
 test('welcome page renders infinite scrolling client logos section below hero', function () {
