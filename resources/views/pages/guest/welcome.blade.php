@@ -459,126 +459,96 @@ $scrollerClients = [
 $testimonialsRow1 = [
     [
         'quote' => 'Niva Ecotech executed our multi-megawatt captive solar park ahead of schedule with flawless grid synchronization. Their engineering rigor reduced our overall energy tariffs by over 40%.',
-        'author' => 'Rajendra Menon',
-        'role' => 'Managing Director',
+        'author' => 'Amit Deshpande',
+        'role' => 'Vice President',
         'company' => 'Menon Pistons Ltd.',
-        'initials' => 'RM',
+        'initials' => 'AD',
         'logo' => 'menon-pistons.jpg',
         'tag' => '4.8 MW Captive Park',
         'metric' => '42% Tariff Cut',
     ],
     [
         'quote' => 'Transitioning our continuous processing facilities to clean solar power was seamless. Niva’s end-to-end liaisoning with MSEDCL and high-efficiency module engineering exceeded all yield targets.',
-        'author' => 'Suresh Sancheti',
-        'role' => 'VP - Operations & Infra',
+        'author' => 'Sambhav Chowdhary',
+        'role' => 'Managing Director',
         'company' => 'Sanstar Ltd.',
-        'initials' => 'SS',
+        'initials' => 'SC',
         'logo' => 'sanstar.jpg',
         'tag' => 'Open Access Solar',
         'metric' => '6.2 GWh Annual Yield',
     ],
     [
         'quote' => 'Their turnkey EPC expertise for heavy industrial rooftop solar is unmatched. The customized mounting structures and BESS integration delivered rock-solid stability for our manufacturing lines.',
-        'author' => 'Vikas Patil',
-        'role' => 'Head of Plant Engineering',
+        'author' => 'Ravindra Joshi',
+        'role' => 'Director & CFO',
         'company' => 'Precision Camshafts Limited',
-        'initials' => 'VP',
+        'initials' => 'RJ',
         'logo' => 'precision-camshaft-limited.jpg',
         'tag' => 'Rooftop EPC + BESS',
         'metric' => 'Zero Grid Downtime',
     ],
     [
-        'quote' => 'The technical precision and safety standards exhibited during our 3.2 MW open-access project set a benchmark. They are our trusted long-term partner for all clean energy expansion across India.',
-        'author' => 'Pravin Kulkarni',
-        'role' => 'GM - Technical & Projects',
-        'company' => 'Finolex Plasson Industries',
-        'initials' => 'PK',
-        'logo' => 'finolex-plasson.jpg',
-        'tag' => '3.2 MW Open Access',
-        'metric' => 'Fast-Track Clearance',
-    ],
-    [
-        'quote' => 'For heavy casting furnaces, uninterrupted power quality is vital. Niva delivered a high-yielding solar installation with exceptional SCADA analytics and prompt, round-the-clock O&M support.',
-        'author' => 'Mahesh Bajaj',
-        'role' => 'Executive Director',
-        'company' => 'Bajaj Castings',
-        'initials' => 'MB',
-        'logo' => 'bajaj-castings.jpg',
-        'tag' => 'Industrial Solar EPC',
-        'metric' => '99.4% Plant Uptime',
-    ],
-    [
-        'quote' => 'High performance ratio, durable corrosion-resistant structures, and 24/7 remote monitoring. Niva Ecotech provides the peace of mind and financial savings every industrial plant needs.',
-        'author' => 'Ashok More',
-        'role' => 'Plant Operations Head',
-        'company' => 'ADM Joinflex Pvt. Ltd.',
-        'initials' => 'AM',
-        'logo' => 'adm-joinflex-private-limited.jpg',
-        'tag' => '1.5 MW Industrial Rooftop',
-        'metric' => '32% OPEX Reduction',
-    ],
-];
-
-$testimonialsRow2 = [
-    [
-        'quote' => 'Executing large-scale utility solar in rugged terrain requires profound engineering. Niva Ecotech handled earthworks, HT switchyards, and statutory clearances with absolute mastery.',
-        'author' => 'R. K. Shrivastava',
-        'role' => 'Chief Project Manager',
-        'company' => 'Western Coal India',
-        'initials' => 'RS',
-        'logo' => 'western-coal-india.jpg',
-        'tag' => 'Ground Mount Utility',
-        'metric' => '10 MW Landmark Park',
-    ],
-    [
-        'quote' => 'From land topography assessment and HT line approvals to Tier-1 inverter commissioning, Niva’s team proved to be true renewable energy leaders. Our power costs dropped drastically within 90 days.',
-        'author' => 'Anand Kasturi',
-        'role' => 'Chief Executive Officer',
-        'company' => 'Kasturi Foundry',
-        'initials' => 'AK',
-        'logo' => 'kasturi-foundry.jpg',
-        'tag' => 'Heavy Foundry Solar',
-        'metric' => '38% Power Cost Cut',
-    ],
-    [
         'quote' => 'Niva Ecotech’s proactive regulatory approvals and robust string inverter configuration gave us immediate financial ROI and full carbon footprint reduction across our steel plants.',
-        'author' => 'Rameshwar Mayura',
-        'role' => 'Director - Manufacturing',
+        'author' => 'Chandrashekhar Dolli',
+        'role' => 'Managing Director',
         'company' => 'Mayura Steels Pvt. Ltd.',
-        'initials' => 'RM',
+        'initials' => 'CD',
         'logo' => 'mayura-steels-private-limited.jpg',
         'tag' => '2.5 MW Ground Mount',
         'metric' => '100% Green Compliance',
     ],
     [
-        'quote' => 'Outstanding engineering and project handover. Niva’s team managed every single clearance with DISCOM seamlessly and delivered peak generation figures right from month one.',
-        'author' => 'Prakash Joshi',
-        'role' => 'VP - Infrastructure',
-        'company' => 'Finolex Plasson Industries',
-        'initials' => 'PJ',
-        'logo' => 'finolex-plasson.jpg',
-        'tag' => 'Industrial Rooftop EPC',
-        'metric' => '35% Carbon Offset',
-    ],
-    [
         'quote' => 'Healthcare requires zero power interruptions. Niva Ecotech engineered a bespoke rooftop solar system with smart hybrid storage that powers our critical care facilities sustainably.',
-        'author' => 'Dr. Sanjay Deshmukh',
-        'role' => 'Medical Director',
+        'author' => 'Dr. Rahul Shinde',
+        'role' => 'Director',
         'company' => 'Siddhivinayak Hospital',
-        'initials' => 'SD',
+        'initials' => 'RS',
         'logo' => 'siddhivinayak-hospital.jpg',
-        'tag' => 'Healthcare Solar + Hybrid',
+        'tag' => 'Healthcare Solar + Storage',
         'metric' => '24/7 Clean Power',
     ],
+];
+
+$testimonialsRow2 = [
     [
-        'quote' => 'Our global buyers demand 100% renewable supply chains. Niva Ecotech’s solar solutions enabled us to achieve our sustainability goals while drastically lowering operating costs.',
-        'author' => 'Girish Kulkarni',
-        'role' => 'Head of Sustainability & VP',
-        'company' => 'Deeksha Exports',
-        'initials' => 'GK',
+        'quote' => 'The rooftop solar installation engineered by Niva Ecotech delivered remarkable generation efficiency from day one. Their structural engineering and safety protocols on our industrial shed were exemplary.',
+        'author' => 'Milind Dhopeshwarkar',
+        'role' => 'Vice President',
+        'company' => 'Menon Piston Rings Pvt. Ltd.',
+        'initials' => 'MD',
+        'logo' => 'menon-pistons-and-rings.jpg',
+        'tag' => '2.0 MW Captive Rooftop',
+        'metric' => '99.2% Plant Uptime',
+    ],
+    [
+        'quote' => 'The technical precision and safety standards exhibited during our 3.2 MW open-access project set a benchmark. They are our trusted long-term partner for all clean energy expansion across India.',
+        'author' => 'Vijay Jadhav',
+        'role' => 'Director - Operations',
+        'company' => 'Finolex Plasson Industries',
+        'initials' => 'VJ',
+        'logo' => 'finolex-plasson.jpg',
+        'tag' => '3.2 MW Open Access',
+        'metric' => 'Fast-Track Clearance',
+    ],
+    [
+        'quote' => 'From land topography assessment and HT line approvals to Tier-1 inverter commissioning, Niva’s team proved to be true renewable energy leaders. Our power costs dropped drastically within 90 days.',
+        'author' => 'Niraj Zanwar',
+        'role' => 'Managing Director',
+        'company' => 'Kasturi Foundry',
+        'initials' => 'NZ',
+        'logo' => 'kasturi-foundry.jpg',
+        'tag' => 'Heavy Foundry Solar',
+        'metric' => '38% Power Cost Cut',
+    ],
+    [
+        'quote' => 'Our manufacturing operations demand sustainable and cost-effective power. Niva Ecotech’s rooftop solar solutions enabled us to achieve our clean energy goals while drastically lowering operating costs.',
+        'author' => 'Dhananjay Shedbale',
+        'role' => 'Director',
+        'company' => 'Deeksha Exports Pvt. Ltd.',
+        'initials' => 'DS',
         'logo' => 'deeksha-exports.jpg',
-        'tag' => 'Export Textile Unit EPC',
-        'metric' => 'RE100 Milestone',
+        'tag' => 'Industrial Rooftop EPC',
+        'metric' => '35% OPEX Savings',
     ],
 ];
 @endphp
@@ -600,7 +570,7 @@ $testimonialsRow2 = [
     <div class="testimonials-marquee-container">
       <div class="testimonials-marquee-track testimonials-scroll-left">
         <div class="testimonials-group">
-          @foreach($testimonialsRow1 as $t)
+          @foreach(array_merge($testimonialsRow1, $testimonialsRow1) as $t)
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
@@ -635,7 +605,7 @@ $testimonialsRow2 = [
           @endforeach
         </div>
         <div class="testimonials-group" aria-hidden="true">
-          @foreach($testimonialsRow1 as $t)
+          @foreach(array_merge($testimonialsRow1, $testimonialsRow1) as $t)
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
@@ -676,7 +646,7 @@ $testimonialsRow2 = [
     <div class="testimonials-marquee-container">
       <div class="testimonials-marquee-track testimonials-scroll-right">
         <div class="testimonials-group">
-          @foreach($testimonialsRow2 as $t)
+          @foreach(array_merge($testimonialsRow2, $testimonialsRow2) as $t)
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
@@ -711,7 +681,7 @@ $testimonialsRow2 = [
           @endforeach
         </div>
         <div class="testimonials-group" aria-hidden="true">
-          @foreach($testimonialsRow2 as $t)
+          @foreach(array_merge($testimonialsRow2, $testimonialsRow2) as $t)
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
