@@ -85,6 +85,14 @@ $scrollerClients = [
     ['file' => 'siddhivinayak-hospital.jpg', 'name' => 'Siddhivinayak Hospital'],
     ['file' => 'sumit-packaging.jpg', 'name' => 'Sumit Packaging'],
     ['file' => 'hotel-ssk-solitaire.jpg', 'name' => 'Hotel SSK Solitaire'],
+    ['file' => 'maks.png', 'name' => 'MAKS'],
+    ['file' => 'shri-power-sp-college.png', 'name' => 'Shri Power - SP College'],
+    ['file' => 'armee.png', 'name' => 'Armee'],
+    ['file' => 'vikran.png', 'name' => 'Vikran'],
+    ['file' => 'jmr.png', 'name' => 'JMR'],
+    ['file' => 'mungi.png', 'name' => 'Mungi'],
+    ['file' => 'epic.png', 'name' => 'EPIC'],
+    ['file' => 'trent.png', 'name' => 'Trent'],
 ];
 @endphp
 

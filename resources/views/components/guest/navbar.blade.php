@@ -104,14 +104,23 @@
 
     <!-- Header Actions -->
     <div class="header-actions">
-      <a href="{{ route('home') }}#about" class="nav-iso-btn" title="ISO 9001:2015 Certified Company" aria-label="ISO 9001:2015 Certified Company">
+      <button type="button" class="nav-iso-btn" id="isoModalTrigger" title="View ISO 9001:2015 Certificate" aria-label="View ISO 9001:2015 Certificate" aria-haspopup="dialog">
         <img src="{{ asset('images/iso-9001-2015.svg') }}" alt="ISO 9001:2015 Certified" class="nav-iso-icon">
         <div class="nav-iso-text">
           <span class="nav-iso-code">ISO 9001:2015</span>
           <span class="nav-iso-tag">CERTIFIED</span>
         </div>
-      </a>
-      <x-guest.button :href="route('guest.contact')" size="sm">Book a Consultation</x-guest.button>
+      </button>
+      <x-guest.button :href="route('guest.contact')" size="sm" class="nav-consult-btn" title="Book a Consultation" aria-label="Book a Consultation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="nav-consult-icon" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M9 16l2 2 4-4"></path>
+        </svg>
+        <span class="nav-consult-text">Book a Consultation</span>
+      </x-guest.button>
       <button class="burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -184,13 +193,69 @@
   </div>
 
   <div class="mobile-nav-actions">
-    <a href="{{ route('home') }}#about" class="mobile-iso-badge" title="ISO 9001:2015 Certified Company">
+    <button type="button" class="mobile-iso-badge" id="mobileIsoModalTrigger" title="View ISO 9001:2015 Certificate" aria-label="View ISO 9001:2015 Certificate" aria-haspopup="dialog">
       <img src="{{ asset('images/iso-9001-2015.svg') }}" alt="ISO 9001:2015 Certified" class="nav-iso-icon">
       <div class="mobile-iso-text">
         <span class="mobile-iso-code">ISO 9001:2015</span>
         <span class="mobile-iso-tag">CERTIFIED COMPANY</span>
       </div>
-    </a>
+    </button>
     <x-guest.button :href="route('guest.contact')" size="md" style="width:100%;">Book a Consultation</x-guest.button>
+  </div>
+</div>
+
+<!-- ISO Certificate Modal -->
+<div class="iso-modal-backdrop" id="isoCertificateModal" role="dialog" aria-modal="true" aria-labelledby="isoModalTitle" aria-hidden="true">
+  <!-- Mobile Floating Close Button -->
+  <button type="button" class="iso-modal-mobile-close" id="isoModalMobileCloseBtn" aria-label="Close certificate modal" title="Close modal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+
+  <div class="iso-modal-container">
+    <div class="iso-modal-card">
+      <!-- Modal Header -->
+      <div class="iso-modal-header">
+        <div class="iso-modal-header-left">
+          <div class="iso-modal-badge">
+            <img src="{{ asset('images/iso-9001-2015.svg') }}" alt="ISO Logo" class="nav-iso-icon" style="width: 14px; height: 14px;">
+            <span>Quality Management System</span>
+          </div>
+          <h3 id="isoModalTitle" class="iso-modal-title">ISO 9001:2015 Certified</h3>
+          <p class="iso-modal-subtitle">Niva Ecotech Private Limited &bull; Certificate No: <strong>IN63525A</strong></p>
+        </div>
+        <div class="iso-modal-actions">
+          <a href="{{ asset('images/iso-certificate.jpg') }}" target="_blank" rel="noopener noreferrer" class="iso-modal-btn-ext" title="Open full resolution in new tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <span>Full View</span>
+          </a>
+          <button type="button" class="iso-modal-close-btn" id="isoModalCloseBtn" aria-label="Close certificate modal" title="Close modal (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body (Certificate Image) -->
+      <div class="iso-modal-body">
+        <div class="iso-modal-image-wrapper">
+          <img src="{{ asset('images/iso-certificate.jpg') }}" alt="ISO 9001:2015 Certificate - Niva Ecotech Private Limited" class="iso-certificate-img" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="iso-modal-footer">
+        <div class="iso-modal-scope">
+          <strong>Certified Scope:</strong> Solar System Design, Development, Installation, Statutory Approvals &amp; Post Installation Services.
+        </div>
+        <div class="iso-modal-accreditation">
+          <span>Accredited by EGAC &amp; IAF MLA</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

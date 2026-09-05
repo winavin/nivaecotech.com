@@ -305,6 +305,77 @@ function initParallax() {
 }
 
 /**
+ * ISO Certificate Modal
+ */
+function initIsoModal() {
+    const modal = document.getElementById('isoCertificateModal');
+    if (!modal) return;
+
+    const triggers = document.querySelectorAll('#isoModalTrigger, #mobileIsoModalTrigger');
+    const closeBtns = document.querySelectorAll('#isoModalCloseBtn, #isoModalMobileCloseBtn');
+
+    const openModal = (e) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-locked');
+
+        // Close mobile drawer if open
+        const mobileNav = document.getElementById('mobileNav');
+        const burger = document.getElementById('burgerBtn');
+        if (mobileNav && mobileNav.classList.contains('open')) {
+            mobileNav.classList.remove('open');
+            if (burger) {
+                burger.classList.remove('open');
+                burger.setAttribute('aria-expanded', 'false');
+            }
+            document.documentElement.classList.remove('menu-locked');
+        }
+    };
+
+    const closeModal = () => {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-locked');
+    };
+
+    triggers.forEach(trigger => {
+        if (!trigger.dataset.bound) {
+            trigger.dataset.bound = 'true';
+            trigger.addEventListener('click', openModal);
+        }
+    });
+
+    closeBtns.forEach(btn => {
+        if (!btn.dataset.bound) {
+            btn.dataset.bound = 'true';
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeModal();
+            });
+        }
+    });
+
+    if (!modal.dataset.bound) {
+        modal.dataset.bound = 'true';
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.classList.contains('iso-modal-container')) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeModal();
+            }
+        });
+    }
+}
+
+/**
  * Bootstrap all interactive features
  */
 function initAll() {
@@ -316,7 +387,9 @@ function initAll() {
     initHeaderScroll();
     initScrollReveal();
     initParallax();
+    initIsoModal();
 }
 
 document.addEventListener('DOMContentLoaded', initAll);
 document.addEventListener('livewire:navigated', initAll);
+

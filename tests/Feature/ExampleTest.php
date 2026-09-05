@@ -49,3 +49,63 @@ test('welcome page renders verified client testimonials and excludes removed rev
         ->assertDontSee('Mahesh Bajaj')
         ->assertDontSee('R. K. Shrivastava');
 });
+
+test('welcome page renders newly added rooftop and open access clients in marquee scroller', function () {
+    $response = $this->get(route('home'));
+
+    $response->assertOk()
+        ->assertSee('MAKS')
+        ->assertSee('Shri Power - SP College')
+        ->assertSee('Armee')
+        ->assertSee('Vikran')
+        ->assertSee('JMR')
+        ->assertSee('Mungi')
+        ->assertSee('EPIC')
+        ->assertSee('Trent')
+        ->assertSee(asset('images/clients/maks.png'), false)
+        ->assertSee(asset('images/clients/trent.png'), false);
+});
+
+test('rooftop portfolio page renders newly added rooftop clients', function () {
+    $response = $this->get(route('guest.portfolio.rooftop'));
+
+    $response->assertOk()
+        ->assertSee('MAKS')
+        ->assertSee('SHRI POWER- SP COLLEGE')
+        ->assertSee(asset('images/clients/maks.png'), false)
+        ->assertSee(asset('images/clients/shri-power-sp-college.png'), false);
+});
+
+test('solar parks portfolio page renders open access clients and category filter', function () {
+    $response = $this->get(route('guest.portfolio.solar-parks'));
+
+    $response->assertOk()
+        ->assertSee('ARMEE')
+        ->assertSee('VIKRAN')
+        ->assertSee('JMR')
+        ->assertSee('MUNGI')
+        ->assertSee('EPIC')
+        ->assertSee('TRENT')
+        ->assertSee('Open Access Solar')
+        ->assertSee(asset('images/clients/armee.png'), false)
+        ->assertSee(asset('images/clients/vikran.png'), false)
+        ->assertSee(asset('images/clients/jmr.png'), false)
+        ->assertSee(asset('images/clients/mungi.png'), false)
+        ->assertSee(asset('images/clients/epic.png'), false)
+        ->assertSee(asset('images/clients/trent.png'), false);
+});
+
+test('header renders ISO certificate trigger button and closable modal with certificate image', function () {
+    $response = $this->get(route('home'));
+
+    $response->assertOk()
+        ->assertSee('id="isoModalTrigger"', false)
+        ->assertSee('id="mobileIsoModalTrigger"', false)
+        ->assertSee('id="isoCertificateModal"', false)
+        ->assertSee('id="isoModalCloseBtn"', false)
+        ->assertSee(asset('images/iso-certificate.jpg'), false)
+        ->assertSee('ISO 9001:2015 Certified')
+        ->assertSee('IN63525A');
+
+    expect(file_exists(public_path('images/iso-certificate.jpg')))->toBeTrue();
+});

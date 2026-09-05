@@ -32,12 +32,67 @@ $solarParkImages = [
 
 $solarParks = [
     [
+        'title' => 'ARMEE',
+        'location' => 'Dhule, Maharashtra',
+        'capacity' => '4.00',
+        'unit' => 'MWh',
+        'logo' => 'armee.png',
+        'image' => 'portfolio/solar-park-1.jpg',
+        'type' => 'Open Access',
+    ],
+    [
+        'title' => 'VIKRAN',
+        'location' => 'Solapur, Maharashtra',
+        'capacity' => '10.00',
+        'unit' => 'MWh',
+        'logo' => 'vikran.png',
+        'image' => 'portfolio/solar-park-2.jpg',
+        'type' => 'Open Access',
+    ],
+    [
+        'title' => 'JMR',
+        'location' => 'Kolhapur, Maharashtra',
+        'capacity' => '2.50',
+        'unit' => 'MWh',
+        'logo' => 'jmr.png',
+        'image' => 'portfolio/solar-park-3.jpg',
+        'type' => 'Open Access',
+    ],
+    [
+        'title' => 'MUNGI',
+        'location' => 'Chakan MIDC, Pune',
+        'capacity' => '5.00',
+        'unit' => 'MWh',
+        'logo' => 'mungi.png',
+        'image' => 'hero/3_Solarpark.jpg',
+        'type' => 'Open Access',
+    ],
+    [
+        'title' => 'EPIC',
+        'location' => 'Satara, Maharashtra',
+        'capacity' => '3.00',
+        'unit' => 'MWh',
+        'logo' => 'epic.png',
+        'image' => 'hero/4_SolarPark-banner.jpg',
+        'type' => 'Open Access',
+    ],
+    [
+        'title' => 'TRENT',
+        'location' => 'Pune / Mumbai, Maharashtra',
+        'capacity' => '6.50',
+        'unit' => 'MWh',
+        'logo' => 'trent.png',
+        'image' => 'solar_park_portfolio_banner.png',
+        'type' => 'Open Access',
+    ],
+    [
         'title' => 'MENON PISTONS',
         'location' => 'Shiroli MIDC, Kolhapur',
         'capacity' => '4.00',
         'unit' => 'MWh',
         'logo' => 'menon-pistons.jpg',
         'image' => 'portfolio/solar-park-1.jpg',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'SANSTAR',
@@ -46,6 +101,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'sanstar.jpg',
         'image' => 'portfolio/solar-park-2.jpg',
+        'type' => 'Open Access',
     ],
     [
         'title' => 'MENON PISTONS & RINGS',
@@ -54,6 +110,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'menon-pistons-and-rings.jpg',
         'image' => 'portfolio/solar-park-3.jpg',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'CASTCO',
@@ -62,6 +119,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'castco.jpg',
         'image' => 'hero/3_Solarpark.jpg',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'KASTURI FOUNDRY',
@@ -70,6 +128,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'kasturi-foundry.jpg',
         'image' => 'solar_park_portfolio_banner.png',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'WESTERN COAL INDIA',
@@ -78,6 +137,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'western-coal-india.jpg',
         'image' => 'portfolio/solar-park-1.jpg',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'PRECISION CAMSHAFT',
@@ -86,6 +146,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'precision-camshaft-limited.jpg',
         'image' => 'portfolio/solar-park-2.jpg',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'MAYURA STEELS',
@@ -94,6 +155,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'mayura-steels-private-limited.jpg',
         'image' => 'portfolio/solar-park-3.jpg',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'KIE ENGINEERING',
@@ -102,6 +164,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'kie-engineering.jpg',
         'image' => 'hero/4_SolarPark-banner.jpg',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'SEINUMERO NIRMAN',
@@ -110,6 +173,7 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'seinumero-nirman-private-limited.jpg',
         'image' => 'solar_park_banner.png',
+        'type' => 'Utility Scale',
     ],
     [
         'title' => 'FINOLEX PLASSON',
@@ -118,25 +182,51 @@ $solarParks = [
         'unit' => 'MWh',
         'logo' => 'finolex-plasson.jpg',
         'image' => 'about-solar-farm.jpg',
+        'type' => 'Open Access',
     ],
 ];
 @endphp
 
 <!-- Main Content Section -->
-<section class="light" style="background: var(--paper);">
+<section class="light" style="background: var(--paper);" x-data="{ activeFilter: 'all' }">
     <div class="wrap">
-        <div class="section-head reveal" style="text-align: center; max-width: 720px; margin: 0 auto 44px;">
+        <div class="section-head reveal" style="text-align: center; max-width: 760px; margin: 0 auto 36px;">
             <p class="eyebrow" style="justify-content: center;">Proven Generation Metrics</p>
-            <h2>Commissioned Utility Solar Parks</h2>
-            <p>High-voltage evacuation, optimized row spacing, Tier-1 inverters, and continuous SCADA diagnostics.</p>
+            <h2>Commissioned Utility &amp; Open Access Solar Parks</h2>
+            <p>High-voltage evacuation, open access wheeling, Tier-1 inverters, and continuous SCADA diagnostics.</p>
+
+            <!-- Category Filter Tabs -->
+            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 24px; flex-wrap: wrap;">
+                <button type="button"
+                    @click="activeFilter = 'all'"
+                    style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
+                    :style="activeFilter === 'all' ? 'background: var(--deep); color: var(--white); border: 1px solid var(--deep);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
+                    All Projects ({{ count($solarParks) }})
+                </button>
+                <button type="button"
+                    @click="activeFilter = 'Open Access'"
+                    style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
+                    :style="activeFilter === 'Open Access' ? 'background: var(--copper); color: var(--white); border: 1px solid var(--copper);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
+                    Open Access Solar ({{ count(array_filter($solarParks, fn($p) => ($p['type'] ?? '') === 'Open Access')) }})
+                </button>
+                <button type="button"
+                    @click="activeFilter = 'Utility Scale'"
+                    style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
+                    :style="activeFilter === 'Utility Scale' ? 'background: var(--deep); color: var(--white); border: 1px solid var(--deep);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
+                    Utility Scale Parks ({{ count(array_filter($solarParks, fn($p) => ($p['type'] ?? '') === 'Utility Scale')) }})
+                </button>
+            </div>
         </div>
 
         <!-- Projects Grid -->
         <div class="portfolio-grid">
             @foreach($solarParks as $project)
-                <div class="portfolio-card reveal">
+                <div class="portfolio-card reveal" x-show="activeFilter === 'all' || activeFilter === '{{ $project['type'] }}'" x-transition>
                     <div class="portfolio-image-wrap">
                         <img src="{{ asset('images/' . $project['image']) }}" alt="{{ $project['title'] }}" loading="lazy" onerror="this.src='{{ asset('images/about-solar-farm.jpg') }}'">
+                        <span style="position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: rgba(10, 22, 20, 0.85); backdrop-filter: blur(6px); color: {{ ($project['type'] ?? '') === 'Open Access' ? 'var(--amber-soft)' : '#86efac' }}; border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.04em;">
+                            {{ $project['type'] ?? 'Utility Scale' }}
+                        </span>
                     </div>
                     <div class="portfolio-body">
                         <div class="portfolio-title-row">

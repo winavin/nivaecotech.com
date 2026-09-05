@@ -31,6 +31,8 @@ $rooftopImages = [
 ];
 
 $rooftopRawProjects = [
+    ['name' => 'MAKS', 'location' => 'PUNE, MAHARASHTRA', 'capacity' => '350 kWh', 'logo' => 'maks.png'],
+    ['name' => 'SHRI POWER- SP COLLEGE', 'location' => 'PUNE, MAHARASHTRA', 'capacity' => '120 kWh', 'logo' => 'shri-power-sp-college.png'],
     ['name' => 'SEINUMERO NIRMAN PRIVATE LIMITED', 'location' => 'KHED SHIVAPUR, PUNE', 'capacity' => '0.91 MWh', 'logo' => 'seinumero-nirman-private-limited.jpg'],
     ['name' => 'MAHALAXMI METALS', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '0.80 MWh', 'logo' => 'default.jpg'],
     ['name' => 'PADMAVATI ENGINEERING', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '72 kWh', 'logo' => 'default.jpg'],
@@ -106,13 +108,13 @@ $rooftopProjects = array_map(function ($project, $index) use ($rooftopImages) {
                 <div class="portfolio-card reveal in">
                     <div class="portfolio-image-wrap">
                         <img :src="project.image" :alt="project.name"
-                            @error="$el.src = '{{ asset('images/rooftop_solar_banner.png') }}'" loading="lazy">
+                            x-on:error="$el.src = '{{ asset('images/rooftop_solar_banner.png') }}'" loading="lazy">
                     </div>
                     <div class="portfolio-body">
                         <div class="portfolio-title-row">
                             <div class="portfolio-client-logo">
                                 <img :src="project.logo" :alt="project.name + ' Logo'"
-                                    @error="$el.src = '{{ asset('images/Logo.svg') }}'" loading="lazy">
+                                    x-on:error="$el.src = '{{ asset('images/Logo.svg') }}'" loading="lazy">
                             </div>
                             <h4 x-text="project.name" style="font-size: 14px; line-height: 1.25;"></h4>
                         </div>
@@ -173,7 +175,7 @@ $rooftopProjects = array_map(function ($project, $index) use ($rooftopImages) {
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.data('rooftopProjectsData', () => ({
-                projects: @json($rooftopProjects),
+                projects: @json($rooftopProjects, JSON_UNESCAPED_SLASHES),
                 currentPage: 1,
                 itemsPerPage: 12,
 
