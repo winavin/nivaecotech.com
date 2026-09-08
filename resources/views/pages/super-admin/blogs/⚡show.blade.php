@@ -133,7 +133,11 @@ new #[Title('View Article')] class extends Component {
 
     <!-- Article Content Card -->
     <x-card class="bg-base-100 shadow-sm border border-neutral-200 dark:border-neutral-700">
-        @if($blog->featured_image_url)
+        @if($blog->getFirstMedia('cover'))
+            <div class="mb-6 rounded-xl overflow-hidden max-h-80 w-full border border-base-300">
+                {{ $blog->getFirstMedia('cover')->img()->attributes(['alt' => $blog->title, 'class' => 'w-full h-full object-cover']) }}
+            </div>
+        @elseif($blog->featured_image_url)
             <div class="mb-6 rounded-xl overflow-hidden max-h-80 w-full border border-base-300">
                 <img src="{{ $blog->featured_image_url }}" alt="{{ $blog->title }}" class="w-full h-full object-cover">
             </div>
@@ -164,7 +168,7 @@ new #[Title('View Article')] class extends Component {
         @endif
 
         <div class="prose dark:prose-invert max-w-none text-base-content leading-relaxed">
-            {!! $blog->content !!}
+            {!! $blog->parsed_content !!}
         </div>
 
         @if($blog->tags && count($blog->tags) > 0)

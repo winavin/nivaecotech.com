@@ -70,7 +70,15 @@
     <div class="wrap" style="max-width: 860px; margin: 0 auto;">
 
         <!-- Featured Image -->
-        @if($blog->featured_image_url)
+        @if($blog->getFirstMedia('cover'))
+            <div data-aos="fade-up" style="margin-bottom: 40px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-light); box-shadow: 0 16px 36px -12px rgba(10,22,20,0.12); max-height: 480px;">
+                {{ $blog->getFirstMedia('cover')->img()->attributes([
+                    'alt' => $blog->title,
+                    'style' => 'width: 100%; height: 100%; object-fit: cover; display: block;',
+                    'loading' => 'eager',
+                ]) }}
+            </div>
+        @elseif($blog->featured_image_url)
             <div data-aos="fade-up" style="margin-bottom: 40px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-light); box-shadow: 0 16px 36px -12px rgba(10,22,20,0.12); max-height: 480px;">
                 <img
                     src="{{ $blog->featured_image_url }}"
@@ -91,7 +99,7 @@
 
         <!-- Article Content Body -->
         <article data-aos="fade-up" class="blog-prose" style="font-size: 16px; line-height: 1.75; color: var(--ink);">
-            {!! $blog->content !!}
+            {!! $blog->parsed_content !!}
         </article>
 
         <!-- Tags Row -->
@@ -245,6 +253,22 @@
     margin: 28px 0 12px;
     line-height: 1.35;
 }
+.blog-prose h4 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 10px;
+    line-height: 1.35;
+}
+.blog-prose h5 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 20px 0 8px;
+    line-height: 1.4;
+}
 .blog-prose p {
     margin-bottom: 20px;
 }
@@ -268,6 +292,61 @@
     color: var(--deep);
     border-radius: 0 8px 8px 0;
     box-shadow: 0 4px 12px -4px rgba(10,22,20,0.06);
+}
+.blog-prose hr {
+    border: none;
+    border-top: 1px solid var(--line-light);
+    margin: 36px 0;
+}
+.blog-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 14px;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--line-light);
+    box-shadow: 0 4px 12px -4px rgba(10,22,20,0.06);
+    overflow: hidden;
+}
+.blog-prose th {
+    background: rgba(14,38,35,0.06);
+    color: var(--deep);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--line-light);
+}
+.blog-prose td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line-light);
+    color: var(--ink);
+}
+.blog-prose tr:last-child td {
+    border-bottom: none;
+}
+.blog-prose tr:nth-child(even) td {
+    background: rgba(10,22,20,0.015);
+}
+.blog-prose code {
+    background: rgba(14,38,35,0.06);
+    color: var(--copper);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+.blog-prose a {
+    color: var(--copper);
+    text-decoration: underline;
+    font-weight: 600;
+}
+@media (max-width: 768px) {
+    .blog-prose table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
 }
 </style>
 @endpush

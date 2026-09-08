@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -238,7 +240,24 @@ class Blog extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('cover')
-            ->singleFile();
+            ->singleFile()
+            ->withResponsiveImages();
+    }
+
+    /**
+     * Get the cover media instance if one exists.
+     */
+    public function getCoverMediaAttribute(): ?Media
+    {
+        return $this->getFirstMedia('cover');
+    }
+
+    /**
+     * Get the parsed HTML content from Markdown.
+     */
+    public function getParsedContentAttribute(): string
+    {
+        return Str::markdown($this->content ?? '');
     }
 
     /**

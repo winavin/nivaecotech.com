@@ -867,7 +867,17 @@ $testimonialsRow2 = [
       @foreach($homeBlogs as $hBlog)
         <article class="reveal" style="background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--line-light);display:flex;flex-direction:column;box-shadow:0 4px 16px -4px rgba(10,22,20,0.06);transition:transform .3s ease, box-shadow .3s ease;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 32px -8px rgba(10,22,20,0.12)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 16px -4px rgba(10,22,20,0.06)'">
           <a href="{{ route('guest.blogs.show', $hBlog->slug) }}" style="display:block;height:190px;overflow:hidden;position:relative;">
-            <img src="{{ $hBlog->featured_image_url }}" alt="{{ $hBlog->title }}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" loading="lazy">
+            @if($hBlog->getFirstMedia('cover'))
+              {{ $hBlog->getFirstMedia('cover')->img()->attributes([
+                  'alt' => $hBlog->title,
+                  'style' => 'width:100%;height:100%;object-fit:cover;transition:transform .5s ease;',
+                  'loading' => 'lazy',
+                  'onmouseover' => "this.style.transform='scale(1.08)'",
+                  'onmouseout' => "this.style.transform='scale(1)'",
+              ]) }}
+            @else
+              <img src="{{ $hBlog->featured_image_url }}" alt="{{ $hBlog->title }}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" loading="lazy">
+            @endif
             <div style="position:absolute;top:12px;left:12px;background:rgba(14,38,35,0.85);backdrop-filter:blur(4px);color:var(--amber-soft);padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;">
               {{ $hBlog->category }}
             </div>

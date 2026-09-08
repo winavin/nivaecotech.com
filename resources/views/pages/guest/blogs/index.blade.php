@@ -150,13 +150,24 @@
                 >
                     <!-- Card Image -->
                     <a href="{{ route('guest.blogs.show', $blog->slug) }}" style="display: block; position: relative; height: 200px; overflow: hidden;">
-                        <img
-                            src="{{ $blog->featured_image_url }}"
-                            alt="{{ $blog->title }}"
-                            style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
-                            onmouseover="this.style.transform='scale(1.08)'"
-                            onmouseout="this.style.transform='scale(1)'"
-                        >
+                        @if($blog->getFirstMedia('cover'))
+                            {{ $blog->getFirstMedia('cover')->img()->attributes([
+                                'alt' => $blog->title,
+                                'style' => 'width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;',
+                                'loading' => 'lazy',
+                                'onmouseover' => "this.style.transform='scale(1.08)'",
+                                'onmouseout' => "this.style.transform='scale(1)'",
+                            ]) }}
+                        @else
+                            <img
+                                src="{{ $blog->featured_image_url }}"
+                                alt="{{ $blog->title }}"
+                                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+                                onmouseover="this.style.transform='scale(1.08)'"
+                                onmouseout="this.style.transform='scale(1)'"
+                                loading="lazy"
+                            >
+                        @endif
                         <div style="position: absolute; top: 12px; left: 12px; background: rgba(14,38,35,0.85); backdrop-filter: blur(4px); color: var(--amber-soft); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid var(--line-dark);">
                             {{ $blog->category }}
                         </div>
