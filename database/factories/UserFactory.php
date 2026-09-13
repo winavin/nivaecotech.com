@@ -34,11 +34,32 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'type' => UserType::Employee,
             'status' => UserStatus::Active,
+            'can_login' => true,
             'remember_token' => Str::random(10),
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
         ];
+    }
+
+    /**
+     * Indicate that the user cannot log in.
+     */
+    public function cannotLogin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'can_login' => false,
+        ]);
+    }
+
+    /**
+     * Indicate that the user can log in.
+     */
+    public function canLogin(bool $canLogin = true): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'can_login' => $canLogin,
+        ]);
     }
 
     /**

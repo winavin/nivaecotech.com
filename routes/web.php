@@ -74,6 +74,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::livewire('departments/{department}', 'pages::super-admin.departments.show')->name('departments.show');
         Route::livewire('users', 'pages::super-admin.users.index')->name('users.index');
         Route::livewire('users/verifications', 'pages::super-admin.verifications.index')->name('users.verifications');
+        Route::livewire('users/create', 'pages::super-admin.users.create')->name('users.create');
         Route::livewire('users/{user}', 'pages::super-admin.users.show')->name('users.show');
         Route::livewire('users/{user}/edit', 'pages::super-admin.users.edit')->name('users.edit');
         Route::livewire('tree-view', 'pages::super-admin.tree-view.index')->name('tree-view.index');

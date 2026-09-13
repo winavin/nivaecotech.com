@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserType;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -7,90 +8,222 @@ use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
 
-test('super admin can render livewire users page', function () {
-    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
-    $user = User::factory()->create();
-    $user->assignRole($superAdminRole);
+test('super admin and admin can render livewire users index, create, and edit pages', function () {
+    $superAdmin = User::factory()->create([
+        'type' => UserType::SuperAdmin,
+    ]);
 
-    $this->actingAs($user)
-        ->get('/users')
-        ->assertStatus(200);
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
+
+    $regularUser = User::factory()->create([
+        'type' => UserType::Employee,
+    ]);
+
+    // Super Admin checks
+    $this->actingAs($superAdmin)->get(route('users.index'))->assertStatus(200);
+    $this->actingAs($superAdmin)->get(route('users.create'))->assertStatus(200);
+    $this->actingAs($superAdmin)->get(route('users.edit', $regularUser->id))->assertStatus(200);
+
+    // Admin checks
+    $this->actingAs($admin)->get(route('users.index'))->assertStatus(200);
+    $this->actingAs($admin)->get(route('users.create'))->assertStatus(200);
+    $this->actingAs($admin)->get(route('users.edit', $regularUser->id))->assertStatus(200);
 });
 
-test('non super admin is forbidden from rendering livewire users page', function () {
-    $user = User::factory()->create();
+test('non-admin is forbidden from rendering users index, create, and edit pages', function () {
+    $employee = User::factory()->create([
+        'type' => UserType::Employee,
+    ]);
 
-    $this->actingAs($user)
-        ->get('/users')
-        ->assertStatus(403);
+    $targetUser = User::factory()->create([
+        'type' => UserType::Employee,
+    ]);
+
+    $this->actingAs($employee)->get(route('users.index'))->assertStatus(403);
+    $this->actingAs($employee)->get(route('users.create'))->assertStatus(403);
+    $this->actingAs($employee)->get(route('users.edit', $targetUser->id))->assertStatus(403);
 });
 
-test('sidebar shows users link for super admin and hides for non super admin', function () {
-    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
-    $superAdmin = User::factory()->create();
-    $superAdmin->assignRole($superAdminRole);
+test('sidebar shows users link for super admin and admin, hides for non-admin', function () {
+    $superAdmin = User::factory()->create([
+        'type' => UserType::SuperAdmin,
+    ]);
 
     $this->actingAs($superAdmin)
-        ->get('/dashboard')
+        ->get(route('dashboard'))
         ->assertStatus(200)
         ->assertSee(route('users.index'), false);
 
-    $regularUser = User::factory()->create();
-    $this->actingAs($regularUser)
-        ->get('/dashboard')
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
+
+    $this->actingAs($admin)
+        ->get(route('dashboard'))
+        ->assertStatus(200)
+        ->assertSee(route('users.index'), false);
+
+    $employee = User::factory()->create([
+        'type' => UserType::Employee,
+    ]);
+
+    $this->actingAs($employee)
+        ->get(route('dashboard'))
         ->assertStatus(200)
         ->assertDontSee(route('users.index'), false);
 });
 
-test('super admin can create user via livewire component', function () {
-    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
-    $user = User::factory()->create();
-    $user->assignRole($superAdminRole);
+test('admin can create user via dedicated livewire create page and slug is generated', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
 
-    Livewire::actingAs($user)
-        ->test('pages::super-admin.users.index')
-        ->set('createName', 'Alice Tester')
-        ->set('createEmail', 'alice@example.com')
-        ->set('createMobile', '+919876543210')
-        ->set('createPassword', 'password123')
+    Livewire::actingAs($admin)
+        ->test('pages::super-admin.users.create')
+        ->set('name', 'Alice Tester')
+        ->set('email', 'alice@example.com')
+        ->set('mobile', '+919876543210')
+        ->set('type', 'employee')
+        ->set('status', 'onboarding')
+        ->set('can_login', true)
+        ->set('password', 'password123')
+        ->call('createUser')
+        ->assertHasNoErrors()
+        ->assertRedirect();
+
+    $user = User::where('email', 'alice@example.com')->first();
+    expect($user)->not->toBeNull();
+    expect($user->name)->toBe('Alice Tester');
+    expect($user->slug)->toBe('alice-tester');
+    expect($user->mobile)->toBe('+919876543210');
+    expect($user->can_login)->toBeTrue();
+});
+
+test('admin can create user with mobile only and auto-generate slug', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test('pages::super-admin.users.create')
+        ->set('name', 'Bob Mobile Only')
+        ->set('email', '')
+        ->set('mobile', '+919876543211')
+        ->set('type', 'employee')
+        ->set('status', 'active')
+        ->set('can_login', true)
+        ->set('password', 'password123')
         ->call('createUser')
         ->assertHasNoErrors();
 
-    $this->assertDatabaseHas('users', [
-        'name' => 'Alice Tester',
-        'email' => 'alice@example.com',
-        'mobile' => '+919876543210',
-    ]);
+    $user = User::where('mobile', '+919876543211')->first();
+    expect($user)->not->toBeNull();
+    expect($user->name)->toBe('Bob Mobile Only');
+    expect($user->slug)->toBe('bob-mobile-only');
+    expect($user->email)->toBeNull();
 });
 
-test('super admin can create user with mobile number and without email address', function () {
-    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
-    $user = User::factory()->create();
-    $user->assignRole($superAdminRole);
+test('admin can create user with can_login false without password', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
 
-    Livewire::actingAs($user)
-        ->test('pages::super-admin.users.index')
-        ->set('createName', 'Bob Mobile Only')
-        ->set('createEmail', '')
-        ->set('createMobile', '+919876543211')
-        ->set('createPassword', 'password123')
+    Livewire::actingAs($admin)
+        ->test('pages::super-admin.users.create')
+        ->set('name', 'No Login User')
+        ->set('email', 'nologin@example.com')
+        ->set('can_login', false)
+        ->set('password', '')
         ->call('createUser')
         ->assertHasNoErrors();
 
-    $this->assertDatabaseHas('users', [
-        'name' => 'Bob Mobile Only',
-        'email' => null,
-        'mobile' => '+919876543211',
-    ]);
+    $user = User::where('email', 'nologin@example.com')->first();
+    expect($user)->not->toBeNull();
+    expect($user->can_login)->toBeFalse();
+    expect($user->password)->toBeNull();
 });
 
-test('super admin can assign and detach roles for a user', function () {
-    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
-    $admin = User::factory()->create();
-    $admin->assignRole($superAdminRole);
+test('admin can generate strong randomized password on create page', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
+
+    $component = Livewire::actingAs($admin)
+        ->test('pages::super-admin.users.create')
+        ->call('generateRandomPassword', 14);
+
+    $generatedPassword = $component->get('password');
+    expect($generatedPassword)->toHaveLength(14);
+    expect($generatedPassword)->toMatch('/[A-Z]/');
+    expect($generatedPassword)->toMatch('/[a-z]/');
+    expect($generatedPassword)->toMatch('/[0-9]/');
+    expect($generatedPassword)->toMatch('/[!@#$%^&*()\-_=+]/');
+});
+
+test('admin can update user profile and can_login privilege on edit page', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
+
+    $targetUser = User::factory()->create([
+        'name' => 'Original Name',
+        'can_login' => true,
+        'type' => UserType::Employee,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test('pages::super-admin.users.edit', ['user' => $targetUser])
+        ->assertSet('can_login', true)
+        ->set('name', 'Updated Name')
+        ->set('can_login', false)
+        ->call('saveUser')
+        ->assertHasNoErrors();
+
+    $fresh = $targetUser->fresh();
+    expect($fresh->name)->toBe('Updated Name');
+    expect($fresh->slug)->toBe('updated-name');
+    expect($fresh->can_login)->toBeFalse();
+});
+
+test('admin cannot edit super admin user account', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
+
+    $superAdmin = User::factory()->create([
+        'type' => UserType::SuperAdmin,
+    ]);
+
+    $this->actingAs($admin)
+        ->get(route('users.edit', $superAdmin->id))
+        ->assertStatus(403);
+});
+
+test('super admin can edit super admin user account', function () {
+    $superAdmin1 = User::factory()->create([
+        'type' => UserType::SuperAdmin,
+    ]);
+
+    $superAdmin2 = User::factory()->create([
+        'type' => UserType::SuperAdmin,
+    ]);
+
+    $this->actingAs($superAdmin1)
+        ->get(route('users.edit', $superAdmin2->id))
+        ->assertStatus(200);
+});
+
+test('admin can assign and detach roles for a user from index page', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
 
     $regularRole = Role::create(['name' => 'Support Rep', 'slug' => 'support-rep']);
-    $targetUser = User::factory()->create();
+    $targetUser = User::factory()->create([
+        'type' => UserType::Employee,
+    ]);
 
     Livewire::actingAs($admin)
         ->test('pages::super-admin.users.index')
@@ -99,47 +232,50 @@ test('super admin can assign and detach roles for a user', function () {
         ->call('assignRole')
         ->assertHasNoErrors();
 
-    $this->assertTrue($targetUser->fresh()->hasRole($regularRole));
+    expect($targetUser->fresh()->hasRole($regularRole))->toBeTrue();
 
     Livewire::actingAs($admin)
         ->test('pages::super-admin.users.index')
         ->call('detachRole', $targetUser->id, $regularRole->id)
         ->assertHasNoErrors();
 
-    $this->assertFalse($targetUser->fresh()->hasRole($regularRole));
+    expect($targetUser->fresh()->hasRole($regularRole))->toBeFalse();
 });
 
-test('super admin cannot delete self or super admin user', function () {
-    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
-    $admin = User::factory()->create();
-    $admin->assignRole($superAdminRole);
+test('admin cannot delete self or super admin user', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
 
-    $otherAdmin = User::factory()->create();
-    $otherAdmin->assignRole($superAdminRole);
+    $superAdmin = User::factory()->create([
+        'type' => UserType::SuperAdmin,
+    ]);
 
     Livewire::actingAs($admin)
         ->test('pages::super-admin.users.index')
         ->call('deleteUser', $admin->id);
 
-    $this->assertDatabaseHas('users', ['id' => $admin->id]);
+    expect(User::where('id', $admin->id)->exists())->toBeTrue();
 
     Livewire::actingAs($admin)
         ->test('pages::super-admin.users.index')
-        ->call('deleteUser', $otherAdmin->id);
+        ->call('deleteUser', $superAdmin->id);
 
-    $this->assertDatabaseHas('users', ['id' => $otherAdmin->id]);
+    expect(User::where('id', $superAdmin->id)->exists())->toBeTrue();
 });
 
-test('super admin can delete regular user', function () {
-    $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
-    $admin = User::factory()->create();
-    $admin->assignRole($superAdminRole);
+test('admin can delete regular user', function () {
+    $admin = User::factory()->create([
+        'type' => UserType::Admin,
+    ]);
 
-    $regularUser = User::factory()->create();
+    $regularUser = User::factory()->create([
+        'type' => UserType::Employee,
+    ]);
 
     Livewire::actingAs($admin)
         ->test('pages::super-admin.users.index')
         ->call('deleteUser', $regularUser->id);
 
-    $this->assertDatabaseMissing('users', ['id' => $regularUser->id]);
+    expect(User::where('id', $regularUser->id)->exists())->toBeFalse();
 });

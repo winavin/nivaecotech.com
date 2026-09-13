@@ -54,12 +54,10 @@ new class extends Component
     @auth
         @php
             $user = auth()->user();
-            $teams = ($user->isSuperAdmin() || $user->isAdmin())
-                ? \App\Models\Team::orderBy('name')->get()
-                : $user->teams()->orderBy('name')->get();
+            $teams = $user->teams()->orderBy('name')->get();
         @endphp
 
-        @if($teams->count() > 0)
+        @if($teams->count() > 1)
             <div class="form-control w-full space-y-1">
                 <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Current Team</label>
                 <select wire:model.live="selectedTeamId" class="select select-bordered select-xs w-full font-semibold text-xs text-primary bg-base-100 dark:bg-zinc-800 focus:outline-none">

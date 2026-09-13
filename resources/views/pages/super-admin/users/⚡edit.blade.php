@@ -19,6 +19,7 @@ new #[Title('Edit User')] class extends Component {
     public string $email = '';
     public string $mobile = '';
     public string $password = '';
+    public bool $can_login = true;
     public string $type = 'employee';
     public string $status = 'onboarding';
 
@@ -48,7 +49,11 @@ new #[Title('Edit User')] class extends Component {
 
     public function mount(User $user): void
     {
-        abort_unless(auth()->user()?->isSuperAdmin(), 403, 'Unauthorized access. Only Super Admins can manage users.');
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Unauthorized access. Only administrators can edit users.');
+
+        if ($user->isSuperAdmin() && ! auth()->user()?->isSuperAdmin()) {
+            abort(403, 'Unauthorized access. Only Super Administrators can edit Super Administrator accounts.');
+        }
 
         $this->user = $user->load('positions.role', 'positions.department');
         $this->name = $user->name;
@@ -56,35 +61,43 @@ new #[Title('Edit User')] class extends Component {
         $this->mobile = $user->mobile ?? '';
         $this->type = $user->type?->value ?? UserType::Employee->value;
         $this->status = $user->status?->value ?? UserStatus::Onboarding->value;
+        $this->can_login = $user->canLogin();
 
-        $this->address_line_1 = $user->address_line_1 ?? '';
-        $this->address_line_2 = $user->address_line_2 ?? '';
-        $this->city = $user->city ?? '';
-        $this->state = $user->state ?? '';
-        $this->postal_code = $user->postal_code ?? '';
-        $this->country = $user->country ?? 'India';
+        $detail = $user->detail;
+        $this->address_line_1 = $detail?->address_line_1 ?? '';
+        $this->address_line_2 = $detail?->address_line_2 ?? '';
+        $this->city = $detail?->city ?? '';
+        $this->state = $detail?->state ?? '';
+        $this->postal_code = $detail?->postal_code ?? '';
+        $this->country = $detail?->country ?? 'India';
 
-        $this->bank_name = $user->bank_name ?? '';
-        $this->account_holder_name = $user->account_holder_name ?? '';
-        $this->account_number = $user->account_number ?? '';
-        $this->ifsc_code = $user->ifsc_code ?? '';
-        $this->branch_name = $user->branch_name ?? '';
+        $this->bank_name = $detail?->bank_name ?? '';
+        $this->account_holder_name = $detail?->account_holder_name ?? '';
+        $this->account_number = $detail?->account_number ?? '';
+        $this->ifsc_code = $detail?->ifsc_code ?? '';
+        $this->branch_name = $detail?->branch_name ?? '';
 
-        $this->pan_number = $user->pan_number ?? '';
-        $this->gst_number = $user->gst_number ?? '';
-        $this->aadhar_number = $user->aadhar_number ?? '';
-        $this->verification_status = $user->verification_status?->value ?? 'to_be_verified';
-        $this->verification_note = $user->verification_note ?? '';
+        $this->pan_number = $detail?->pan_number ?? '';
+        $this->gst_number = $detail?->gst_number ?? '';
+        $this->aadhar_number = $detail?->aadhar_number ?? '';
+        $this->verification_status = $detail?->verification_status?->value ?? 'to_be_verified';
+        $this->verification_note = $detail?->verification_note ?? '';
     }
 
     public function saveUser(): void
     {
+        if ($this->user->isSuperAdmin() && ! auth()->user()?->isSuperAdmin()) {
+            abort(403, 'Unauthorized access. Only Super Administrators can edit Super Administrator accounts.');
+        }
+
+        $allowedTypeValues = array_map(fn ($t) => $t->value, $this->availableUserTypes);
+
         $this->validate([
             'name' => 'required|string|max:255',
             'email' => 'nullable|email|max:255|unique:users,email,'.$this->user->id,
             'mobile' => 'nullable|string|max:20',
             'password' => 'nullable|string|min:8',
-            'type' => 'required|string|in:super_admin,admin,employee,customer,vendor',
+            'type' => ['required', 'string', 'in:'.implode(',', $allowedTypeValues)],
             'status' => 'required|string|in:onboarding,active,inactive,suspended',
             'postal_code' => 'nullable|digits:6',
             'aadhar_number' => 'nullable|digits:12',
@@ -94,12 +107,22 @@ new #[Title('Edit User')] class extends Component {
             'aadhar_number.digits' => 'Aadhar number must be a 12 digit number.',
         ]);
 
-        $data = [
+        $userData = [
             'name' => $this->name,
             'email' => $this->email ?: null,
             'mobile' => $this->mobile ?: null,
             'type' => UserType::from($this->type),
             'status' => UserStatus::from($this->status),
+            'can_login' => $this->can_login,
+        ];
+
+        if (! empty($this->password)) {
+            $userData['password'] = Hash::make($this->password);
+        }
+
+        $this->user->forceFill($userData)->save();
+
+        $detailData = [
             'address_line_1' => $this->address_line_1 ?: null,
             'address_line_2' => $this->address_line_2 ?: null,
             'city' => $this->city ?: null,
@@ -118,19 +141,40 @@ new #[Title('Edit User')] class extends Component {
             'verification_note' => $this->verification_note ?: null,
         ];
 
-        if ($this->verification_status === 'verified' && ! $this->user->verified_at) {
-            $data['verified_at'] = now();
-            $data['verified_by'] = auth()->id();
+        if ($this->verification_status === 'verified' && ! $this->user->detail?->verified_at) {
+            $detailData['verified_at'] = now();
+            $detailData['verified_by'] = auth()->id();
         }
 
-        if (! empty($this->password)) {
-            $data['password'] = Hash::make($this->password);
-        }
+        $this->user->detail()->updateOrCreate(['user_id' => $this->user->id], $detailData);
 
-        $this->user->forceFill($data)->save();
         $this->user->refresh();
         $this->password = '';
         $this->success("User '{$this->user->name}' updated successfully.");
+    }
+
+    public function generateRandomPassword(int $length = 12): void
+    {
+        $uppers = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+        $lowers = 'abcdefghjkmnpqrstuvwxyz';
+        $numbers = '23456789';
+        $symbols = '!@#$%^&*()-_=+';
+
+        $chars = [
+            $uppers[random_int(0, strlen($uppers) - 1)],
+            $lowers[random_int(0, strlen($lowers) - 1)],
+            $numbers[random_int(0, strlen($numbers) - 1)],
+            $symbols[random_int(0, strlen($symbols) - 1)],
+        ];
+
+        $allPool = $uppers.$lowers.$numbers.$symbols;
+        for ($i = 4; $i < $length; $i++) {
+            $chars[] = $allPool[random_int(0, strlen($allPool) - 1)];
+        }
+
+        shuffle($chars);
+        $this->password = implode('', $chars);
+        $this->info("Generated strong password: {$this->password}");
     }
 
     public function openAssignPositionModal(): void
@@ -188,15 +232,28 @@ new #[Title('Edit User')] class extends Component {
     }
 
     #[Computed]
+    public function availableUserTypes(): array
+    {
+        if (auth()->user()?->isSuperAdmin()) {
+            return UserType::cases();
+        }
+
+        return array_values(array_filter(
+            UserType::cases(),
+            fn ($type) => $type !== UserType::SuperAdmin
+        ));
+    }
+
+    #[Computed]
     public function userTypes(): array
     {
-        return UserType::cases();
+        return $this->availableUserTypes;
     }
 
     #[Computed]
     public function userTypesOptions(): array
     {
-        return array_map(fn ($type) => ['id' => $type->value, 'name' => $type->label()], UserType::cases());
+        return array_map(fn ($type) => ['id' => $type->value, 'name' => $type->label()], $this->availableUserTypes);
     }
 
     #[Computed]
@@ -242,7 +299,56 @@ new #[Title('Edit User')] class extends Component {
                         <x-select label="Account Status" wire:model="status" :options="$this->userStatusesOptions" />
                     </div>
 
-                    <x-input label="New Password (leave blank to keep current)" type="password" wire:model="password" placeholder="••••••••" />
+                    <!-- Login Permission & Password Configuration -->
+                    <div class="border border-neutral-200 dark:border-neutral-700 rounded-lg p-3 bg-neutral-50/50 dark:bg-neutral-800/30 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <label class="font-semibold text-sm cursor-pointer flex items-center gap-2">
+                                    <input type="checkbox" wire:model.live="can_login" class="checkbox checkbox-primary checkbox-sm" />
+                                    <span>Allow Portal Login</span>
+                                </label>
+                                <p class="text-xs text-gray-500 mt-0.5">Control whether this user can log into the system portal.</p>
+                            </div>
+                            @if($can_login)
+                                <button type="button" wire:click="generateRandomPassword" class="btn btn-xs btn-outline btn-secondary gap-1">
+                                    <x-icon name="o-sparkles" class="w-3.5 h-3.5" />
+                                    <span>Randomize Password</span>
+                                </button>
+                            @endif
+                        </div>
+
+                        @if($can_login)
+                            <div class="space-y-2 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+                                <x-password 
+                                    label="New Password (leave blank to keep current)" 
+                                    wire:model="password" 
+                                    placeholder="Enter new password or click randomize" 
+                                    right 
+                                />
+
+                                @if($password)
+                                    <div class="flex items-center justify-between text-xs bg-base-100 dark:bg-neutral-900 px-3 py-1.5 rounded border border-neutral-200 dark:border-neutral-700">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-400 text-[11px]">Selected:</span>
+                                            <span class="font-mono font-bold text-primary select-all">{{ $password }}</span>
+                                        </div>
+                                        <button type="button" x-data @click="navigator.clipboard.writeText('{{ addslashes($password) }}'); $wire.info('Password copied to clipboard!')" class="btn btn-ghost btn-xs text-gray-500 hover:text-primary gap-1">
+                                            <x-icon name="o-clipboard-document" class="w-3.5 h-3.5" />
+                                            <span>Copy</span>
+                                        </button>
+                                    </div>
+                                @endif
+                                <p class="text-[11px] text-gray-400">
+                                    Leave blank to keep existing password. Strong password recommended (0-9, A-Z, a-z, symbols), but any password of choice is accepted.
+                                </p>
+                            </div>
+                        @else
+                            <div class="p-2 bg-warning/10 text-warning-content rounded text-xs flex items-center gap-2">
+                                <x-icon name="o-information-circle" class="w-4 h-4 shrink-0 text-warning" />
+                                <span>Login access is currently disabled for this user.</span>
+                            </div>
+                        @endif
+                    </div>
 
                     <!-- Address Information -->
                     <div class="border-t border-neutral-200 dark:border-neutral-700 pt-4 mt-4 space-y-4">

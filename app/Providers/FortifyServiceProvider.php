@@ -4,12 +4,14 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Models\User;
 use App\Services\Auth\MailAuthService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
@@ -48,10 +50,25 @@ class FortifyServiceProvider extends ServiceProvider
                 return null;
             }
 
+            $user = User::where('email', $email)->first();
+            if ($user && ! $user->canLogin()) {
+                throw ValidationException::withMessages([
+                    Fortify::username() => __('Kindly contact administrator, your login is not active.'),
+                ]);
+            }
+
             /** @var MailAuthService $authService */
             $authService = app(MailAuthService::class);
 
-            return $authService->authenticate($email, $password);
+            $authenticatedUser = $authService->authenticate($email, $password);
+
+            if ($authenticatedUser && ! $authenticatedUser->canLogin()) {
+                throw ValidationException::withMessages([
+                    Fortify::username() => __('Kindly contact administrator, your login is not active.'),
+                ]);
+            }
+
+            return $authenticatedUser;
         });
     }
 

@@ -23,6 +23,17 @@ class EnsureUserStatus
             return $next($request);
         }
 
+        // Login permission disabled: Terminate session and return to login
+        if (! $user->canLogin()) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors([
+                'email' => __('Kindly contact administrator, your login is not active.'),
+            ]);
+        }
+
         // Inactive or Suspended Users: Terminate session and return to login
         if ($user->status === UserStatus::Inactive || $user->status === UserStatus::Suspended) {
             Auth::guard('web')->logout();

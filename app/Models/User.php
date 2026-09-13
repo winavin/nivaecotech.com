@@ -9,6 +9,7 @@ use App\Traits\HasRoles;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -25,14 +26,18 @@ use Modules\Chat\Models\ChatMessage;
 use Modules\Chat\Models\ChatRoom;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
 /**
  * @property int $id
  * @property string $name
+ * @property string|null $slug
  * @property string|null $email
  * @property string|null $mobile
  * @property UserType $type
  * @property UserStatus $status
+ * @property bool $can_login
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property string|null $two_factor_secret
@@ -44,12 +49,31 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property Carbon|null $updated_at
  * @property-read string $avatar_url
  */
-#[Fillable(['name', 'email', 'mobile', 'password', 'type', 'status', 'current_team_id'])]
+#[Fillable(['name', 'slug', 'email', 'mobile', 'password', 'type', 'status', 'can_login', 'current_team_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements HasMedia, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasPositions, HasRoles, InteractsWithMedia, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+    use HasFactory, HasPositions, HasRoles, HasSlug, InteractsWithMedia, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'can_login' => true,
+    ];
+
+    /**
+     * Get the options for generating the slug.
+     */
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom('name')
+            ->saveSlugsTo('slug');
+    }
 
     /**
      * Determine if user has the Super Administrator type/role.
@@ -116,6 +140,14 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
     }
 
     /**
+     * Determine if user is permitted to log in.
+     */
+    public function canLogin(): bool
+    {
+        return (bool) ($this->can_login ?? true);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -127,6 +159,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
             'password' => 'hashed',
             'type' => UserType::class,
             'status' => UserStatus::class,
+            'can_login' => 'boolean',
         ];
     }
 
@@ -229,6 +262,71 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
     public function getCurrentTeamAttribute(): ?Team
     {
         return $this->currentTeam();
+    }
+
+    /**
+     * Get all roles assignable/switchable for the user.
+     *
+     * @return Collection<int, Role>
+     */
+    public function allAssignableRoles(): Collection
+    {
+        $roles = $this->roles()->orderBy('name')->get();
+
+        if ($this->isSuperAdmin()) {
+            $superAdminRole = Role::whereIn('slug', ['super-administrator', 'super-admin'])->first();
+            if ($superAdminRole && ! $roles->contains('id', $superAdminRole->id)) {
+                $roles->prepend($superAdminRole);
+            }
+        }
+
+        return $roles;
+    }
+
+    /**
+     * Determine if the user holds multiple roles.
+     */
+    public function hasMultipleRoles(): bool
+    {
+        return $this->allAssignableRoles()->count() > 1;
+    }
+
+    /**
+     * Get the user's active/current role.
+     */
+    public function currentRole(): ?Role
+    {
+        $roles = $this->allAssignableRoles();
+
+        if (session()->has('current_role_id')) {
+            $role = $roles->firstWhere('id', session('current_role_id'));
+            if ($role) {
+                return $role;
+            }
+        }
+
+        $firstRole = $roles->first();
+        if ($firstRole) {
+            session(['current_role_id' => $firstRole->id]);
+        }
+
+        return $firstRole;
+    }
+
+    /**
+     * Switch the user's current role.
+     */
+    public function switchRole(Role|int|null $role): bool
+    {
+        $roleId = $role instanceof Role ? $role->id : $role;
+
+        if ($roleId) {
+            session(['current_role_id' => $roleId]);
+        } else {
+            session()->forget('current_role_id');
+        }
+
+        return true;
     }
 
     /**

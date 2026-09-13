@@ -20,16 +20,6 @@ new #[Title('Users Management')] class extends Component {
         $this->resetPage();
     }
 
-    // User Form State
-    public bool $userModal = false;
-    public ?int $editingUserId = null;
-    public string $createName = '';
-    public string $createEmail = '';
-    public string $createMobile = '';
-    public string $createPassword = '';
-    public string $createType = 'employee';
-    public string $createStatus = 'onboarding';
-
     // Role Assignment Modal State
     public bool $assignRoleModal = false;
     public ?int $assignTargetUserId = null;
@@ -38,38 +28,7 @@ new #[Title('Users Management')] class extends Component {
 
     public function mount(): void
     {
-        abort_unless(auth()->user()?->isSuperAdmin(), 403, 'Unauthorized access. Only Super Admins can manage users.');
-    }
-
-    public function openCreateModal(): void
-    {
-        $this->resetUserForm();
-        $this->userModal = true;
-    }
-
-    public function createUser(): void
-    {
-        $this->validate([
-            'createName' => 'required|string|max:255',
-            'createEmail' => 'nullable|email|max:255|unique:users,email',
-            'createMobile' => 'nullable|string|max:20',
-            'createPassword' => 'required|string|min:8',
-            'createType' => 'required|string|in:super_admin,admin,employee,customer,vendor',
-            'createStatus' => 'required|string|in:onboarding,active,inactive,suspended',
-        ]);
-
-        $user = User::create([
-            'name' => $this->createName,
-            'email' => $this->createEmail ?: null,
-            'mobile' => $this->createMobile ?: null,
-            'password' => bcrypt($this->createPassword),
-            'type' => UserType::from($this->createType),
-            'status' => UserStatus::from($this->createStatus),
-        ]);
-
-        $this->userModal = false;
-        $this->resetUserForm();
-        $this->success("User '{$user->name}' created successfully with status '{$user->status->label()}'.");
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Unauthorized access. Only administrators can manage users.');
     }
 
     public function deleteUser(int $userId): void
@@ -156,17 +115,6 @@ new #[Title('Users Management')] class extends Component {
         $this->success("Removed role '{$role->name}' from user '{$user->name}'.");
     }
 
-    private function resetUserForm(): void
-    {
-        $this->editingUserId = null;
-        $this->createName = '';
-        $this->createEmail = '';
-        $this->createMobile = '';
-        $this->createPassword = '';
-        $this->createType = UserType::Employee->value;
-        $this->createStatus = UserStatus::Onboarding->value;
-        $this->resetValidation();
-    }
 
     #[Computed]
     public function users()
@@ -202,9 +150,9 @@ new #[Title('Users Management')] class extends Component {
 }; ?>
 
 <div class="w-full space-y-6">
-    <x-header title="Users Management" subtitle="Create users, set account types, manage profile credentials, and assign roles." separator>
+    <x-header title="Users Management" subtitle="Manage user accounts, set account types, and assign roles." separator>
         <x-slot:actions>
-            <x-button label="New User" icon="o-user-plus" class="btn-primary" wire:click="openCreateModal" />
+            <x-button label="New User" icon="o-user-plus" class="btn-primary" :link="route('users.create')" wire:navigate />
         </x-slot:actions>
     </x-header>
 
@@ -277,16 +225,31 @@ new #[Title('Users Management')] class extends Component {
                                 </span>
                             </td>
                             <td>
-                                <span class="badge {{ $user->status?->badgeColor() ?? 'badge-info' }} badge-sm font-semibold">
-                                    {{ $user->status?->label() ?? 'Onboarding' }}
-                                </span>
+                                <div class="space-y-1">
+                                    <span class="badge {{ $user->status?->badgeColor() ?? 'badge-info' }} badge-sm font-semibold">
+                                        {{ $user->status?->label() ?? 'Onboarding' }}
+                                    </span>
+                                    <div>
+                                        @if($user->canLogin())
+                                            <span class="badge badge-success badge-xs font-semibold gap-1 text-[10px]" title="Portal login access enabled">
+                                                <x-icon name="o-check" class="w-2.5 h-2.5" /> Login Active
+                                            </span>
+                                        @else
+                                            <span class="badge badge-error badge-xs font-semibold gap-1 text-[10px]" title="Portal login access disabled">
+                                                <x-icon name="o-no-symbol" class="w-2.5 h-2.5" /> Inactive Login
+                                            </span>
+                                        @endif
+                                    </div>
+                                </div>
                             </td>
                             <td class="text-right space-x-1">
-                                <a href="{{ route('users.edit', $user->id) }}" wire:navigate class="btn btn-ghost btn-xs text-info">
-                                    <x-icon name="o-pencil-square" class="w-4 h-4" />
-                                </a>
+                                @if(!$user->isSuperAdmin() || auth()->user()?->isSuperAdmin())
+                                    <a href="{{ route('users.edit', $user->id) }}" wire:navigate class="btn btn-ghost btn-xs text-info" title="Edit User">
+                                        <x-icon name="o-pencil-square" class="w-4 h-4" />
+                                    </a>
+                                @endif
                                 @if(!$user->isSuperAdmin() && $user->id !== auth()->id())
-                                    <button wire:click="deleteUser({{ $user->id }})" wire:confirm="Are you sure you want to delete this user?" class="btn btn-ghost btn-xs text-error">
+                                    <button wire:click="deleteUser({{ $user->id }})" wire:confirm="Are you sure you want to delete this user?" class="btn btn-ghost btn-xs text-error" title="Delete User">
                                         <x-icon name="o-trash" class="w-4 h-4" />
                                     </button>
                                 @endif
@@ -311,40 +274,6 @@ new #[Title('Users Management')] class extends Component {
         {{ $this->users->links() }}
     </div>
 
-    <!-- Create User Modal -->
-    <x-modal wire:model="userModal" title="Create New User Account" class="max-w-lg">
-        <div class="space-y-4">
-            <x-input label="Full Name" wire:model="createName" placeholder="e.g. Rahul Sharma" required />
-            <x-input label="Email Address (Optional)" type="email" wire:model="createEmail" placeholder="e.g. rahul@nivaecotech.com" />
-            <x-input label="Mobile Number (Optional)" type="tel" wire:model="createMobile" placeholder="e.g. +91 9876543210" />
-            <x-input label="Initial Password" type="password" wire:model="createPassword" placeholder="Minimum 8 characters" required />
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium mb-1">User Account Type</label>
-                    <select wire:model="createType" class="select select-bordered w-full text-sm">
-                        @foreach($this->userTypes as $type)
-                            <option value="{{ $type->value }}">{{ $type->label() }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Account Status</label>
-                    <select wire:model="createStatus" class="select select-bordered w-full text-sm">
-                        @foreach($this->userStatuses as $st)
-                            <option value="{{ $st->value }}">{{ $st->label() }}</option>
-                        @endforeach
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <x-slot:actions>
-            <x-button label="Cancel" wire:click="$set('userModal', false)" />
-            <x-button label="Create Account" class="btn-primary" wire:click="createUser" />
-        </x-slot:actions>
-    </x-modal>
 
     <!-- Assign Role Modal -->
     <x-modal wire:model="assignRoleModal" title="Assign Role to User" class="max-w-md">

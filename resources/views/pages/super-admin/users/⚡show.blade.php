@@ -12,12 +12,14 @@ new #[Title('User Profile')] class extends Component {
 
     public function mount(User $user): void
     {
-        abort_unless(auth()->user()?->isSuperAdmin(), 403, 'Unauthorized access.');
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Unauthorized access. Only administrators can view user profiles.');
         $this->user = $user->load(['roles', 'managedProjects', 'assignedLeads']);
     }
 
     public function deleteUser(): void
     {
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Unauthorized access.');
+
         if ($this->user->id === auth()->id()) {
             $this->error('You cannot delete your own user account.');
             return;
@@ -39,7 +41,9 @@ new #[Title('User Profile')] class extends Component {
     <x-header title="{{ $this->user->name }}" subtitle="User Profile, Role & Activity" separator>
         <x-slot:actions>
             <x-button label="Back to Users" icon="o-arrow-left" class="btn-ghost btn-sm" :link="route('users.index')" wire:navigate />
-            <x-button label="Edit User Profile" icon="o-pencil" class="btn-outline btn-primary btn-sm" :link="route('users.edit', $this->user->id)" wire:navigate />
+            @if(!$this->user->isSuperAdmin() || auth()->user()?->isSuperAdmin())
+                <x-button label="Edit User Profile" icon="o-pencil" class="btn-outline btn-primary btn-sm" :link="route('users.edit', $this->user->id)" wire:navigate />
+            @endif
             @if($this->user->id !== auth()->id() && !$this->user->isSuperAdmin())
                 <x-button label="Delete" icon="o-trash" class="btn-outline btn-error btn-sm" wire:click="deleteUser" wire:confirm="Are you sure you want to delete user '{{ $this->user->name }}'? This action cannot be undone." />
             @endif
@@ -79,6 +83,19 @@ new #[Title('User Profile')] class extends Component {
                         <span class="badge badge-error badge-sm font-bold mt-1">Super Administrator</span>
                     @else
                         <span class="badge badge-ghost badge-sm mt-1">Standard User</span>
+                    @endif
+                </div>
+
+                <div>
+                    <span class="text-gray-400 uppercase font-semibold block">Portal Login Privilege</span>
+                    @if($this->user->canLogin())
+                        <span class="badge badge-success badge-sm font-semibold mt-1 gap-1">
+                            <x-icon name="o-check-circle" class="w-3.5 h-3.5" /> Login Allowed
+                        </span>
+                    @else
+                        <span class="badge badge-error badge-sm font-semibold mt-1 gap-1">
+                            <x-icon name="o-x-circle" class="w-3.5 h-3.5" /> Login Disabled
+                        </span>
                     @endif
                 </div>
 

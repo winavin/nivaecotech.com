@@ -1,5 +1,5 @@
 <div>
-    @if(count($teams) > 0)
+    @if(count($teams) > 1)
         <x-select
             icon="o-user-group"
             wire:model.live="selectedTeamId"

@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 use Throwable;
 
@@ -31,6 +32,12 @@ class MailAuthService
             return null;
         }
 
+        if (! $user->canLogin()) {
+            throw ValidationException::withMessages([
+                'email' => __('Kindly contact administrator, your login is not active.'),
+            ]);
+        }
+
         // 1. Attempt Mail Server Authentication (SMTP / IMAP)
         $mailAuthSuccess = $this->attemptMailAuth($email, $password);
 
@@ -46,7 +53,7 @@ class MailAuthService
         }
 
         // 2. Fallback to default auth (check password hash from users table)
-        if (Hash::check($password, $user->password)) {
+        if ($user->password && Hash::check($password, $user->password)) {
             return $user;
         }
 
