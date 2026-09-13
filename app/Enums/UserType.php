@@ -2,39 +2,9 @@
 
 namespace App\Enums;
 
-enum UserType: string
-{
-    case SuperAdmin = 'super_admin';
-    case Admin = 'admin';
-    case Employee = 'employee';
-    case Customer = 'customer';
-    case Vendor = 'vendor';
+// Ensure UserRole is loaded first
+require_once __DIR__.'/UserRole.php';
 
-    /**
-     * Get human-readable label.
-     */
-    public function label(): string
-    {
-        return match ($this) {
-            self::SuperAdmin => 'Super Admin',
-            self::Admin => 'Admin',
-            self::Employee => 'Employee',
-            self::Customer => 'Customer',
-            self::Vendor => 'Vendor',
-        };
-    }
-
-    /**
-     * Get Mary UI / Tailwind badge color class.
-     */
-    public function badgeColor(): string
-    {
-        return match ($this) {
-            self::SuperAdmin => 'badge-error',
-            self::Admin => 'badge-warning',
-            self::Employee => 'badge-primary',
-            self::Customer => 'badge-info',
-            self::Vendor => 'badge-accent',
-        };
-    }
+if (! class_exists(UserType::class, false)) {
+    class_alias(UserRole::class, UserType::class);
 }

@@ -67,6 +67,7 @@ class RoleNavigation
 
         return match ($item) {
             'users' => $isHR || $isManagement,
+            'user-roles' => $isHR || $isManagement,
             'users.verifications' => $isHR,
             'teams' => $isHR || $isOperations || $isManagement,
             'projects' => $isOperations || $isSales || $isAccounts || $isManagement || true, // Projects is core work item

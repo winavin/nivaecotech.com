@@ -1,8 +1,8 @@
 <?php
 
 use App\Enums\IndianState;
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
-use App\Enums\UserType;
 use App\Enums\VerificationStatus;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -102,10 +102,15 @@ new #[Title('Create User')] class extends Component {
             'email' => $this->email ?: null,
             'mobile' => $this->mobile ?: null,
             'password' => ($this->can_login && ! empty($this->password)) ? Hash::make($this->password) : null,
-            'type' => UserType::from($this->type),
+            'type' => UserRole::from($this->type),
             'status' => UserStatus::from($this->status),
             'can_login' => $this->can_login,
         ]);
+
+        $user->assignRole($this->type);
+        if ($this->type !== 'employee') {
+            $user->assignRole('employee');
+        }
 
         $hasDetailInfo = $this->address_line_1 || $this->address_line_2 || $this->city || $this->state
             || $this->postal_code || $this->bank_name || $this->account_holder_name || $this->account_number
@@ -148,13 +153,13 @@ new #[Title('Create User')] class extends Component {
     public function availableUserTypes(): array
     {
         if (auth()->user()?->isSuperAdmin()) {
-            return UserType::cases();
+            return UserRole::cases();
         }
 
         // Regular Admins can create Admins, Employees, Customers, and Vendors (not Super Admins)
         return array_values(array_filter(
-            UserType::cases(),
-            fn ($type) => $type !== UserType::SuperAdmin
+            UserRole::cases(),
+            fn ($type) => $type !== UserRole::SuperAdmin
         ));
     }
 
@@ -362,7 +367,7 @@ new #[Title('Create User')] class extends Component {
                             {{ $name ? $name : 'New User Name' }}
                         </h3>
                         @php
-                            $selectedType = App\Enums\UserType::tryFrom($type);
+                            $selectedType = App\Enums\UserRole::tryFrom($type);
                             $selectedStatus = App\Enums\UserStatus::tryFrom($status);
                         @endphp
                         <div class="flex items-center justify-center gap-1.5 mt-1 flex-wrap">

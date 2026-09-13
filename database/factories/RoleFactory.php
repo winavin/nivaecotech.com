@@ -28,6 +28,7 @@ class RoleFactory extends Factory
             'description' => fake()->sentence(),
             'department_id' => null,
             'parent_role_id' => null,
+            'guard_name' => 'web',
         ];
     }
 }

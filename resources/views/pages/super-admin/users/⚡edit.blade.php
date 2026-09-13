@@ -1,7 +1,7 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
-use App\Enums\UserType;
 use App\Models\Position;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -44,13 +44,13 @@ new #[Title('Edit User')] class extends Component {
     public string $verification_note = '';
 
     // Position Assignment State
-    public bool $assignPositionModal = false;
     public ?int $selectedPositionId = null;
 
     public function mount(User $user): void
     {
-        abort_unless(auth()->user()?->isAdmin(), 403, 'Unauthorized access. Only administrators can edit users.');
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Unauthorized access. Only administrators can edit user profiles.');
 
+        // Guard against non-Super Admins trying to edit Super Admin accounts
         if ($user->isSuperAdmin() && ! auth()->user()?->isSuperAdmin()) {
             abort(403, 'Unauthorized access. Only Super Administrators can edit Super Administrator accounts.');
         }
@@ -59,7 +59,7 @@ new #[Title('Edit User')] class extends Component {
         $this->name = $user->name;
         $this->email = $user->email ?? '';
         $this->mobile = $user->mobile ?? '';
-        $this->type = $user->type?->value ?? UserType::Employee->value;
+        $this->type = $user->type?->value ?? UserRole::Employee->value;
         $this->status = $user->status?->value ?? UserStatus::Onboarding->value;
         $this->can_login = $user->canLogin();
 
@@ -111,7 +111,7 @@ new #[Title('Edit User')] class extends Component {
             'name' => $this->name,
             'email' => $this->email ?: null,
             'mobile' => $this->mobile ?: null,
-            'type' => UserType::from($this->type),
+            'type' => UserRole::from($this->type),
             'status' => UserStatus::from($this->status),
             'can_login' => $this->can_login,
         ];
@@ -121,6 +121,7 @@ new #[Title('Edit User')] class extends Component {
         }
 
         $this->user->forceFill($userData)->save();
+        $this->user->assignRole($this->type);
 
         $detailData = [
             'address_line_1' => $this->address_line_1 ?: null,
@@ -235,12 +236,12 @@ new #[Title('Edit User')] class extends Component {
     public function availableUserTypes(): array
     {
         if (auth()->user()?->isSuperAdmin()) {
-            return UserType::cases();
+            return UserRole::cases();
         }
 
         return array_values(array_filter(
-            UserType::cases(),
-            fn ($type) => $type !== UserType::SuperAdmin
+            UserRole::cases(),
+            fn ($type) => $type !== UserRole::SuperAdmin
         ));
     }
 

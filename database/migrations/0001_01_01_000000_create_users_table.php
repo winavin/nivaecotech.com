@@ -1,7 +1,7 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
-use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('slug')->nullable()->unique();
             $table->string('email')->nullable()->unique();
             $table->string('mobile')->nullable();
-            $table->string('type')->default(UserType::Employee->value);
+            $table->string('type')->default(UserRole::Employee->value);
             $table->string('status')->default(UserStatus::Onboarding->value);
             $table->boolean('can_login');
             $table->timestamp('email_verified_at')->nullable();

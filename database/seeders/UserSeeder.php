@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -97,19 +98,32 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($orgChartUsers as $userData) {
+            $isSuperAdmin = in_array($userData['email'] ?? null, ['ajaymundada@nivaecotech.com', 'praveshbhargava@nivaecotech.com'], true);
+
             $user = User::updateOrCreate(
                 ['name' => $userData['name']],
                 [
                     'name' => $userData['name'],
                     'email' => isset($userData['email']) ? $userData['email'] : null,
                     'mobile' => null,
+                    'type' => $isSuperAdmin ? UserRole::SuperAdmin : UserRole::Employee,
                     'password' => bcrypt('password'),
                     'status' => UserStatus::Active,
                 ]
             );
 
-            if (in_array($user->email, ['ajaymundada@nivaecotech.com', 'praveshbhargava@nivaecotech.com'], true)) {
+            // All users by default receive the employee role
+            $user->assignRole('employee');
+
+            if ($isSuperAdmin) {
                 $user->assignRole('super-administrator');
+            }
+        }
+
+        // Guarantee all users in database have the employee role
+        foreach (User::all() as $user) {
+            if (! $user->hasRole('employee')) {
+                $user->assignRole('employee');
             }
         }
     }

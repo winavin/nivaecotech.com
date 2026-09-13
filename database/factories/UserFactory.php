@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
-use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -32,7 +32,7 @@ class UserFactory extends Factory
             'mobile' => fake()->optional()->phoneNumber(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'type' => UserType::Employee,
+            'type' => UserRole::Employee,
             'status' => UserStatus::Active,
             'can_login' => true,
             'remember_token' => Str::random(10),

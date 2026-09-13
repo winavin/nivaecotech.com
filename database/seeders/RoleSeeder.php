@@ -14,11 +14,35 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         $roles = [
-            // System Administration
+            // System Administration & Core User Roles
             [
                 'name' => 'Super Administrator',
                 'description' => 'Global Super Administrator role with full system authorization.',
                 'department' => 'Management',
+                'parent_role' => null,
+            ],
+            [
+                'name' => 'Admin',
+                'description' => 'Administrative lead with management access across departments.',
+                'department' => 'Management',
+                'parent_role' => null,
+            ],
+            [
+                'name' => 'Employee',
+                'description' => 'Default staff employee role with standard portal access.',
+                'department' => 'Operations',
+                'parent_role' => null,
+            ],
+            [
+                'name' => 'Customer',
+                'description' => 'Client portal role for project stakeholders and customers.',
+                'department' => 'Sales',
+                'parent_role' => null,
+            ],
+            [
+                'name' => 'Vendor',
+                'description' => 'Vendor and supplier partner role.',
+                'department' => 'Operations',
                 'parent_role' => null,
             ],
 
@@ -219,6 +243,7 @@ class RoleSeeder extends Seeder
             Role::firstOrCreate(
                 ['name' => $r['name']],
                 [
+                    'guard_name' => 'web',
                     'description' => $r['description'],
                     'department_id' => $dept?->id,
                 ]

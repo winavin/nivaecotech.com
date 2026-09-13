@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
-use App\Enums\UserType;
 use App\Traits\HasPositions;
-use App\Traits\HasRoles;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -26,6 +25,7 @@ use Modules\Chat\Models\ChatMessage;
 use Modules\Chat\Models\ChatRoom;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Permission\Traits\HasRoles;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -35,7 +35,7 @@ use Spatie\Sluggable\SlugOptions;
  * @property string|null $slug
  * @property string|null $email
  * @property string|null $mobile
- * @property UserType $type
+ * @property UserRole $type
  * @property UserStatus $status
  * @property bool $can_login
  * @property Carbon|null $email_verified_at
@@ -54,7 +54,13 @@ use Spatie\Sluggable\SlugOptions;
 class User extends Authenticatable implements HasMedia, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasPositions, HasRoles, HasSlug, InteractsWithMedia, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+    use HasFactory, HasPositions, HasSlug, InteractsWithMedia, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+
+    use HasRoles {
+        hasRole as protected spatieHasRole;
+        assignRole as protected spatieAssignRole;
+        removeRole as protected spatieRemoveRole;
+    }
 
     /**
      * The model's default values for attributes.
@@ -80,7 +86,11 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
      */
     public function isSuperAdmin(): bool
     {
-        return $this->type === UserType::SuperAdmin || $this->hasRole('super-administrator') || $this->hasRole('super-admin');
+        return $this->type === UserRole::SuperAdmin
+            || $this->hasRole('super-administrator')
+            || $this->hasRole('super-admin')
+            || $this->hasRole('Super Administrator')
+            || $this->hasRole(UserRole::SuperAdmin->value);
     }
 
     /**
@@ -88,7 +98,11 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
      */
     public function isAdmin(): bool
     {
-        return $this->type === UserType::Admin || $this->isSuperAdmin();
+        return $this->type === UserRole::Admin
+            || $this->hasRole('admin')
+            || $this->hasRole('Admin')
+            || $this->hasRole(UserRole::Admin->value)
+            || $this->isSuperAdmin();
     }
 
     /**
@@ -96,7 +110,10 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
      */
     public function isEmployee(): bool
     {
-        return $this->type === UserType::Employee;
+        return $this->type === UserRole::Employee
+            || $this->hasRole('employee')
+            || $this->hasRole('Employee')
+            || $this->hasRole(UserRole::Employee->value);
     }
 
     /**
@@ -104,7 +121,10 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
      */
     public function isCustomer(): bool
     {
-        return $this->type === UserType::Customer;
+        return $this->type === UserRole::Customer
+            || $this->hasRole('customer')
+            || $this->hasRole('Customer')
+            || $this->hasRole(UserRole::Customer->value);
     }
 
     /**
@@ -112,13 +132,16 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
      */
     public function isVendor(): bool
     {
-        return $this->type === UserType::Vendor;
+        return $this->type === UserRole::Vendor
+            || $this->hasRole('vendor')
+            || $this->hasRole('Vendor')
+            || $this->hasRole(UserRole::Vendor->value);
     }
 
     /**
-     * Determine if user has any of the given UserTypes.
+     * Determine if user has any of the given UserRoles.
      */
-    public function hasType(UserType ...$types): bool
+    public function hasType(UserRole ...$types): bool
     {
         return in_array($this->type, $types, true);
     }
@@ -148,6 +171,127 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
     }
 
     /**
+     * Assign the given role(s) to the user.
+     * Supports Role models, names, slugs, or arrays.
+     */
+    public function assignRole(...$roles): static
+    {
+        $resolved = [];
+        $flatRoles = is_array($roles[0] ?? null) ? $roles[0] : $roles;
+
+        foreach ($flatRoles as $role) {
+            $model = $this->resolveRoleModel($role);
+            if ($model) {
+                $resolved[] = $model;
+            } elseif (is_string($role)) {
+                $roleName = ucfirst($role);
+                $roleSlug = Str::slug($role);
+
+                $resolved[] = Role::firstOrCreate(
+                    ['name' => $roleName, 'guard_name' => 'web'],
+                    ['slug' => $roleSlug]
+                );
+            }
+        }
+
+        return $this->spatieAssignRole($resolved);
+    }
+
+    /**
+     * Remove the given role from the user.
+     * Supports Role model, name, slug, or ID.
+     */
+    public function removeRole($role): static
+    {
+        $model = $this->resolveRoleModel($role);
+        if (! $model) {
+            return $this;
+        }
+
+        return $this->spatieRemoveRole($model);
+    }
+
+    /**
+     * Determine if the user has (one of) the given role(s).
+     * Supports role names, slugs, Role models, and department scoping.
+     *
+     * @param  mixed  $roles
+     * @param  string|Department|int|null  $guardOrDepartment
+     */
+    public function hasRole($roles, $guardOrDepartment = null): bool
+    {
+        $department = null;
+        $guard = null;
+
+        if ($guardOrDepartment instanceof Department || is_int($guardOrDepartment)) {
+            $department = $guardOrDepartment instanceof Department ? $guardOrDepartment->id : $guardOrDepartment;
+        } elseif (is_string($guardOrDepartment)) {
+            $guard = $guardOrDepartment;
+        }
+
+        if ($department !== null) {
+            $roleModel = $this->resolveRoleModel($roles);
+            if (! $roleModel) {
+                return false;
+            }
+
+            return $this->roles()
+                ->where('roles.id', $roleModel->id)
+                ->where('roles.department_id', $department)
+                ->exists();
+        }
+
+        try {
+            if ($this->spatieHasRole($roles, $guard)) {
+                return true;
+            }
+        } catch (\Throwable) {
+            // Check fallback below
+        }
+
+        $roleModel = $this->resolveRoleModel($roles);
+        if ($roleModel) {
+            return $this->roles->contains('id', $roleModel->id);
+        }
+
+        return false;
+    }
+
+    /**
+     * Get user's roles scoped to a specific department.
+     *
+     * @return Collection<int, Role>
+     */
+    public function getRolesForDepartment(Department|int $department): Collection
+    {
+        $departmentId = $department instanceof Department ? $department->id : $department;
+
+        return $this->roles()->where('roles.department_id', $departmentId)->get();
+    }
+
+    /**
+     * Helper to resolve role instance by instance, ID, slug, or name.
+     */
+    public function resolveRoleModel(Role|string|int $role): ?Role
+    {
+        if ($role instanceof Role) {
+            return $role;
+        }
+
+        if (is_numeric($role)) {
+            return Role::find($role);
+        }
+
+        $slug = Str::slug($role);
+
+        return Role::where('slug', $slug)
+            ->orWhere('slug', $role)
+            ->orWhere('name', $role)
+            ->orWhere('name', ucfirst($role))
+            ->first();
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -157,7 +301,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'type' => UserType::class,
+            'type' => UserRole::class,
             'status' => UserStatus::class,
             'can_login' => 'boolean',
         ];

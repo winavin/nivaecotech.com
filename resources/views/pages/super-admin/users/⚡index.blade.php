@@ -1,7 +1,7 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
-use App\Enums\UserType;
 use App\Models\Role;
 use App\Models\User;
 use Livewire\Attributes\Computed;
@@ -139,7 +139,7 @@ new #[Title('Users Management')] class extends Component {
     #[Computed]
     public function userTypes(): array
     {
-        return UserType::cases();
+        return UserRole::cases();
     }
 
     #[Computed]

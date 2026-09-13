@@ -34,6 +34,10 @@
                                 <x-menu-item title="{{ __('Users') }}" icon="o-users" :link="route('users.index')" wire:navigate />
                             @endif
 
+                            @if(\App\Support\RoleNavigation::canAccess('user-roles', $currentRole, $user))
+                                <x-menu-item title="{{ __('User Roles') }}" icon="o-user-group" :link="route('user-roles.index')" wire:navigate />
+                            @endif
+
                             @if(\App\Support\RoleNavigation::canAccess('users.verifications', $currentRole, $user))
                                 <x-menu-item title="{{ __('User Verifications') }}" icon="o-check-badge" :link="route('users.verifications')" wire:navigate />
                             @endif

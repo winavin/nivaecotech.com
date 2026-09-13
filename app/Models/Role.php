@@ -5,17 +5,25 @@ namespace App\Models;
 use App\Traits\HasHierarchy;
 use Database\Factories\RoleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Permission\Models\Role as SpatieRole;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
-class Role extends Model
+class Role extends SpatieRole
 {
     /** @use HasFactory<RoleFactory> */
     use HasFactory, HasHierarchy, HasSlug;
+
+    /**
+     * The attributes that should be set to default values.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'guard_name' => 'web',
+    ];
 
     /**
      * {@inheritdoc}
@@ -28,6 +36,7 @@ class Role extends Model
     protected $fillable = [
         'name',
         'slug',
+        'guard_name',
         'description',
         'department_id',
         'parent_role_id',
@@ -71,16 +80,5 @@ class Role extends Model
     public function children(): HasMany
     {
         return $this->hasMany(Role::class, 'parent_role_id');
-    }
-
-    /**
-     * Get users assigned to this role.
-     *
-     * @return BelongsToMany<User, $this>
-     */
-    public function users(): BelongsToMany
-    {
-        return $this->belongsToMany(User::class, 'role_user')
-            ->withTimestamps();
     }
 }
