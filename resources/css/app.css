@@ -980,18 +980,26 @@ body.menu-locked {
     radial-gradient(ellipse 900px 500px at 78% -10%, rgba(240, 169, 59, 0.16), transparent 60%),
     linear-gradient(180deg, var(--deep) 0%, var(--deep-2) 100%);
   color: var(--white);
-  padding: 44px 0 0;
+  margin-top: -70px;
+  padding: 114px 0 0;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    margin-top: -60px;
+    padding: 104px 0 0;
+  }
 }
 
 @media (min-width: 768px) {
   .hero {
-    padding: 64px 0 0;
+    padding: 134px 0 0;
   }
 }
 
 @media (min-width: 1024px) {
   .hero {
-    padding: 84px 0 0;
+    padding: 154px 0 0;
   }
 }
 
