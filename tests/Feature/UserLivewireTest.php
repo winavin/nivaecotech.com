@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\UserType;
+use App\Enums\UserRole;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -10,15 +10,15 @@ uses(RefreshDatabase::class);
 
 test('super admin and admin can render livewire users index, create, and edit pages', function () {
     $superAdmin = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $regularUser = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     // Super Admin checks
@@ -34,11 +34,11 @@ test('super admin and admin can render livewire users index, create, and edit pa
 
 test('non-admin is forbidden from rendering users index, create, and edit pages', function () {
     $employee = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     $targetUser = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     $this->actingAs($employee)->get(route('users.index'))->assertStatus(403);
@@ -48,7 +48,7 @@ test('non-admin is forbidden from rendering users index, create, and edit pages'
 
 test('sidebar shows users link for super admin and admin, hides for non-admin', function () {
     $superAdmin = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     $this->actingAs($superAdmin)
@@ -57,7 +57,7 @@ test('sidebar shows users link for super admin and admin, hides for non-admin', 
         ->assertSee(route('users.index'), false);
 
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $this->actingAs($admin)
@@ -66,7 +66,7 @@ test('sidebar shows users link for super admin and admin, hides for non-admin', 
         ->assertSee(route('users.index'), false);
 
     $employee = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     $this->actingAs($employee)
@@ -77,7 +77,7 @@ test('sidebar shows users link for super admin and admin, hides for non-admin', 
 
 test('admin can create user via dedicated livewire create page and slug is generated', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     Livewire::actingAs($admin)
@@ -103,7 +103,7 @@ test('admin can create user via dedicated livewire create page and slug is gener
 
 test('admin can create user with mobile only and auto-generate slug', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     Livewire::actingAs($admin)
@@ -127,7 +127,7 @@ test('admin can create user with mobile only and auto-generate slug', function (
 
 test('admin can create user with can_login false without password', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     Livewire::actingAs($admin)
@@ -147,7 +147,7 @@ test('admin can create user with can_login false without password', function () 
 
 test('admin can generate strong randomized password on create page', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $component = Livewire::actingAs($admin)
@@ -164,13 +164,13 @@ test('admin can generate strong randomized password on create page', function ()
 
 test('admin can update user profile and can_login privilege on edit page', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $targetUser = User::factory()->create([
         'name' => 'Original Name',
         'can_login' => true,
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     Livewire::actingAs($admin)
@@ -189,11 +189,11 @@ test('admin can update user profile and can_login privilege on edit page', funct
 
 test('admin cannot edit super admin user account', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $superAdmin = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     $this->actingAs($admin)
@@ -203,11 +203,11 @@ test('admin cannot edit super admin user account', function () {
 
 test('super admin can edit super admin user account', function () {
     $superAdmin1 = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     $superAdmin2 = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     $this->actingAs($superAdmin1)
@@ -217,12 +217,12 @@ test('super admin can edit super admin user account', function () {
 
 test('admin can assign and detach roles for a user from index page', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $regularRole = Role::create(['name' => 'Support Rep', 'slug' => 'support-rep']);
     $targetUser = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     Livewire::actingAs($admin)
@@ -244,11 +244,11 @@ test('admin can assign and detach roles for a user from index page', function ()
 
 test('admin cannot delete self or super admin user', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $superAdmin = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     Livewire::actingAs($admin)
@@ -266,11 +266,11 @@ test('admin cannot delete self or super admin user', function () {
 
 test('admin can delete regular user', function () {
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
 
     $regularUser = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     Livewire::actingAs($admin)

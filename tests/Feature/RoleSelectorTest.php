@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\UserType;
+use App\Enums\UserRole;
 use App\Livewire\RoleSelector;
 use App\Models\Department;
 use App\Models\Role;
@@ -13,7 +13,7 @@ uses(RefreshDatabase::class);
 test('user with single role does not see role selector in admin sidebar', function () {
     $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
     $user = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     $user->assignRole($superAdminRole);
 
@@ -34,7 +34,7 @@ test('user with multiple roles sees role selector in admin sidebar', function ()
     $hrRole = Role::create(['name' => 'Human Resource Manager', 'slug' => 'human-resource-manager']);
 
     $user = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     $user->assignRole($superAdminRole);
     $user->assignRole($hrRole);
@@ -58,7 +58,7 @@ test('switching role in role selector updates session and reloads', function () 
     $hrRole = Role::create(['name' => 'Human Resource Manager', 'slug' => 'human-resource-manager']);
 
     $user = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     $user->assignRole($superAdminRole);
     $user->assignRole($hrRole);
@@ -89,7 +89,7 @@ test('sidebar shows only options for active role when switching between roles', 
     ]);
 
     $user = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     $user->assignRole($superAdminRole);
     $user->assignRole($hrRole);

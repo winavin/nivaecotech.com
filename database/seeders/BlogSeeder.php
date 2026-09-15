@@ -280,10 +280,10 @@ MSEDCL चा हा नवीन MYT आदेश सौर उद्योग�
         $responsiveGenerator = app(ResponsiveImageGenerator::class);
 
         foreach ($articles as $art) {
-            $seedImage = $art['seed_image'] ?? null;
+            $seedImage = $art['seed_image'];
             unset($art['seed_image']);
 
-            $slug = $art['slug'] ?? Str::slug($art['title']);
+            $slug = $art['slug'];
             unset($art['slug']);
 
             $blog = Blog::updateOrCreate(
@@ -291,20 +291,18 @@ MSEDCL चा हा नवीन MYT आदेश सौर उद्योग�
                 $art
             );
 
-            if ($seedImage) {
-                $seedImagePath = database_path('seeders/temp_images/'.$seedImage);
-                if (file_exists($seedImagePath)) {
-                    // Clear previous media to avoid duplicates upon re-seeding
-                    $blog->clearMediaCollection('cover');
+            $seedImagePath = database_path('seeders/temp_images/'.$seedImage);
+            if (file_exists($seedImagePath)) {
+                // Clear previous media to avoid duplicates upon re-seeding
+                $blog->clearMediaCollection('cover');
 
-                    $media = $blog->addMedia($seedImagePath)
-                        ->preservingOriginal()
-                        ->withResponsiveImages()
-                        ->toMediaCollection('cover');
+                $media = $blog->addMedia($seedImagePath)
+                    ->preservingOriginal()
+                    ->withResponsiveImages()
+                    ->toMediaCollection('cover');
 
-                    // Synchronously generate responsive image variants during seeding
-                    $responsiveGenerator->generateResponsiveImages($media);
-                }
+                // Synchronously generate responsive image variants during seeding
+                $responsiveGenerator->generateResponsiveImages($media);
             }
         }
 

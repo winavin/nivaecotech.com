@@ -48,6 +48,7 @@ use Spatie\Sluggable\SlugOptions;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read string $avatar_url
+ * @property-read Collection<int, Role> $roles
  */
 #[Fillable(['name', 'slug', 'email', 'mobile', 'password', 'type', 'status', 'can_login', 'current_team_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
@@ -60,6 +61,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
         hasRole as protected spatieHasRole;
         assignRole as protected spatieAssignRole;
         removeRole as protected spatieRemoveRole;
+        roles as protected spatieRoles;
     }
 
     /**
@@ -255,6 +257,16 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
         }
 
         return false;
+    }
+
+    /**
+     * Get all roles assigned to the user.
+     *
+     * @return BelongsToMany<Role, $this>
+     */
+    public function roles(): BelongsToMany
+    {
+        return $this->spatieRoles();
     }
 
     /**

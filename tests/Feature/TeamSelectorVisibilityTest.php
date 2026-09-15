@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\UserType;
+use App\Enums\UserRole;
 use App\Livewire\TeamSelector;
 use App\Models\Role;
 use App\Models\Team;
@@ -13,7 +13,7 @@ uses(RefreshDatabase::class);
 test('user belonging to no teams does not see team selector', function () {
     $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
     $user = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     $user->assignRole($superAdminRole);
 
@@ -32,7 +32,7 @@ test('user belonging to no teams does not see team selector', function () {
 test('user belonging to only one team does not see team selector', function () {
     $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
     $user = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     $user->assignRole($superAdminRole);
 
@@ -54,7 +54,7 @@ test('user belonging to only one team does not see team selector', function () {
 test('user belonging to multiple teams sees team selector in sidebar', function () {
     $superAdminRole = Role::create(['name' => 'Super Admin', 'slug' => 'super-admin']);
     $user = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     $user->assignRole($superAdminRole);
 

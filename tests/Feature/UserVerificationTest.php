@@ -1,7 +1,7 @@
 <?php
 
 use App\Enums\IndianState;
-use App\Enums\UserType;
+use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -101,21 +101,21 @@ test('user can upload pan, gst, and aadhar card images', function () {
 });
 
 test('super admin can access verifications page', function () {
-    $superAdmin = User::factory()->create(['type' => UserType::SuperAdmin]);
+    $superAdmin = User::factory()->create(['type' => UserRole::SuperAdmin]);
     $this->actingAs($superAdmin);
 
     $this->get(route('users.verifications'))->assertOk();
 });
 
 test('non super admin cannot access verifications page', function () {
-    $employee = User::factory()->create(['type' => UserType::Employee]);
+    $employee = User::factory()->create(['type' => UserRole::Employee]);
     $this->actingAs($employee);
 
     $this->get(route('users.verifications'))->assertStatus(403);
 });
 
 test('super admin can approve user verification details', function () {
-    $superAdmin = User::factory()->create(['type' => UserType::SuperAdmin]);
+    $superAdmin = User::factory()->create(['type' => UserRole::SuperAdmin]);
     $user = User::factory()->create();
     $user->getOrCreateDetail()->update(['verification_status' => VerificationStatus::ToBeVerified]);
 
@@ -133,7 +133,7 @@ test('super admin can approve user verification details', function () {
 });
 
 test('super admin can reject user verification details with note', function () {
-    $superAdmin = User::factory()->create(['type' => UserType::SuperAdmin]);
+    $superAdmin = User::factory()->create(['type' => UserRole::SuperAdmin]);
     $user = User::factory()->create();
     $user->getOrCreateDetail()->update(['verification_status' => VerificationStatus::ToBeVerified]);
 

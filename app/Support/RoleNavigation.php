@@ -23,9 +23,9 @@ class RoleNavigation
             return ! in_array($item, ['leads', 'client-businesses', 'emails'], true);
         }
 
-        $slug = $role?->slug ?? '';
-        $deptSlug = $role?->department?->slug ?? '';
-        $deptName = strtolower($role?->department?->name ?? '');
+        $slug = $role->slug ?? '';
+        $deptSlug = $role?->department->slug ?? '';
+        $deptName = strtolower($role?->department->name ?? '');
 
         $isHR = str_contains($slug, 'human-resource')
             || str_contains($slug, 'hr-')

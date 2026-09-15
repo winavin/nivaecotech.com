@@ -1,14 +1,14 @@
 <?php
 
-use App\Enums\UserType;
+use App\Enums\UserRole;
 use App\Models\User;
 
 test('user model has correct default type cast and helper methods', function () {
     $user = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
-    expect($user->type)->toBe(UserType::Employee);
+    expect($user->type)->toBe(UserRole::Employee);
     expect($user->isEmployee())->toBeTrue();
     expect($user->isSuperAdmin())->toBeFalse();
     expect($user->isAdmin())->toBeFalse();
@@ -16,12 +16,12 @@ test('user model has correct default type cast and helper methods', function () 
     expect($user->isVendor())->toBeFalse();
 
     $admin = User::factory()->create([
-        'type' => UserType::Admin,
+        'type' => UserRole::Admin,
     ]);
     expect($admin->isAdmin())->toBeTrue();
 
     $superAdmin = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
     expect($superAdmin->isSuperAdmin())->toBeTrue();
     expect($superAdmin->isAdmin())->toBeTrue();
@@ -35,7 +35,7 @@ test('public user registration route is disabled', function () {
 
 test('super admin can view user management and create a user with type', function () {
     $superAdmin = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     $this->actingAs($superAdmin)
@@ -45,7 +45,7 @@ test('super admin can view user management and create a user with type', functio
 
 test('employee user cannot access super admin user management route', function () {
     $employee = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     $this->actingAs($employee)
@@ -55,7 +55,7 @@ test('employee user cannot access super admin user management route', function (
 
 test('employee user can access client businesses and leads routes', function () {
     $employee = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     $this->actingAs($employee)
@@ -69,7 +69,7 @@ test('employee user can access client businesses and leads routes', function () 
 
 test('employee sidebar displays correct restricted navigation links', function () {
     $employee = User::factory()->create([
-        'type' => UserType::Employee,
+        'type' => UserRole::Employee,
     ]);
 
     $this->actingAs($employee)
@@ -84,7 +84,7 @@ test('employee sidebar displays correct restricted navigation links', function (
 
 test('super admin sidebar displays full navigation links', function () {
     $superAdmin = User::factory()->create([
-        'type' => UserType::SuperAdmin,
+        'type' => UserRole::SuperAdmin,
     ]);
 
     $this->actingAs($superAdmin)

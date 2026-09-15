@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\UserType;
+use App\Enums\UserRole;
 use App\Models\Department;
 use App\Models\Lead;
 use App\Models\Pipeline;
@@ -18,7 +18,7 @@ use Modules\Chat\Models\ChatRoom;
 uses(RefreshDatabase::class);
 
 test('auto creates team chat rooms and grants access to team members', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $team = Team::factory()->create(['name' => 'Solar Engineering Team']);
 
     $user->teams()->attach($team->id);
@@ -33,8 +33,8 @@ test('auto creates team chat rooms and grants access to team members', function 
 });
 
 test('project chat room is accessible by users in connected teams', function () {
-    $manager = User::factory()->create(['type' => UserType::Employee]);
-    $employee = User::factory()->create(['type' => UserType::Employee]);
+    $manager = User::factory()->create(['type' => UserRole::Employee]);
+    $employee = User::factory()->create(['type' => UserRole::Employee]);
 
     $team = Team::factory()->create(['name' => 'Installation Team']);
     $employee->teams()->attach($team->id);
@@ -55,8 +55,8 @@ test('project chat room is accessible by users in connected teams', function () 
 });
 
 test('direct P2P chat can be created between two users', function () {
-    $userA = User::factory()->create(['type' => UserType::Employee]);
-    $userB = User::factory()->create(['type' => UserType::Employee]);
+    $userA = User::factory()->create(['type' => UserRole::Employee]);
+    $userB = User::factory()->create(['type' => UserRole::Employee]);
 
     $room = ChatRoom::firstOrCreateDirect($userA->id, $userB->id);
 
@@ -66,7 +66,7 @@ test('direct P2P chat can be created between two users', function () {
 });
 
 test('authenticated user can view chat page', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
 
     $this->actingAs($user)
         ->get(route('chat.index'))
@@ -76,7 +76,7 @@ test('authenticated user can view chat page', function () {
 test('user can send chat message with file attachments via Livewire', function () {
     Storage::fake('public');
 
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $room = ChatRoom::create(['name' => 'General Support', 'type' => 'custom']);
     $room->members()->attach($user->id);
 
@@ -102,9 +102,9 @@ test('user can send chat message with file attachments via Livewire', function (
 });
 
 test('user can create a custom group chat with members', function () {
-    $creator = User::factory()->create(['type' => UserType::Employee]);
-    $member1 = User::factory()->create(['type' => UserType::Employee]);
-    $member2 = User::factory()->create(['type' => UserType::Employee]);
+    $creator = User::factory()->create(['type' => UserRole::Employee]);
+    $member1 = User::factory()->create(['type' => UserRole::Employee]);
+    $member2 = User::factory()->create(['type' => UserRole::Employee]);
 
     Livewire::actingAs($creator)
         ->test('pages::employee.chat.index')
@@ -120,7 +120,7 @@ test('user can create a custom group chat with members', function () {
 });
 
 test('authenticated user can view chat room directly via path route /chat/rooms/{room}', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $room = ChatRoom::create(['name' => 'Tech Support', 'type' => 'custom']);
     $room->members()->attach($user->id);
 
@@ -130,7 +130,7 @@ test('authenticated user can view chat room directly via path route /chat/rooms/
 });
 
 test('legacy query string url /chat?room={room} redirects to /chat/rooms/{room}', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $room = ChatRoom::create(['name' => 'Dev Ops', 'type' => 'custom']);
     $room->members()->attach($user->id);
 
@@ -140,8 +140,8 @@ test('legacy query string url /chat?room={room} redirects to /chat/rooms/{room}'
 });
 
 test('user can search for other users in chat search box and start a direct chat', function () {
-    $userA = User::factory()->create(['name' => 'Alice Smith', 'type' => UserType::Employee]);
-    $userB = User::factory()->create(['name' => 'Bob Johnson', 'type' => UserType::Employee]);
+    $userA = User::factory()->create(['name' => 'Alice Smith', 'type' => UserRole::Employee]);
+    $userB = User::factory()->create(['name' => 'Bob Johnson', 'type' => UserRole::Employee]);
 
     Livewire::actingAs($userA)
         ->test('pages::employee.chat.index')
@@ -159,7 +159,7 @@ test('user can search for other users in chat search box and start a direct chat
 });
 
 test('auto creates lead chat room per team when a lead is created and grants access to team members', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $team = Team::factory()->create(['name' => 'Sales Team']);
     $user->teams()->attach($team->id);
 
@@ -182,7 +182,7 @@ test('auto creates lead chat room per team when a lead is created and grants acc
 });
 
 test('livewire chat displays lead chat rooms for accessible user when messages exist', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $team = Team::factory()->create(['name' => 'Tech Support Team']);
     $user->teams()->attach($team->id);
 
@@ -212,7 +212,7 @@ test('livewire chat displays lead chat rooms for accessible user when messages e
 test('auto creates department chat room and grants access to team members in that department', function () {
     $dept = Department::create(['name' => 'Research & Development', 'slug' => 'r-and-d']);
     $team = Team::factory()->create(['name' => 'R&D Innovation Team', 'department_id' => $dept->id]);
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $user->teams()->attach($team->id);
 
     $room = ChatRoom::firstOrCreateForDepartment($dept);
@@ -234,7 +234,7 @@ test('auto creates department chat room and grants access to team members in tha
 });
 
 test('empty chat rooms without messages are hidden from recent and grouped lists', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $team = Team::factory()->create(['name' => 'Silent Empty Team']);
     $user->teams()->attach($team->id);
 
@@ -259,7 +259,7 @@ test('empty chat rooms without messages are hidden from recent and grouped lists
 test('dynamic access control: user joining or leaving team dynamically gains or loses access to team, department, project, and lead chat rooms', function () {
     $dept = Department::create(['name' => 'Field Operations', 'slug' => 'field-ops']);
     $team = Team::factory()->create(['name' => 'Solar Installers', 'department_id' => $dept->id]);
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
 
     $project = Project::factory()->create(['name' => 'Mega Park Project']);
     $project->teams()->attach($team->id);
@@ -297,7 +297,7 @@ test('dynamic access control: user joining or leaving team dynamically gains or 
 });
 
 test('ChatRoom::resolveForEntity resolves entity chat room and caches room id', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $project = Project::factory()->create(['name' => 'Solar Substation Beta', 'project_manager_id' => $user->id]);
 
     $this->actingAs($user);
@@ -314,7 +314,7 @@ test('ChatRoom::resolveForEntity resolves entity chat room and caches room id', 
 });
 
 test('authenticated user can view chat via entity route /chat/projects/{id}', function () {
-    $user = User::factory()->create(['type' => UserType::Employee]);
+    $user = User::factory()->create(['type' => UserRole::Employee]);
     $project = Project::factory()->create(['name' => 'Grid Tie Inverter Project', 'project_manager_id' => $user->id]);
 
     $room = ChatRoom::firstOrCreateForProject($project);
