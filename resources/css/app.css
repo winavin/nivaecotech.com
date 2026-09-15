@@ -2602,6 +2602,102 @@ body.menu-locked {
   }
 }
 
+/* Guest Pagination Controls */
+.guest-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.guest-pagination-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line-light);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.guest-pagination-btn:hover:not(:disabled):not(.active) {
+  border-color: var(--amber);
+  color: var(--copper);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(238, 117, 50, 0.18);
+}
+
+.guest-pagination-btn.active {
+  background: var(--brand-gradient);
+  color: var(--ink);
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(238, 117, 50, 0.35);
+  cursor: default;
+}
+
+.guest-pagination-nav {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-light);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--deep);
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.guest-pagination-nav:hover:not(:disabled) {
+  border-color: var(--amber);
+  color: var(--copper);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(238, 117, 50, 0.18);
+}
+
+.guest-pagination-nav:disabled,
+.guest-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line-light);
+  background: rgba(10, 22, 20, 0.04);
+}
+
+.guest-pagination-dots {
+  width: 28px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  opacity: 0.5;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
 /* CTA Banner */
 .cta-banner {
   background: linear-gradient(135deg, var(--deep), var(--deep-2));

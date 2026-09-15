@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -18,7 +18,7 @@ new #[Layout('layouts.guest')] #[Title('Project Consulting - Niva Ecotech')] cla
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Regulatory Advisory Â· Feasibility Â· DISCOM Liaison</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Regulatory Advisory · Feasibility · DISCOM Liaison</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Solar Project <em>Consulting</em>
         </h1>
@@ -57,7 +57,7 @@ new #[Layout('layouts.guest')] #[Title('Project Consulting - Niva Ecotech')] cla
                     <!-- Quote Box -->
                     <div style="background: var(--white); border-left: 4px solid var(--amber); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 12px 0; box-shadow: 0 4px 14px -4px rgba(10,22,20,0.06); border-top: 1px solid var(--line-light); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);">
                         <p style="margin: 0; font-style: italic; color: var(--deep); font-weight: 500;">
-                            â€œThe true purpose of expert consulting is eliminating operational uncertainty and protecting your capital yield before a single pillar is mounted.â€
+                            “The true purpose of expert consulting is eliminating operational uncertainty and protecting your capital yield before a single pillar is mounted.”
                         </p>
                     </div>
 
@@ -89,9 +89,9 @@ new #[Layout('layouts.guest')] #[Title('Project Consulting - Niva Ecotech')] cla
                         Providing actionable technical insights and risk governance for commercial solar investments across Western India.
                     </p>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-family: var(--font-mono); color: var(--amber-soft);">
-                        <span>âœ“ PVSyst Energy Yield Simulation</span>
-                        <span>âœ“ Grid Interconnection Studies</span>
-                        <span>âœ“ Detailed Project Reports (DPR)</span>
+                        <span>✓ PVSyst Energy Yield Simulation</span>
+                        <span>✓ Grid Interconnection Studies</span>
+                        <span>✓ Detailed Project Reports (DPR)</span>
                     </div>
                 </div>
 

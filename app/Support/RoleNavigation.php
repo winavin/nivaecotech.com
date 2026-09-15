@@ -80,6 +80,7 @@ class RoleNavigation
             'departments' => $isHR || $isManagement,
             'roles' => $isHR,
             'tree-view' => $isHR || $isManagement,
+            'testimonials' => $isSales || $isManagement || $user->isAdmin(),
             default => false,
         };
     }

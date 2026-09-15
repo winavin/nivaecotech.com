@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use App\Models\Blog;
 use Livewire\Attributes\Layout;
@@ -804,98 +804,46 @@ $testimonialsRow2 = [
       <h2>High-performance solar parks &amp; installations.</h2>
       <p>A glimpse of our landmark commissioned utility-scale and open access solar parks across Maharashtra and India.</p>
     </div>
+    @php
+      $featuredProjects = \App\Models\Project::featured()->published()->ordered()->take(4)->get();
+      if ($featuredProjects->count() < 4) {
+          $needed = 4 - $featuredProjects->count();
+          $more = \App\Models\Project::published()
+              ->whereNotIn('id', $featuredProjects->pluck('id'))
+              ->ordered()
+              ->take($needed)
+              ->get();
+          $featuredProjects = $featuredProjects->concat($more);
+      }
+    @endphp
     <div class="portfolio-grid">
-      <!-- Project 1 -->
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/portfolio/rooftop-menon-pistons.jpg') }}" alt="Menon Pistons Rooftop Solar" loading="eager" decoding="async">
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-title-row">
-            <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/menon-pistons.jpg') }}" alt="Menon Pistons Logo" loading="eager" decoding="async">
+      @foreach($featuredProjects as $project)
+        <div class="portfolio-card reveal">
+          <div class="portfolio-image-wrap">
+            @if($project->getFirstMedia('images'))
+              {{ $project->getFirstMedia('images')->img()->attributes(['alt' => $project->name, 'loading' => 'eager', 'decoding' => 'async']) }}
+            @else
+              <img src="{{ $project->featured_image_url }}" alt="{{ $project->name }}" loading="eager" decoding="async">
+            @endif
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-title-row">
+              <div class="portfolio-client-logo">
+                <img src="{{ $project->logo_url ?? asset('images/Logo.svg') }}" alt="{{ $project->name }} Logo" loading="eager" decoding="async">
+              </div>
+              <h4>{{ $project->name }}</h4>
             </div>
-            <h4>MENON PISTONS</h4>
-          </div>
-          <div class="portfolio-location">
-            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Shiroli MIDC
-          </div>
-          <div class="portfolio-meta">
-            <span class="label">Capacity</span>
-            <span class="val">4.00 <small>MWh</small></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 2 -->
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/portfolio/rooftop-sanstar.jpg') }}" alt="Sanstar Rooftop Solar" loading="eager" decoding="async">
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-title-row">
-            <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/sanstar.jpg') }}" alt="Sanstar Logo" loading="eager" decoding="async">
+            <div class="portfolio-location">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              {{ $project->location }}
             </div>
-            <h4>SANSTAR</h4>
-          </div>
-          <div class="portfolio-location">
-            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Shirpur
-          </div>
-          <div class="portfolio-meta">
-            <span class="label">Capacity</span>
-            <span class="val">3.50 <small>MWh</small></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/portfolio/rooftop-menon-pistons-rings.jpg') }}" alt="Menon Pistons & Rings Rooftop Solar" loading="eager" decoding="async">
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-title-row">
-            <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/menon-pistons-and-rings.jpg') }}" alt="Menon Pistons and Rings Logo" loading="eager" decoding="async">
+            <div class="portfolio-meta">
+              <span class="label">Capacity</span>
+              <span class="val">{{ $project->formatted_capacity }}</span>
             </div>
-            <h4>MENON PISTONS &amp; RINGS</h4>
-          </div>
-          <div class="portfolio-location">
-            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Toap Sambhapur
-          </div>
-          <div class="portfolio-meta">
-            <span class="label">Capacity</span>
-            <span class="val">3.00 <small>MWh</small></span>
           </div>
         </div>
-      </div>
-
-      <!-- Project 4 -->
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/hero/3_Solarpark.jpg') }}" alt="Castco Solar Park" loading="eager" decoding="async">
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-title-row">
-            <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/castco.jpg') }}" alt="Castco Logo" loading="eager" decoding="async">
-            </div>
-            <h4>CASTCO</h4>
-          </div>
-          <div class="portfolio-location">
-            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Toap Sambhapur
-          </div>
-          <div class="portfolio-meta">
-            <span class="label">Capacity</span>
-            <span class="val">2.80 <small>MWh</small></span>
-          </div>
-        </div>
-      </div>
+      @endforeach
     </div>
 
     <!-- Portfolio Navigation CTAs -->

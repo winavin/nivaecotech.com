@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use App\Models\Blog;
 use Livewire\Attributes\Layout;
@@ -149,7 +149,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Insights & Clean Energy Intelligen
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
         <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">
-            Solar Intelligence Â· Engineering Insights Â· Policy Updates
+            Solar Intelligence · Engineering Insights · Policy Updates
         </p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Clean Energy <em>Insights &amp; Articles.</em>
@@ -181,7 +181,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Insights & Clean Energy Intelligen
                             fetchpriority="high"
                         >
                         <div style="position: absolute; top: 18px; left: 18px; background: var(--brand-gradient); color: var(--ink); padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-                            ðŸŒŸ Spotlight Feature
+                            🌟 Spotlight Feature
                         </div>
                     </div>
 
@@ -192,7 +192,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Insights & Clean Energy Intelligen
                                 {{ $featuredBlog->category }}
                             </span>
                             <span style="color: rgba(247,245,238,0.6); font-size: 12px; font-family: var(--font-mono);">
-                                {{ $featuredBlog->reading_time }} min read â€¢ {{ $featuredBlog->published_at?->format('M d, Y') }}
+                                {{ $featuredBlog->reading_time }} min read • {{ $featuredBlog->published_at?->format('M d, Y') }}
                             </span>
                         </div>
 
@@ -380,7 +380,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Insights & Clean Energy Intelligen
 
         <!-- Pagination -->
         <div style="margin-top: 40px;">
-            {{ $blogs->links() }}
+            {{ $blogs->links('components.guest.pagination') }}
         </div>
 
         <!-- Newsletter CTA Banner -->

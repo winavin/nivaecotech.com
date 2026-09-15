@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -18,7 +18,7 @@ new #[Layout('layouts.guest')] #[Title('Operations & Maintenance - Niva Ecotech'
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Asset Management Â· 24/7 Monitoring Â· Peak PR</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Asset Management · 24/7 Monitoring · Peak PR</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Operations &amp; <em>Maintenance</em>
         </h1>
@@ -56,7 +56,7 @@ new #[Layout('layouts.guest')] #[Title('Operations & Maintenance - Niva Ecotech'
                     <!-- Quote Box -->
                     <div style="background: var(--white); border-left: 4px solid var(--amber); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 12px 0; box-shadow: 0 4px 14px -4px rgba(10,22,20,0.06); border-top: 1px solid var(--line-light); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);">
                         <p style="margin: 0; font-style: italic; color: var(--deep); font-weight: 500;">
-                            â€œProactive O&amp;M is the difference between an underperforming asset and an investment that consistently outpaces its financial yield forecasts.â€
+                            “Proactive O&amp;M is the difference between an underperforming asset and an investment that consistently outpaces its financial yield forecasts.”
                         </p>
                     </div>
 
@@ -87,9 +87,9 @@ new #[Layout('layouts.guest')] #[Title('Operations & Maintenance - Niva Ecotech'
                         Guaranteed service-level agreements (SLAs) with immediate emergency breakdown dispatch and preventive health monitoring.
                     </p>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-family: var(--font-mono); color: var(--amber-soft);">
-                        <span>âœ“ Automated Module Wash Cycles</span>
-                        <span>âœ“ String-Level Inverter SCADA</span>
-                        <span>âœ“ Annual HT / LT CEIG Testing</span>
+                        <span>✓ Automated Module Wash Cycles</span>
+                        <span>✓ String-Level Inverter SCADA</span>
+                        <span>✓ Annual HT / LT CEIG Testing</span>
                     </div>
                 </div>
 

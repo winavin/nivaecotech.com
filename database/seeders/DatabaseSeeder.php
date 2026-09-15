@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             ProjectUserPositionSeeder::class,
             BlogSeeder::class,
+            TestimonialSeeder::class,
+            PortfolioProjectSeeder::class,
         ]);
     }
 }

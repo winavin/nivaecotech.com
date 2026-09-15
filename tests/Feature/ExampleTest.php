@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Testimonial;
+use Database\Seeders\TestimonialSeeder;
+
 test('returns a successful response and contains login link in guest footer', function () {
     $response = $this->get(route('home'));
 
@@ -25,6 +28,10 @@ test('welcome page renders infinite scrolling client logos section below hero', 
 });
 
 test('welcome page renders verified client testimonials and excludes removed reviews', function () {
+    if (Testimonial::count() === 0) {
+        $this->seed(TestimonialSeeder::class);
+    }
+
     $response = $this->get(route('home'));
 
     $response->assertOk()

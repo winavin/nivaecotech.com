@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -18,7 +18,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] 
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Utility Scale Â· Open Access Â· High PR</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Utility Scale · Open Access · High PR</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Solar Parks <em>Portfolio</em>
         </h1>
@@ -29,184 +29,38 @@ new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] 
 </section>
 
 @php
-$solarParkImages = [
-    'portfolio/solar-park-1.jpg',
-    'portfolio/solar-park-2.jpg',
-    'portfolio/solar-park-3.jpg',
-    'about-solar-farm.jpg',
-    'solar_park_portfolio_banner.png',
-    'hero/3_Solarpark.jpg',
-    'hero/4_SolarPark-banner.jpg',
-    'solar_park_banner.png',
-];
-
-$solarParks = [
-    [
-        'title' => 'ARMEE',
-        'location' => 'Dhule, Maharashtra',
-        'capacity' => '4.00',
-        'unit' => 'MWh',
-        'logo' => 'armee.png',
-        'image' => 'portfolio/solar-park-1.jpg',
-        'type' => 'Open Access',
-    ],
-    [
-        'title' => 'VIKRAN',
-        'location' => 'Solapur, Maharashtra',
-        'capacity' => '10.00',
-        'unit' => 'MWh',
-        'logo' => 'vikran.png',
-        'image' => 'portfolio/solar-park-2.jpg',
-        'type' => 'Open Access',
-    ],
-    [
-        'title' => 'JMR',
-        'location' => 'Kolhapur, Maharashtra',
-        'capacity' => '2.50',
-        'unit' => 'MWh',
-        'logo' => 'jmr.png',
-        'image' => 'portfolio/solar-park-3.jpg',
-        'type' => 'Open Access',
-    ],
-    [
-        'title' => 'MUNGI',
-        'location' => 'Chakan MIDC, Pune',
-        'capacity' => '5.00',
-        'unit' => 'MWh',
-        'logo' => 'mungi.png',
-        'image' => 'hero/3_Solarpark.jpg',
-        'type' => 'Open Access',
-    ],
-    [
-        'title' => 'EPIC',
-        'location' => 'Satara, Maharashtra',
-        'capacity' => '3.00',
-        'unit' => 'MWh',
-        'logo' => 'epic.png',
-        'image' => 'hero/4_SolarPark-banner.jpg',
-        'type' => 'Open Access',
-    ],
-    [
-        'title' => 'TRENT',
-        'location' => 'Pune / Mumbai, Maharashtra',
-        'capacity' => '6.50',
-        'unit' => 'MWh',
-        'logo' => 'trent.png',
-        'image' => 'solar_park_portfolio_banner.png',
-        'type' => 'Open Access',
-    ],
-    [
-        'title' => 'MENON PISTONS',
-        'location' => 'Shiroli MIDC, Kolhapur',
-        'capacity' => '4.00',
-        'unit' => 'MWh',
-        'logo' => 'menon-pistons.jpg',
-        'image' => 'portfolio/solar-park-1.jpg',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'SANSTAR',
-        'location' => 'Shirpur, Dhule',
-        'capacity' => '3.50',
-        'unit' => 'MWh',
-        'logo' => 'sanstar.jpg',
-        'image' => 'portfolio/solar-park-2.jpg',
-        'type' => 'Open Access',
-    ],
-    [
-        'title' => 'MENON PISTONS & RINGS',
-        'location' => 'Toap Sambhapur',
-        'capacity' => '3.00',
-        'unit' => 'MWh',
-        'logo' => 'menon-pistons-and-rings.jpg',
-        'image' => 'portfolio/solar-park-3.jpg',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'CASTCO',
-        'location' => 'Toap Sambhapur',
-        'capacity' => '2.80',
-        'unit' => 'MWh',
-        'logo' => 'castco.jpg',
-        'image' => 'hero/3_Solarpark.jpg',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'KASTURI FOUNDRY',
-        'location' => 'Kagal MIDC',
-        'capacity' => '2.80',
-        'unit' => 'MWh',
-        'logo' => 'kasturi-foundry.jpg',
-        'image' => 'solar_park_portfolio_banner.png',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'WESTERN COAL INDIA',
-        'location' => 'Chhindwara, MP',
-        'capacity' => '21.00',
-        'unit' => 'MWh',
-        'logo' => 'western-coal-india.jpg',
-        'image' => 'portfolio/solar-park-1.jpg',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'PRECISION CAMSHAFT',
-        'location' => 'Solapur MIDC',
-        'capacity' => '15.00',
-        'unit' => 'MWh',
-        'logo' => 'precision-camshaft-limited.jpg',
-        'image' => 'portfolio/solar-park-2.jpg',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'MAYURA STEELS',
-        'location' => 'Shiroli MIDC, Kolhapur',
-        'capacity' => '1.50',
-        'unit' => 'MWh',
-        'logo' => 'mayura-steels-private-limited.jpg',
-        'image' => 'portfolio/solar-park-3.jpg',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'KIE ENGINEERING',
-        'location' => 'Solapur',
-        'capacity' => '1.50',
-        'unit' => 'MWh',
-        'logo' => 'kie-engineering.jpg',
-        'image' => 'hero/4_SolarPark-banner.jpg',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'SEINUMERO NIRMAN',
-        'location' => 'Khed Shivapur, Pune',
-        'capacity' => '5.00',
-        'unit' => 'MWh',
-        'logo' => 'seinumero-nirman-private-limited.jpg',
-        'image' => 'solar_park_banner.png',
-        'type' => 'Utility Scale',
-    ],
-    [
-        'title' => 'FINOLEX PLASSON',
-        'location' => 'Urse, Pune',
-        'capacity' => '4.50',
-        'unit' => 'MWh',
-        'logo' => 'finolex-plasson.jpg',
-        'image' => 'about-solar-farm.jpg',
-        'type' => 'Open Access',
-    ],
-];
+$dbParks = \App\Models\Project::solarParks()->published()->ordered()->get();
+$solarParks = $dbParks->map(function ($p) {
+    return [
+        'id' => $p->id,
+        'title' => $p->name,
+        'location' => $p->location,
+        'capacity' => $p->capacity_display ? explode(' ', $p->capacity_display)[0] : number_format($p->capacity_kwp / 1000, 2),
+        'unit' => $p->unit ?? 'MWh',
+        'logo_url' => $p->logo_url,
+        'image_url' => $p->featured_image_url,
+        'type' => $p->execution_type ?? 'Utility Scale',
+        'media' => $p->getFirstMedia('images'),
+    ];
+})->toArray();
 
 $solarParkPreloadImages = [];
 foreach ($solarParks as $project) {
-    $solarParkPreloadImages[] = asset('images/' . $project['image']);
-    $solarParkPreloadImages[] = asset('images/clients/' . $project['logo']);
+    $solarParkPreloadImages[] = $project['image_url'];
+    if (!empty($project['logo_url'])) {
+        $solarParkPreloadImages[] = $project['logo_url'];
+    }
 }
-$solarParkPreloadImages = array_values(array_unique($solarParkPreloadImages));
+$solarParkPreloadImages = array_values(array_unique(array_filter($solarParkPreloadImages)));
 @endphp
 
 @push('preload')
-    <link rel="preload" as="image" href="{{ asset('images/' . $solarParks[0]['image']) }}" fetchpriority="high">
-    <link rel="preload" as="image" href="{{ asset('images/clients/' . $solarParks[0]['logo']) }}">
+    @if(!empty($solarParks))
+        <link rel="preload" as="image" href="{{ $solarParks[0]['image_url'] }}" fetchpriority="high">
+        @if(!empty($solarParks[0]['logo_url']))
+            <link rel="preload" as="image" href="{{ $solarParks[0]['logo_url'] }}">
+        @endif
+    @endif
     <script>
         (function() {
             var parkImages = @json($solarParkPreloadImages);
@@ -255,7 +109,11 @@ $solarParkPreloadImages = array_values(array_unique($solarParkPreloadImages));
             @foreach($solarParks as $project)
                 <div class="portfolio-card reveal" x-show="activeFilter === 'all' || activeFilter === '{{ $project['type'] }}'" x-transition>
                     <div class="portfolio-image-wrap">
-                        <img src="{{ asset('images/' . $project['image']) }}" alt="{{ $project['title'] }}" loading="eager" decoding="async" onerror="this.src='{{ asset('images/about-solar-farm.jpg') }}'">
+                        @if(!empty($project['media']))
+                            {{ $project['media']->img()->attributes(['alt' => $project['title'], 'loading' => 'eager', 'decoding' => 'async']) }}
+                        @else
+                            <img src="{{ $project['image_url'] }}" alt="{{ $project['title'] }}" loading="eager" decoding="async" onerror="this.src='{{ asset('images/about-solar-farm.jpg') }}'">
+                        @endif
                         <span style="position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: rgba(10, 22, 20, 0.85); backdrop-filter: blur(6px); color: {{ ($project['type'] ?? '') === 'Open Access' ? 'var(--amber-soft)' : '#86efac' }}; border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.04em;">
                             {{ $project['type'] ?? 'Utility Scale' }}
                         </span>
@@ -263,7 +121,7 @@ $solarParkPreloadImages = array_values(array_unique($solarParkPreloadImages));
                     <div class="portfolio-body">
                         <div class="portfolio-title-row">
                             <div class="portfolio-client-logo">
-                                <img src="{{ asset('images/clients/' . $project['logo']) }}" alt="{{ $project['title'] }} Logo" onerror="this.src='{{ asset('images/Logo.svg') }}'" loading="eager" decoding="async">
+                                <img src="{{ $project['logo_url'] ?? asset('images/Logo.svg') }}" alt="{{ $project['title'] }} Logo" onerror="this.src='{{ asset('images/Logo.svg') }}'" loading="eager" decoding="async">
                             </div>
                             <h4>{{ $project['title'] }}</h4>
                         </div>

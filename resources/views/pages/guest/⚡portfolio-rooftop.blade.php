@@ -18,7 +18,7 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar Portfolio - Niva Ecotech')
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Distributed Solar Â· C&amp;I Â· 300+ MW</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Distributed Solar · C&amp;I · 300+ MW</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Rooftop Solar <em>Installations</em>
         </h1>
@@ -29,83 +29,26 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar Portfolio - Niva Ecotech')
 </section>
 
 @php
-$rooftopImages = [
-    'portfolio/rooftop-solar-1.jpg',
-    'portfolio/rooftop-solar-2.jpg',
-    'portfolio/rooftop-menon-pistons.jpg',
-    'portfolio/rooftop-sanstar.jpg',
-    'portfolio/rooftop-menon-pistons-rings.jpg',
-    'hero/4_SolarPark-banner.jpg',
-    'hero/5_Rooftop.jpg',
-    'rooftop_solar_banner.png',
-];
-
-$rooftopRawProjects = [
-    ['name' => 'MAKS', 'location' => 'PUNE, MAHARASHTRA', 'capacity' => '350 kWh', 'logo' => 'maks.png'],
-    ['name' => 'SHRI POWER- SP COLLEGE', 'location' => 'PUNE, MAHARASHTRA', 'capacity' => '120 kWh', 'logo' => 'shri-power-sp-college.png'],
-    ['name' => 'SEINUMERO NIRMAN PRIVATE LIMITED', 'location' => 'KHED SHIVAPUR, PUNE', 'capacity' => '0.91 MWh', 'logo' => 'seinumero-nirman-private-limited.jpg'],
-    ['name' => 'MAHALAXMI METALS', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '0.80 MWh', 'logo' => 'default.jpg'],
-    ['name' => 'PADMAVATI ENGINEERING', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '72 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'HEMDEEP ENTERPRISES', 'location' => 'MIRAJ MIDC', 'capacity' => '70 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'RONAK TEXTILES', 'location' => 'HATKANANGALE, KOLHAPUR', 'capacity' => '70 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'PRADIP YADAV', 'location' => 'KARAD', 'capacity' => '7 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'SUPER AUTO INDIA LIMITED', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '0.60 MWh', 'logo' => 'default.jpg'],
-    ['name' => 'ASHAPURA METALLICS', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '60 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'HOTEL MAHENDRA', 'location' => 'GOTE, KARAD', 'capacity' => '60 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'LITENS AUTOMOTIVE', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '60 kWh', 'logo' => 'litens-automotive.jpg'],
-    ['name' => 'SHRI GANESH ENGINEERING WORKS', 'location' => 'CHAKAN MIDC', 'capacity' => '0.55 MWh', 'logo' => 'default.jpg'],
-    ['name' => 'MENON PISTONS', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '0.54 MWh', 'logo' => 'menon-pistons.jpg'],
-    ['name' => 'FINOLEX PLASSON', 'location' => 'URSE, PUNE', 'capacity' => '0.53 MWh', 'logo' => 'finolex-plasson.jpg'],
-    ['name' => 'NEW SOLID PRINTERS', 'location' => 'MIRAJ MIDC', 'capacity' => '50 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'DR SATISH SHINDE', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'FATTESINGH JADHAV', 'location' => 'SAIDAPUR', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'GRAMPANCHAYAT SAIDAPUR', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'JAYANT PATIL', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'PD GURAV', 'location' => 'BANWADI, KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'RAJENDRA SHINDE', 'location' => 'KESE', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'SATISH PATIL', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'SAURABH PATIL', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'SUBHASHRAO PATIL', 'location' => 'KARAD', 'capacity' => '5 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'KW POLYPACK', 'location' => 'SHIRUR MIDC', 'capacity' => '410 kWh', 'logo' => 'kw-polypack.jpg'],
-    ['name' => 'SAPRE AUTO ANCILARY', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '360 kWh', 'logo' => 'sapre-auto-ancilary.jpg'],
-    ['name' => 'ADM JOINFLEX PRIVATE LIMITED', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '340 kWh', 'logo' => 'adm-joinflex-private-limited.jpg'],
-    ['name' => 'KUTWAL FOODS', 'location' => 'SHIRUR, PUNE', 'capacity' => '310 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'APAL GAON', 'location' => 'BELDARE', 'capacity' => '30 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'DR DHANAJAY THORAT', 'location' => 'KARVE', 'capacity' => '3 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'DEEKSHA EXPORTS', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '270 kWh', 'logo' => 'deeksha-exports.jpg'],
-    ['name' => 'DALVI GROUP', 'location' => 'KARAD', 'capacity' => '240 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'KASTURI FOUNDRY', 'location' => 'KAGAL MIDC, KOLHAPUR', 'capacity' => '2.00 MWh', 'logo' => 'kasturi-foundry.jpg'],
-    ['name' => 'MENON PISTONS AND RINGS', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '2.00 MWh', 'logo' => 'menon-pistons-and-rings.jpg'],
-    ['name' => 'SAMUDRA ELECTRONICS PRIVATE LIMITED', 'location' => 'BARAMATI MIDC', 'capacity' => '200 kWh', 'logo' => 'samudra-electronics-private-limited.jpg'],
-    ['name' => 'UNITY BUILDERS', 'location' => 'SURLI', 'capacity' => '200 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'HOTEL ALANKAR', 'location' => 'KARAD', 'capacity' => '20 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'SAU. VENUTAI CHAVAN SMARAK TRUST', 'location' => 'KARAD', 'capacity' => '20 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'SUMIT PACKAGING', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '170 kWh', 'logo' => 'sumit-packaging.jpg'],
-    ['name' => 'RAVICAM MANUFACTURING', 'location' => 'SHIROLI MIDC, KOLHAPUR', 'capacity' => '151 kWh', 'logo' => 'ravicam-manufacturing.jpg'],
-    ['name' => 'BAJAJ CASTINGS', 'location' => 'CHAKAN MIDC, PUNE', 'capacity' => '150 kWh', 'logo' => 'bajaj-castings.jpg'],
-    ['name' => 'HOTEL SSK SOLITAIRE', 'location' => 'NASHIK', 'capacity' => '150 kWh', 'logo' => 'hotel-ssk-solitaire.jpg'],
-    ['name' => 'SIDDHIVINAYAK HOSPITAL', 'location' => 'NASHIK', 'capacity' => '150 kWh', 'logo' => 'siddhivinayak-hospital.jpg'],
-    ['name' => 'JAGADEESH CASTINGS', 'location' => 'MIRAJ MIDC', 'capacity' => '120 kWh', 'logo' => 'jagadeesh-castings.jpg'],
-    ['name' => 'RAVIKIRAN PAPER', 'location' => 'CHANDGAD, KOLHAPUR', 'capacity' => '1.06 MWh', 'logo' => 'ravikiran-paper.jpg'],
-    ['name' => 'MICROHONE INDUSTRIES', 'location' => 'KUPWAD, SANGLI', 'capacity' => '100 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'TILAK HIGHSCHOOL', 'location' => 'KARAD', 'capacity' => '10 kWh', 'logo' => 'default.jpg'],
-    ['name' => 'TRIMURTI PETROLEUM', 'location' => 'VATHAR', 'capacity' => '10 kWh', 'logo' => 'default.jpg'],
-];
-
-$rooftopProjects = array_map(function ($project, $index) use ($rooftopImages) {
+$dbRooftops = \App\Models\Project::rooftop()->published()->ordered()->get();
+$rooftopProjects = $dbRooftops->map(function ($p) {
     return [
-        'name' => $project['name'],
-        'location' => $project['location'],
-        'capacity' => $project['capacity'],
-        'logo' => asset('images/clients/' . $project['logo']),
-        'image' => asset('images/' . $rooftopImages[$index % count($rooftopImages)]),
+        'id' => $p->id,
+        'name' => $p->name,
+        'location' => $p->location,
+        'capacity' => $p->capacity_display ?: ($p->capacity_kwp . ' ' . $p->unit),
+        'logo' => $p->logo_url ?? asset('images/Logo.svg'),
+        'image' => $p->featured_image_url,
     ];
-}, $rooftopRawProjects, array_keys($rooftopRawProjects));
+})->toArray();
 
 $rooftopPreloadImages = [];
 foreach ($rooftopProjects as $project) {
-    $rooftopPreloadImages[] = $project['image'];
-    $rooftopPreloadImages[] = $project['logo'];
+    if (!empty($project['image'])) {
+        $rooftopPreloadImages[] = $project['image'];
+    }
+    if (!empty($project['logo'])) {
+        $rooftopPreloadImages[] = $project['logo'];
+    }
 }
 $rooftopPreloadImages = array_values(array_unique($rooftopPreloadImages));
 @endphp
@@ -164,26 +107,34 @@ $rooftopPreloadImages = array_values(array_unique($rooftopPreloadImages));
         </div>
 
         <!-- Pagination Controls -->
-        <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 48px;" x-show="totalPages > 1">
-            <button class="btn btn-ghost" style="padding: 8px 14px; border-radius: 8px; border-color: var(--line-light); color: var(--deep);" :disabled="currentPage === 1"
+        <nav class="guest-pagination" aria-label="Portfolio Pagination" x-show="totalPages > 1">
+            <button type="button" class="guest-pagination-nav" :disabled="currentPage === 1"
                 @click="currentPage--; document.getElementById('projects-header').scrollIntoView({ behavior: 'smooth', block: 'start' })">
-                &larr; Prev
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Prev</span>
             </button>
 
             <template x-for="page in totalPages" :key="page">
-                <button
-                    style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line-light); font-family: var(--font-mono); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
-                    :style="currentPage === page ? 'background: var(--brand-gradient); color: var(--ink); border-color: transparent;' : 'background: var(--white); color: var(--ink);'"
+                <button type="button"
+                    class="guest-pagination-btn"
+                    :class="{ 'active': currentPage === page }"
                     @click="currentPage = page; document.getElementById('projects-header').scrollIntoView({ behavior: 'smooth', block: 'start' })"
                     x-text="page">
                 </button>
             </template>
 
-            <button class="btn btn-ghost" style="padding: 8px 14px; border-radius: 8px; border-color: var(--line-light); color: var(--deep);" :disabled="currentPage === totalPages"
+            <button type="button" class="guest-pagination-nav" :disabled="currentPage === totalPages"
                 @click="currentPage++; document.getElementById('projects-header').scrollIntoView({ behavior: 'smooth', block: 'start' })">
-                Next &rarr;
+                <span>Next</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
             </button>
-        </div>
+        </nav>
 
         <!-- Bottom CTA -->
         <div class="cta-banner reveal" style="margin-top: 60px;">

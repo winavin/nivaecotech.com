@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -18,7 +18,7 @@ new #[Layout('layouts.guest')] #[Title('Fund Raising - Niva Ecotech')] class ext
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Project Financing Â· Debt Syndication Â· Equity Structuring</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Project Financing · Debt Syndication · Equity Structuring</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Solar Project <em>Fund Raising</em>
         </h1>
@@ -57,7 +57,7 @@ new #[Layout('layouts.guest')] #[Title('Fund Raising - Niva Ecotech')] class ext
                     <!-- Quote Box -->
                     <div style="background: var(--white); border-left: 4px solid var(--amber); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 12px 0; box-shadow: 0 4px 14px -4px rgba(10,22,20,0.06); border-top: 1px solid var(--line-light); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);">
                         <p style="margin: 0; font-style: italic; color: var(--deep); font-weight: 500;">
-                            â€œOur tailored funding strategies bridge the gap between engineering feasibility and institutional capital readiness, turning blueprints into operating solar assets.â€
+                            “Our tailored funding strategies bridge the gap between engineering feasibility and institutional capital readiness, turning blueprints into operating solar assets.”
                         </p>
                     </div>
 
@@ -89,9 +89,9 @@ new #[Layout('layouts.guest')] #[Title('Fund Raising - Niva Ecotech')] class ext
                         End-to-end DPR validation, PPA contract modeling, and financial institutional liaison for fast-track sanctions.
                     </p>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-family: var(--font-mono); color: var(--amber-soft);">
-                        <span>âœ“ Techno-Commercial Feasibility Studies</span>
-                        <span>âœ“ Tier-1 Bank &amp; NBFC Syndication</span>
-                        <span>âœ“ Group-Captive SPV Structuring</span>
+                        <span>✓ Techno-Commercial Feasibility Studies</span>
+                        <span>✓ Tier-1 Bank &amp; NBFC Syndication</span>
+                        <span>✓ Group-Captive SPV Structuring</span>
                     </div>
                 </div>
 

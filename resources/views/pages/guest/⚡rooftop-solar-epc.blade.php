@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -18,7 +18,7 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar EPC - Niva Ecotech')] clas
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">C&amp;I Rooftops Â· Net Metering Â· Zero Capex</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">C&amp;I Rooftops · Net Metering · Zero Capex</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Rooftop Solar EPC <em>Solutions</em>
         </h1>
@@ -56,7 +56,7 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar EPC - Niva Ecotech')] clas
                     <!-- Quote Box -->
                     <div style="background: var(--white); border-left: 4px solid var(--amber); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 12px 0; box-shadow: 0 4px 14px -4px rgba(10,22,20,0.06); border-top: 1px solid var(--line-light); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);">
                         <p style="margin: 0; font-style: italic; color: var(--deep); font-weight: 500;">
-                            â€œNiva Ecotech envisions a future where rooftops cease to be dormant expanses, but rather vibrant contributors to corporate profitability and ecological responsibility.â€
+                            “Niva Ecotech envisions a future where rooftops cease to be dormant expanses, but rather vibrant contributors to corporate profitability and ecological responsibility.”
                         </p>
                     </div>
 
@@ -87,9 +87,9 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar EPC - Niva Ecotech')] clas
                         Helping industrial giants like Menon Pistons, Sanstar, and Precision Camshafts slash grid dependence with bespoke solar arrays.
                     </p>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-family: var(--font-mono); color: var(--amber-soft);">
-                        <span>âœ“ Structural Integrity &amp; Leak-Proof Mounting</span>
-                        <span>âœ“ Net Metering &amp; Grid-Tie Permissions</span>
-                        <span>âœ“ Rapid Turnaround Construction</span>
+                        <span>✓ Structural Integrity &amp; Leak-Proof Mounting</span>
+                        <span>✓ Net Metering &amp; Grid-Tie Permissions</span>
+                        <span>✓ Rapid Turnaround Construction</span>
                     </div>
                 </div>
 

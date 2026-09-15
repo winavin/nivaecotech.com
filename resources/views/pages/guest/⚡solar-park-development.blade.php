@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -18,7 +18,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Park Development - Niva Ecotech')]
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Utility Scale Â· Open Access Â· Group Captive</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Utility Scale · Open Access · Group Captive</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Utility Scale Solar Parks <em>Development</em>
         </h1>
@@ -56,12 +56,12 @@ new #[Layout('layouts.guest')] #[Title('Solar Park Development - Niva Ecotech')]
                     <!-- Quote Box -->
                     <div style="background: var(--white); border-left: 4px solid var(--amber); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 12px 0; box-shadow: 0 4px 14px -4px rgba(10,22,20,0.06); border-top: 1px solid var(--line-light); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);">
                         <p style="margin: 0; font-style: italic; color: var(--deep); font-weight: 500;">
-                            â€œFor businesses, open access solar achieves a dual-fold victory: significant reduction in operational power bills alongside verifiable strides toward RE100 zero-carbon compliance.â€
+                            “For businesses, open access solar achieves a dual-fold victory: significant reduction in operational power bills alongside verifiable strides toward RE100 zero-carbon compliance.”
                         </p>
                     </div>
 
                     <p>
-                        From land identification, topographic surveys, and geotechnical tests to DISCOM connectivity approvals, HT switchyard construction, and central inverter installationâ€”Niva Ecotech manages the complete lifecycle with total accountability.
+                        From land identification, topographic surveys, and geotechnical tests to DISCOM connectivity approvals, HT switchyard construction, and central inverter installation—Niva Ecotech manages the complete lifecycle with total accountability.
                     </p>
                 </div>
 
@@ -87,9 +87,9 @@ new #[Layout('layouts.guest')] #[Title('Solar Park Development - Niva Ecotech')]
                         Niva Ecotech brings 9+ years of engineering rigor, Tier-1 procurement standards, and zero-compromise execution to utility-scale ground-mounted projects.
                     </p>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; font-family: var(--font-mono); color: var(--amber-soft);">
-                        <span>âœ“ Land &amp; HT Evacuation Approvals</span>
-                        <span>âœ“ CEIG &amp; DISCOM Synchronization</span>
-                        <span>âœ“ Dedicated SCADA Monitoring</span>
+                        <span>✓ Land &amp; HT Evacuation Approvals</span>
+                        <span>✓ CEIG &amp; DISCOM Synchronization</span>
+                        <span>✓ Dedicated SCADA Monitoring</span>
                     </div>
                 </div>
 

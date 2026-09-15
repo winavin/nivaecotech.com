@@ -58,6 +58,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['user.type:admin,super_admin'])->group(function () {
         Route::livewire('products', 'pages::super-admin.products.index')->name('products.index');
         Route::livewire('products/{product}', 'pages::super-admin.products.show')->name('products.show');
+        Route::livewire('manage-projects', 'pages::super-admin.projects.index')->name('super-admin.projects.index');
+        Route::livewire('testimonials', 'pages::super-admin.testimonials.index')->name('testimonials.index');
         Route::livewire('pipelines', 'pages::super-admin.pipelines.index')->name('pipelines.index');
         Route::livewire('pipelines/create', 'pages::super-admin.pipelines.create')->name('pipelines.create');
         Route::livewire('pipelines/{pipeline}', 'pages::super-admin.pipelines.show')->name('pipelines.show');

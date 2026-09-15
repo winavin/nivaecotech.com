@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use App\Models\Blog;
 use App\Models\User;
@@ -79,7 +79,7 @@ new #[Layout('layouts.guest')] class extends Component {
             <span style="color: var(--amber-soft); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
                 {{ $blog->category }}
             </span>
-            <span style="color: rgba(247,245,238,0.5); font-size: 11px;">â€¢</span>
+            <span style="color: rgba(247,245,238,0.5); font-size: 11px;">•</span>
             <span style="color: rgba(247,245,238,0.8); font-size: 12px; font-family: var(--font-mono);">
                 {{ $blog->reading_time }} Min Read
             </span>
@@ -108,13 +108,13 @@ new #[Layout('layouts.guest')] class extends Component {
                     onmouseover="this.style.transform='scale(1.04)'"
                     onmouseout="this.style.transform='scale(1)'"
                 >
-                    âœï¸ Edit Article
+                    ✏️ Edit Article
                 </a>
             @endif
 
             @if($blog->status === 'draft')
                 <span style="background: rgba(238,117,50,0.25); color: var(--amber-soft); border: 1px solid var(--amber); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;">
-                    ðŸ”’ Draft Preview
+                    🔒 Draft Preview
                 </span>
             @endif
         </div>

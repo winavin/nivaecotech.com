@@ -47,11 +47,15 @@
                             @endif
 
                             @if(\App\Support\RoleNavigation::canAccess('projects', $currentRole, $user))
-                                <x-menu-item title="{{ __('Projects') }}" icon="o-briefcase" :link="route('projects.index')" wire:navigate />
+                                <x-menu-item title="{{ __('Projects') }}" icon="o-briefcase" :link="route('super-admin.projects.index')" wire:navigate />
                             @endif
 
                             @if(\App\Support\RoleNavigation::canAccess('blogs', $currentRole, $user))
                                 <x-menu-item title="{{ __('Blogs') }}" icon="o-document-text" :link="route('blogs.index')" wire:navigate />
+                            @endif
+
+                            @if(\App\Support\RoleNavigation::canAccess('testimonials', $currentRole, $user))
+                                <x-menu-item title="{{ __('Testimonials') }}" icon="o-chat-bubble-bottom-center-text" :link="route('testimonials.index')" wire:navigate />
                             @endif
 
                             @if(\App\Support\RoleNavigation::canAccess('chat', $currentRole, $user))
