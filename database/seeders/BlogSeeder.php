@@ -6,7 +6,6 @@ use App\Models\Blog;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 use Spatie\MediaLibrary\ResponsiveImages\ResponsiveImageGenerator;
 
 class BlogSeeder extends Seeder
