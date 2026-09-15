@@ -1,35 +1,34 @@
 <?php
 
-use App\Http\Controllers\Guest\BlogController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'pages.guest.welcome')->name('home');
+Route::livewire('/', 'pages::guest.welcome')->name('home');
 Route::any('register', fn () => abort(404, 'Public registration is disabled.'));
 
 Route::prefix('services')->name('guest.services.')->group(function () {
-    Route::view('solar-park-development', 'pages.guest.solar-park-development')->name('solar-park-development');
-    Route::view('rooftop-solar-epc', 'pages.guest.rooftop-solar-epc')->name('rooftop-solar-epc');
-    Route::view('operations-maintenance', 'pages.guest.operations-maintenance')->name('operations-maintenance');
-    Route::view('fund-raising', 'pages.guest.fund-raising')->name('fund-raising');
-    Route::view('project-consulting', 'pages.guest.project-consulting')->name('project-consulting');
+    Route::livewire('solar-park-development', 'pages::guest.solar-park-development')->name('solar-park-development');
+    Route::livewire('rooftop-solar-epc', 'pages::guest.rooftop-solar-epc')->name('rooftop-solar-epc');
+    Route::livewire('operations-maintenance', 'pages::guest.operations-maintenance')->name('operations-maintenance');
+    Route::livewire('fund-raising', 'pages::guest.fund-raising')->name('fund-raising');
+    Route::livewire('project-consulting', 'pages::guest.project-consulting')->name('project-consulting');
 });
 
 Route::prefix('portfolio')->name('guest.portfolio.')->group(function () {
-    Route::view('solar-parks', 'pages.guest.portfolio-solar-parks')->name('solar-parks');
-    Route::view('rooftop', 'pages.guest.portfolio-rooftop')->name('rooftop');
+    Route::livewire('solar-parks', 'pages::guest.portfolio-solar-parks')->name('solar-parks');
+    Route::livewire('rooftop', 'pages::guest.portfolio-rooftop')->name('rooftop');
 });
 
-Route::view('contact', 'pages.guest.contact')->name('guest.contact');
+Route::livewire('contact', 'pages::guest.contact')->name('guest.contact');
 
-Route::get('blogs', [BlogController::class, 'index'])->name('guest.blogs.index');
-Route::get('blogs/{blog:slug}', [BlogController::class, 'show'])->name('guest.blogs.show');
+Route::livewire('blogs', 'pages::guest.blogs.index')->name('guest.blogs.index');
+Route::livewire('blogs/{blog:slug}', 'pages::guest.blogs.show')->name('guest.blogs.show');
 
 Route::middleware(['auth'])->group(function () {
     Route::livewire('onboarding', 'pages::auth.onboarding')->name('onboarding');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::livewire('dashboard', 'pages::dashboard')->name('dashboard');
 
     // Blogs & Articles (All authenticated users manage their own; Super Admin manages all)
     Route::livewire('manage-blogs', 'pages::super-admin.blogs.index')->name('blogs.index');

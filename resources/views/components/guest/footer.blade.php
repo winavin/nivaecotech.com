@@ -3,7 +3,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a href="{{ route('home') }}" class="brand" aria-label="Niva Ecotech Homepage" style="margin-bottom:16px;">
+        <a href="{{ route('home') }}" wire:navigate class="brand" aria-label="Niva Ecotech Homepage" style="margin-bottom:16px;">
           <img src="{{ asset('images/Logo.svg') }}" alt="Niva Ecotech Logo">
           <div class="brand-text">
             <strong>NIVA ECOTECH</strong>
@@ -15,25 +15,25 @@
       <div>
         <h4>Services</h4>
         <ul>
-          <li><a href="{{ route('guest.services.solar-park-development') }}">Solar Park Development</a></li>
-          <li><a href="{{ route('guest.services.rooftop-solar-epc') }}">Rooftop Solar EPC</a></li>
-          <li><a href="{{ route('guest.services.operations-maintenance') }}">Operations &amp; Maintenance</a></li>
-          <li><a href="{{ route('guest.services.fund-raising') }}">Fund Raising</a></li>
-          <li><a href="{{ route('guest.services.project-consulting') }}">Project Consulting</a></li>
+          <li><a href="{{ route('guest.services.solar-park-development') }}" wire:navigate>Solar Park Development</a></li>
+          <li><a href="{{ route('guest.services.rooftop-solar-epc') }}" wire:navigate>Rooftop Solar EPC</a></li>
+          <li><a href="{{ route('guest.services.operations-maintenance') }}" wire:navigate>Operations &amp; Maintenance</a></li>
+          <li><a href="{{ route('guest.services.fund-raising') }}" wire:navigate>Fund Raising</a></li>
+          <li><a href="{{ route('guest.services.project-consulting') }}" wire:navigate>Project Consulting</a></li>
         </ul>
       </div>
       <div>
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="{{ route('guest.portfolio.solar-parks') }}">Solar Parks Portfolio</a></li>
-          <li><a href="{{ route('guest.portfolio.rooftop') }}">Rooftop Portfolio</a></li>
-          <li><a href="{{ route('home') }}#work">Core Solutions</a></li>
-          <li><a href="{{ route('home') }}#methodology">Methodology</a></li>
-          <li><a href="{{ route('home') }}#team">Leadership Team</a></li>
-          <li><a href="{{ route('home') }}#clients">Esteemed Clients</a></li>
-          <li><a href="{{ route('guest.blogs.index') }}">Blog &amp; Insights</a></li>
-          <li><a href="{{ route('guest.contact') }}">Contact Us</a></li>
-          <li><a href="{{ route('login') }}">Login</a></li>
+          <li><a href="{{ route('guest.portfolio.solar-parks') }}" wire:navigate>Solar Parks Portfolio</a></li>
+          <li><a href="{{ route('guest.portfolio.rooftop') }}" wire:navigate>Rooftop Portfolio</a></li>
+          <li><a href="{{ route('home') }}#work" wire:navigate>Core Solutions</a></li>
+          <li><a href="{{ route('home') }}#methodology" wire:navigate>Methodology</a></li>
+          <li><a href="{{ route('home') }}#team" wire:navigate>Leadership Team</a></li>
+          <li><a href="{{ route('home') }}#clients" wire:navigate>Esteemed Clients</a></li>
+          <li><a href="{{ route('guest.blogs.index') }}" wire:navigate>Blog &amp; Insights</a></li>
+          <li><a href="{{ route('guest.contact') }}" wire:navigate>Contact Us</a></li>
+          <li><a href="{{ route('login') }}" wire:navigate>Login</a></li>
         </ul>
       </div>
       <div>
@@ -45,7 +45,7 @@
     <div class="footer-bottom">
       <span>&copy; Niva Ecotech Private Limited {{ date('Y') }}. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="{{ route('login') }}">Login</a>
+        <a href="{{ route('login') }}" wire:navigate>Login</a>
         <span>•</span>
         <span>Pune, Maharashtra, India</span>
       </div>
