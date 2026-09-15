@@ -243,7 +243,7 @@
       <!-- Modal Body (Certificate Image) -->
       <div class="iso-modal-body">
         <div class="iso-modal-image-wrapper">
-          <img src="{{ asset('images/iso-certificate.jpg') }}" alt="ISO 9001:2015 Certificate - Niva Ecotech Private Limited" class="iso-certificate-img" loading="lazy">
+          <img src="{{ asset('images/iso-certificate.jpg') }}" alt="ISO 9001:2015 Certificate - Niva Ecotech Private Limited" class="iso-certificate-img" loading="eager" decoding="async">
         </div>
       </div>
 

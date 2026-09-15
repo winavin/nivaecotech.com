@@ -3,6 +3,146 @@
 @section('title', 'Niva Ecotech Pvt. Ltd. — Solar EPC, BESS, Open Access & Rooftop Power Plants')
 @section('description', 'Niva Ecotech: Utility-scale solar parks, rooftop solar EPC, open access solar and battery energy storage systems. 9+ years, 200+ MW delivered across India.')
 
+@php
+$scrollerClients = [
+    ['file' => 'menon-pistons.jpg', 'name' => 'Menon Pistons'],
+    ['file' => 'sanstar.jpg', 'name' => 'Sanstar'],
+    ['file' => 'menon-pistons-and-rings.jpg', 'name' => 'Menon Pistons and Rings'],
+    ['file' => 'finolex-plasson.jpg', 'name' => 'Finolex Plasson'],
+    ['file' => 'precision-camshaft-limited.jpg', 'name' => 'Precision Camshafts Limited'],
+    ['file' => 'bajaj-castings.jpg', 'name' => 'Bajaj Castings'],
+    ['file' => 'western-coal-india.jpg', 'name' => 'Western Coal India'],
+    ['file' => 'mayura-steels-private-limited.jpg', 'name' => 'Mayura Steels'],
+    ['file' => 'kasturi-foundry.jpg', 'name' => 'Kasturi Foundry'],
+    ['file' => 'adm-joinflex-private-limited.jpg', 'name' => 'ADM Joinflex'],
+    ['file' => 'deeksha-exports.jpg', 'name' => 'Deeksha Exports'],
+    ['file' => 'castco.jpg', 'name' => 'Castco'],
+    ['file' => 'kie-engineering.jpg', 'name' => 'KIE Engineering'],
+    ['file' => 'kw-polypack.jpg', 'name' => 'KW Polypack'],
+    ['file' => 'litens-automotive.jpg', 'name' => 'Litens Automotive'],
+    ['file' => 'jagadeesh-castings.jpg', 'name' => 'Jagadeesh Castings'],
+    ['file' => 'ravicam-manufacturing.jpg', 'name' => 'Ravicam Manufacturing'],
+    ['file' => 'ravikiran-paper.jpg', 'name' => 'Ravikiran Paper'],
+    ['file' => 'samudra-electronics-private-limited.jpg', 'name' => 'Samudra Electronics'],
+    ['file' => 'sapre-auto-ancilary.jpg', 'name' => 'Sapre Auto Ancillary'],
+    ['file' => 'seinumero-nirman-private-limited.jpg', 'name' => 'Seinumero Nirman'],
+    ['file' => 'siddhivinayak-hospital.jpg', 'name' => 'Siddhivinayak Hospital'],
+    ['file' => 'sumit-packaging.jpg', 'name' => 'Sumit Packaging'],
+    ['file' => 'hotel-ssk-solitaire.jpg', 'name' => 'Hotel SSK Solitaire'],
+    ['file' => 'maks.png', 'name' => 'MAKS'],
+    ['file' => 'shri-power-sp-college.png', 'name' => 'Shri Power - SP College'],
+    ['file' => 'armee.png', 'name' => 'Armee'],
+    ['file' => 'vikran.png', 'name' => 'Vikran'],
+    ['file' => 'jmr.png', 'name' => 'JMR'],
+    ['file' => 'mungi.png', 'name' => 'Mungi'],
+    ['file' => 'epic.png', 'name' => 'EPIC'],
+    ['file' => 'trent.png', 'name' => 'Trent'],
+];
+
+$teamMembersRow3 = [
+    [
+        'name' => 'Sashank Sapre',
+        'role' => 'Channel Management Associate',
+        'desc' => 'Provides professional advisory support and assists management on assigned organizational matters.',
+        'photo' => 'shashank-sapre.jpeg',
+    ],
+    [
+        'name' => 'Sagar Dalvi',
+        'role' => 'Manager - HR',
+        'desc' => 'Leads HR operations, recruitment, employee engagement, payroll coordination, compliance and workforce development.',
+        'photo' => 'sagar-dalvi.jpeg',
+    ],
+    [
+        'name' => 'Santosh Kadu',
+        'role' => 'Head - Business Development (Rooftop)',
+        'desc' => 'Seasoned solar energy professional with 26+ years of experience in business development, sales, and rooftop solutions.',
+        'photo' => 'santosh-kadu.jpeg',
+    ],
+    [
+        'name' => 'Raj Pandit',
+        'role' => 'Assistant Manager – Projects (Design & Execution)',
+        'desc' => 'Managing end-to-end solar project planning, design coordination, and execution. Responsible for design review, vendor coordination, site execution, quality, timelines, commissioning, and project handover.',
+        'photo' => 'raj-pandit.jpeg',
+    ],
+    [
+        'name' => 'Mahesh Patil',
+        'role' => 'Site Administrator',
+        'desc' => 'Oversees project site administration, operational workflow execution, documentation, and on-site logistics.',
+        'photo' => 'mahesh-patil.jpeg',
+    ],
+    [
+        'name' => 'Praphulla Kamble',
+        'role' => 'Project Management Executive',
+        'desc' => 'Utility-scale solar project and O&M professional with 5+ years of experience in project delivery and performance analysis.',
+        'photo' => 'praphulla-kamble.jpeg',
+    ],
+    [
+        'name' => 'Ketaki Gudadhe',
+        'role' => 'Junior Design Engineer',
+        'desc' => 'Junior Design Engineer supporting solar PV engineering designs, drawings, automation, and project documentation.',
+        'photo' => 'ketaki-gudadhe.jpeg',
+    ],
+];
+
+$homeBlogs = \App\Models\Blog::query()
+    ->with(['author', 'media'])
+    ->published()
+    ->showOnHome()
+    ->latest('published_at')
+    ->take(3)
+    ->get();
+
+$homePreloadImages = [
+    asset('images/about-solar-farm.jpg'),
+    asset('images/team/ajay-mundada.jpeg'),
+    asset('images/team/ayush-agarwal.jpeg'),
+    asset('images/team/deepak-mundada.jpeg'),
+    asset('images/team/dr-sudhir-muthyala.jpeg'),
+    asset('images/team/aniruddha-pandit.jpeg'),
+    asset('images/portfolio/rooftop-menon-pistons.jpg'),
+    asset('images/portfolio/rooftop-sanstar.jpg'),
+    asset('images/portfolio/rooftop-menon-pistons-rings.jpg'),
+    asset('images/hero/3_Solarpark.jpg'),
+];
+
+foreach ($scrollerClients as $client) {
+    $homePreloadImages[] = asset('images/clients/' . $client['file']);
+}
+
+foreach ($teamMembersRow3 as $member) {
+    $homePreloadImages[] = asset('images/team/' . $member['photo']);
+}
+
+foreach ($homeBlogs as $hBlog) {
+    if ($coverUrl = $hBlog->getFirstMediaUrl('cover')) {
+        $homePreloadImages[] = $coverUrl;
+    } elseif ($hBlog->featured_image_url) {
+        $homePreloadImages[] = $hBlog->featured_image_url;
+    }
+}
+$homePreloadImages = array_values(array_unique($homePreloadImages));
+@endphp
+
+@push('preload')
+    <!-- High-Priority Preload Links for Instant Hero/Above-the-Fold Rendering -->
+    <link rel="preload" as="image" href="{{ asset('images/about-solar-farm.jpg') }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('images/team/ajay-mundada.jpeg') }}">
+    <link rel="preload" as="image" href="{{ asset('images/team/ayush-agarwal.jpeg') }}">
+    <link rel="preload" as="image" href="{{ asset('images/portfolio/rooftop-menon-pistons.jpg') }}">
+
+    <!-- Immediate Preloader for All Homepage Images -->
+    <script>
+        (function() {
+            var homeUrls = @json($homePreloadImages);
+            homeUrls.forEach(function(url) {
+                var img = new Image();
+                img.decoding = 'async';
+                img.src = url;
+            });
+        })();
+    </script>
+@endpush
+
 @section('content')
 <!-- HERO -->
 <section class="hero" id="home">
@@ -59,43 +199,6 @@
 </div>
 
 <!-- INFINITE CLIENT LOGOS SCROLLER -->
-@php
-$scrollerClients = [
-    ['file' => 'menon-pistons.jpg', 'name' => 'Menon Pistons'],
-    ['file' => 'sanstar.jpg', 'name' => 'Sanstar'],
-    ['file' => 'menon-pistons-and-rings.jpg', 'name' => 'Menon Pistons and Rings'],
-    ['file' => 'finolex-plasson.jpg', 'name' => 'Finolex Plasson'],
-    ['file' => 'precision-camshaft-limited.jpg', 'name' => 'Precision Camshafts Limited'],
-    ['file' => 'bajaj-castings.jpg', 'name' => 'Bajaj Castings'],
-    ['file' => 'western-coal-india.jpg', 'name' => 'Western Coal India'],
-    ['file' => 'mayura-steels-private-limited.jpg', 'name' => 'Mayura Steels'],
-    ['file' => 'kasturi-foundry.jpg', 'name' => 'Kasturi Foundry'],
-    ['file' => 'adm-joinflex-private-limited.jpg', 'name' => 'ADM Joinflex'],
-    ['file' => 'deeksha-exports.jpg', 'name' => 'Deeksha Exports'],
-    ['file' => 'castco.jpg', 'name' => 'Castco'],
-    ['file' => 'kie-engineering.jpg', 'name' => 'KIE Engineering'],
-    ['file' => 'kw-polypack.jpg', 'name' => 'KW Polypack'],
-    ['file' => 'litens-automotive.jpg', 'name' => 'Litens Automotive'],
-    ['file' => 'jagadeesh-castings.jpg', 'name' => 'Jagadeesh Castings'],
-    ['file' => 'ravicam-manufacturing.jpg', 'name' => 'Ravicam Manufacturing'],
-    ['file' => 'ravikiran-paper.jpg', 'name' => 'Ravikiran Paper'],
-    ['file' => 'samudra-electronics-private-limited.jpg', 'name' => 'Samudra Electronics'],
-    ['file' => 'sapre-auto-ancilary.jpg', 'name' => 'Sapre Auto Ancillary'],
-    ['file' => 'seinumero-nirman-private-limited.jpg', 'name' => 'Seinumero Nirman'],
-    ['file' => 'siddhivinayak-hospital.jpg', 'name' => 'Siddhivinayak Hospital'],
-    ['file' => 'sumit-packaging.jpg', 'name' => 'Sumit Packaging'],
-    ['file' => 'hotel-ssk-solitaire.jpg', 'name' => 'Hotel SSK Solitaire'],
-    ['file' => 'maks.png', 'name' => 'MAKS'],
-    ['file' => 'shri-power-sp-college.png', 'name' => 'Shri Power - SP College'],
-    ['file' => 'armee.png', 'name' => 'Armee'],
-    ['file' => 'vikran.png', 'name' => 'Vikran'],
-    ['file' => 'jmr.png', 'name' => 'JMR'],
-    ['file' => 'mungi.png', 'name' => 'Mungi'],
-    ['file' => 'epic.png', 'name' => 'EPIC'],
-    ['file' => 'trent.png', 'name' => 'Trent'],
-];
-@endphp
-
 <section class="hero-marquee-section" aria-label="Trusted Clients">
   <div class="marquee-header">
     <span class="marquee-title">Trusted by 200+ Leading Industrial Enterprises Across India</span>
@@ -105,14 +208,14 @@ $scrollerClients = [
       <div class="marquee-group">
         @foreach($scrollerClients as $client)
           <div class="marquee-card" title="{{ $client['name'] }}">
-            <img src="{{ asset('images/clients/' . $client['file']) }}" alt="{{ $client['name'] }}" loading="lazy">
+            <img src="{{ asset('images/clients/' . $client['file']) }}" alt="{{ $client['name'] }}" loading="eager" decoding="async">
           </div>
         @endforeach
       </div>
       <div class="marquee-group" aria-hidden="true">
         @foreach($scrollerClients as $client)
           <div class="marquee-card" title="{{ $client['name'] }}">
-            <img src="{{ asset('images/clients/' . $client['file']) }}" alt="{{ $client['name'] }}" loading="lazy">
+            <img src="{{ asset('images/clients/' . $client['file']) }}" alt="{{ $client['name'] }}" loading="eager" decoding="async">
           </div>
         @endforeach
       </div>
@@ -208,7 +311,7 @@ $scrollerClients = [
       </div>
       <div class="reveal about-media">
         <div class="about-photo" id="aboutPhotoContainer">
-          <img id="aboutParallaxImg" src="{{ asset('images/about-solar-farm.jpg') }}" alt="Aerial drone view of Niva Ecotech utility-scale solar farm" width="800" height="600" loading="lazy">
+          <img id="aboutParallaxImg" src="{{ asset('images/about-solar-farm.jpg') }}" alt="Aerial drone view of Niva Ecotech utility-scale solar farm" width="800" height="600" loading="eager" decoding="async" fetchpriority="high">
         </div>
         <div class="about-badge" id="aboutParallaxBadge">
           <div class="num">9+</div>
@@ -336,7 +439,7 @@ $scrollerClients = [
       <!-- 1: Ajay Mundada -->
       <div class="team-card reveal">
         <div class="team-photo-wrap">
-          <img src="{{ asset('images/team/ajay-mundada.jpeg') }}" alt="Ajay Mundada - Founder & Director" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
+          <img src="{{ asset('images/team/ajay-mundada.jpeg') }}" alt="Ajay Mundada - Founder & Director" loading="eager" decoding="async" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
         </div>
         <div class="team-info">
           <h4>Ajay Mundada</h4>
@@ -348,7 +451,7 @@ $scrollerClients = [
       <!-- 2: Ayush Agarwal -->
       <div class="team-card reveal">
         <div class="team-photo-wrap">
-          <img src="{{ asset('images/team/ayush-agarwal.jpeg') }}" alt="Ayush Agarwal - Director and CEO" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
+          <img src="{{ asset('images/team/ayush-agarwal.jpeg') }}" alt="Ayush Agarwal - Director and CEO" loading="eager" decoding="async" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
         </div>
         <div class="team-info">
           <h4>Ayush Agarwal</h4>
@@ -363,7 +466,7 @@ $scrollerClients = [
       <!-- 1: Deepak Mundada -->
       <div class="team-card-sm">
         <div class="team-photo-wrap-sm">
-          <img src="{{ asset('images/team/deepak-mundada.jpeg') }}" alt="Deepak Mundada - Director - Asset Management" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
+          <img src="{{ asset('images/team/deepak-mundada.jpeg') }}" alt="Deepak Mundada - Director - Asset Management" loading="eager" decoding="async" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
         </div>
         <div class="team-info-sm">
           <h4>Deepak Mundada</h4>
@@ -375,7 +478,7 @@ $scrollerClients = [
       <!-- 2: Dr. Sudhir Muthyala -->
       <div class="team-card-sm">
         <div class="team-photo-wrap-sm">
-          <img src="{{ asset('images/team/dr-sudhir-muthyala.jpeg') }}" alt="Dr. Sudhir Muthyala - VP - Business Development" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
+          <img src="{{ asset('images/team/dr-sudhir-muthyala.jpeg') }}" alt="Dr. Sudhir Muthyala - VP - Business Development" loading="eager" decoding="async" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
         </div>
         <div class="team-info-sm">
           <h4>Dr. Sudhir Muthyala</h4>
@@ -387,7 +490,7 @@ $scrollerClients = [
       <!-- 3: Aniruddha Pandit -->
       <div class="team-card-sm">
         <div class="team-photo-wrap-sm">
-          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Aniruddha Pandit - VP Administration" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
+          <img src="{{ asset('images/team/aniruddha-pandit.jpeg') }}" alt="Aniruddha Pandit - VP Administration" loading="eager" decoding="async" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
         </div>
         <div class="team-info-sm">
           <h4>Aniruddha Pandit</h4>
@@ -397,59 +500,12 @@ $scrollerClients = [
       </div>
     </div>
 
-    @php
-    $teamMembersRow3 = [
-        [
-            'name' => 'Sashank Sapre',
-            'role' => 'Channel Management Associate',
-            'desc' => 'Provides professional advisory support and assists management on assigned organizational matters.',
-            'photo' => 'shashank-sapre.jpeg',
-        ],
-        [
-            'name' => 'Sagar Dalvi',
-            'role' => 'Manager - HR',
-            'desc' => 'Leads HR operations, recruitment, employee engagement, payroll coordination, compliance and workforce development.',
-            'photo' => 'sagar-dalvi.jpeg',
-        ],
-        [
-            'name' => 'Santosh Kadu',
-            'role' => 'Head - Business Development (Rooftop)',
-            'desc' => 'Seasoned solar energy professional with 26+ years of experience in business development, sales, and rooftop solutions.',
-            'photo' => 'santosh-kadu.jpeg',
-        ],
-        [
-            'name' => 'Raj Pandit',
-            'role' => 'Assistant Manager – Projects (Design & Execution)',
-            'desc' => 'Managing end-to-end solar project planning, design coordination, and execution. Responsible for design review, vendor coordination, site execution, quality, timelines, commissioning, and project handover.',
-            'photo' => 'raj-pandit.jpeg',
-        ],
-        [
-            'name' => 'Mahesh Patil',
-            'role' => 'Site Administrator',
-            'desc' => 'Oversees project site administration, operational workflow execution, documentation, and on-site logistics.',
-            'photo' => 'mahesh-patil.jpeg',
-        ],
-        [
-            'name' => 'Praphulla Kamble',
-            'role' => 'Project Management Executive',
-            'desc' => 'Utility-scale solar project and O&M professional with 5+ years of experience in project delivery and performance analysis.',
-            'photo' => 'praphulla-kamble.jpeg',
-        ],
-        [
-            'name' => 'Ketaki Gudadhe',
-            'role' => 'Junior Design Engineer',
-            'desc' => 'Junior Design Engineer supporting solar PV engineering designs, drawings, automation, and project documentation.',
-            'photo' => 'ketaki-gudadhe.jpeg',
-        ],
-    ];
-    @endphp
-
     <!-- Row 3: Operational & Engineering Team (4 members per row, flex centered) -->
     <div class="team-microgrid reveal">
       @foreach($teamMembersRow3 as $member)
         <div class="team-card-micro">
           <div class="team-photo-wrap-micro">
-            <img src="{{ asset('images/team/' . $member['photo']) }}" alt="{{ $member['name'] }} - {{ $member['role'] }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
+            <img src="{{ asset('images/team/' . $member['photo']) }}" alt="{{ $member['name'] }} - {{ $member['role'] }}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='{{ asset('images/team/placeholder-avatar.svg') }}';">
           </div>
           <div class="team-info-micro">
             <h4>{{ $member['name'] }}</h4>
@@ -582,7 +638,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="lazy">
+                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -617,7 +673,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="lazy">
+                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -658,7 +714,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="lazy">
+                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -693,7 +749,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="lazy">
+                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -740,12 +796,12 @@ $testimonialsRow2 = [
       <!-- Project 1 -->
       <div class="portfolio-card reveal">
         <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/portfolio/rooftop-menon-pistons.jpg') }}" alt="Menon Pistons Rooftop Solar" loading="lazy">
+          <img src="{{ asset('images/portfolio/rooftop-menon-pistons.jpg') }}" alt="Menon Pistons Rooftop Solar" loading="eager" decoding="async">
         </div>
         <div class="portfolio-body">
           <div class="portfolio-title-row">
             <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/menon-pistons.jpg') }}" alt="Menon Pistons Logo" loading="lazy">
+              <img src="{{ asset('images/clients/menon-pistons.jpg') }}" alt="Menon Pistons Logo" loading="eager" decoding="async">
             </div>
             <h4>MENON PISTONS</h4>
           </div>
@@ -763,12 +819,12 @@ $testimonialsRow2 = [
       <!-- Project 2 -->
       <div class="portfolio-card reveal">
         <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/portfolio/rooftop-sanstar.jpg') }}" alt="Sanstar Rooftop Solar" loading="lazy">
+          <img src="{{ asset('images/portfolio/rooftop-sanstar.jpg') }}" alt="Sanstar Rooftop Solar" loading="eager" decoding="async">
         </div>
         <div class="portfolio-body">
           <div class="portfolio-title-row">
             <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/sanstar.jpg') }}" alt="Sanstar Logo" loading="lazy">
+              <img src="{{ asset('images/clients/sanstar.jpg') }}" alt="Sanstar Logo" loading="eager" decoding="async">
             </div>
             <h4>SANSTAR</h4>
           </div>
@@ -786,12 +842,12 @@ $testimonialsRow2 = [
       <!-- Project 3 -->
       <div class="portfolio-card reveal">
         <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/portfolio/rooftop-menon-pistons-rings.jpg') }}" alt="Menon Pistons & Rings Rooftop Solar" loading="lazy">
+          <img src="{{ asset('images/portfolio/rooftop-menon-pistons-rings.jpg') }}" alt="Menon Pistons & Rings Rooftop Solar" loading="eager" decoding="async">
         </div>
         <div class="portfolio-body">
           <div class="portfolio-title-row">
             <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/menon-pistons-and-rings.jpg') }}" alt="Menon Pistons and Rings Logo" loading="lazy">
+              <img src="{{ asset('images/clients/menon-pistons-and-rings.jpg') }}" alt="Menon Pistons and Rings Logo" loading="eager" decoding="async">
             </div>
             <h4>MENON PISTONS &amp; RINGS</h4>
           </div>
@@ -809,12 +865,12 @@ $testimonialsRow2 = [
       <!-- Project 4 -->
       <div class="portfolio-card reveal">
         <div class="portfolio-image-wrap">
-          <img src="{{ asset('images/hero/3_Solarpark.jpg') }}" alt="Castco Solar Park" loading="lazy">
+          <img src="{{ asset('images/hero/3_Solarpark.jpg') }}" alt="Castco Solar Park" loading="eager" decoding="async">
         </div>
         <div class="portfolio-body">
           <div class="portfolio-title-row">
             <div class="portfolio-client-logo">
-              <img src="{{ asset('images/clients/castco.jpg') }}" alt="Castco Logo" loading="lazy">
+              <img src="{{ asset('images/clients/castco.jpg') }}" alt="Castco Logo" loading="eager" decoding="async">
             </div>
             <h4>CASTCO</h4>
           </div>
@@ -837,16 +893,6 @@ $testimonialsRow2 = [
     </div>
   </div>
 </section>
-
-@php
-    $homeBlogs = \App\Models\Blog::query()
-        ->with('author')
-        ->published()
-        ->showOnHome()
-        ->latest('published_at')
-        ->take(3)
-        ->get();
-@endphp
 
 @if($homeBlogs->isNotEmpty())
 <!-- LATEST INSIGHTS & ARTICLES -->
@@ -871,12 +917,14 @@ $testimonialsRow2 = [
               {{ $hBlog->getFirstMedia('cover')->img()->attributes([
                   'alt' => $hBlog->title,
                   'style' => 'width:100%;height:100%;object-fit:cover;transition:transform .5s ease;',
-                  'loading' => 'lazy',
+                  'loading' => 'eager',
+                  'decoding' => 'async',
+                  'fetchpriority' => 'high',
                   'onmouseover' => "this.style.transform='scale(1.08)'",
                   'onmouseout' => "this.style.transform='scale(1)'",
               ]) }}
             @else
-              <img src="{{ $hBlog->featured_image_url }}" alt="{{ $hBlog->title }}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" loading="lazy">
+              <img src="{{ $hBlog->featured_image_url }}" alt="{{ $hBlog->title }}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" loading="eager" decoding="async">
             @endif
             <div style="position:absolute;top:12px;left:12px;background:rgba(14,38,35,0.85);backdrop-filter:blur(4px);color:var(--amber-soft);padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;">
               {{ $hBlog->category }}

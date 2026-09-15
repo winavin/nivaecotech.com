@@ -185,7 +185,29 @@ $solarParks = [
         'type' => 'Open Access',
     ],
 ];
+
+$solarParkPreloadImages = [];
+foreach ($solarParks as $project) {
+    $solarParkPreloadImages[] = asset('images/' . $project['image']);
+    $solarParkPreloadImages[] = asset('images/clients/' . $project['logo']);
+}
+$solarParkPreloadImages = array_values(array_unique($solarParkPreloadImages));
 @endphp
+
+@push('preload')
+    <link rel="preload" as="image" href="{{ asset('images/' . $solarParks[0]['image']) }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('images/clients/' . $solarParks[0]['logo']) }}">
+    <script>
+        (function() {
+            var parkImages = @json($solarParkPreloadImages);
+            parkImages.forEach(function(src) {
+                var img = new Image();
+                img.decoding = 'async';
+                img.src = src;
+            });
+        })();
+    </script>
+@endpush
 
 <!-- Main Content Section -->
 <section class="light" style="background: var(--paper);" x-data="{ activeFilter: 'all' }">
@@ -223,7 +245,7 @@ $solarParks = [
             @foreach($solarParks as $project)
                 <div class="portfolio-card reveal" x-show="activeFilter === 'all' || activeFilter === '{{ $project['type'] }}'" x-transition>
                     <div class="portfolio-image-wrap">
-                        <img src="{{ asset('images/' . $project['image']) }}" alt="{{ $project['title'] }}" loading="lazy" onerror="this.src='{{ asset('images/about-solar-farm.jpg') }}'">
+                        <img src="{{ asset('images/' . $project['image']) }}" alt="{{ $project['title'] }}" loading="eager" decoding="async" onerror="this.src='{{ asset('images/about-solar-farm.jpg') }}'">
                         <span style="position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: rgba(10, 22, 20, 0.85); backdrop-filter: blur(6px); color: {{ ($project['type'] ?? '') === 'Open Access' ? 'var(--amber-soft)' : '#86efac' }}; border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.04em;">
                             {{ $project['type'] ?? 'Utility Scale' }}
                         </span>
@@ -231,7 +253,7 @@ $solarParks = [
                     <div class="portfolio-body">
                         <div class="portfolio-title-row">
                             <div class="portfolio-client-logo">
-                                <img src="{{ asset('images/clients/' . $project['logo']) }}" alt="{{ $project['title'] }} Logo" onerror="this.src='{{ asset('images/Logo.svg') }}'" loading="lazy">
+                                <img src="{{ asset('images/clients/' . $project['logo']) }}" alt="{{ $project['title'] }} Logo" onerror="this.src='{{ asset('images/Logo.svg') }}'" loading="eager" decoding="async">
                             </div>
                             <h4>{{ $project['title'] }}</h4>
                         </div>

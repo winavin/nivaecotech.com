@@ -15,6 +15,48 @@
     <x-favicon />
     <meta name="theme-color" content="#0E2623">
 
+    <!-- Global Preload for Key Brand Assets -->
+    <link rel="preload" as="image" href="{{ asset('images/Logo.svg') }}">
+    <link rel="preload" as="image" href="{{ asset('images/iso-9001-2015.svg') }}">
+
+    <!-- Page-Specific Preload Directives -->
+    @stack('preload')
+
+    <!-- Preload Engine: Universal Background Image Preloader -->
+    <script>
+        (function() {
+            var commonPreload = [
+                "{{ asset('images/Logo.svg') }}",
+                "{{ asset('images/iso-9001-2015.svg') }}",
+                "{{ asset('images/iso-certificate.jpg') }}"
+            ];
+            commonPreload.forEach(function(src) {
+                var img = new Image();
+                img.decoding = 'async';
+                img.src = src;
+            });
+
+            function preloadDocumentImages() {
+                var imgs = document.querySelectorAll('img[src]');
+                imgs.forEach(function(el) {
+                    if (el.src && !el.dataset.preloaded) {
+                        el.dataset.preloaded = 'true';
+                        var p = new Image();
+                        p.decoding = 'async';
+                        p.src = el.src;
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', preloadDocumentImages);
+            } else {
+                preloadDocumentImages();
+            }
+            document.addEventListener('livewire:navigated', preloadDocumentImages);
+        })();
+    </script>
+
     <!-- AOS CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 

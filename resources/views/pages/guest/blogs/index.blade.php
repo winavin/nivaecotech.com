@@ -3,6 +3,38 @@
 @section('title', 'Solar Insights & Clean Energy Intelligence - Niva Ecotech')
 @section('description', 'Expert articles, regulatory updates, engineering case studies, and clean energy insights from India\'s premier solar EPC and park development leaders.')
 
+@php
+$blogPreloadImages = [];
+if (isset($featuredBlog) && $featuredBlog) {
+    $blogPreloadImages[] = $featuredBlog->getFirstMediaUrl('cover') ?: $featuredBlog->featured_image_url;
+}
+if (isset($blogs)) {
+    foreach ($blogs as $b) {
+        $url = $b->getFirstMediaUrl('cover') ?: $b->featured_image_url;
+        if ($url) {
+            $blogPreloadImages[] = $url;
+        }
+    }
+}
+$blogPreloadImages = array_values(array_unique(array_filter($blogPreloadImages)));
+@endphp
+
+@push('preload')
+    @if(!empty($blogPreloadImages))
+        <link rel="preload" as="image" href="{{ $blogPreloadImages[0] }}" fetchpriority="high">
+        <script>
+            (function() {
+                var bImages = @json($blogPreloadImages);
+                bImages.forEach(function(src) {
+                    var img = new Image();
+                    img.decoding = 'async';
+                    img.src = src;
+                });
+            })();
+        </script>
+    @endif
+@endpush
+
 @section('content')
 <!-- Hero Section -->
 <section class="hero" style="padding-bottom: 50px;">
@@ -36,6 +68,9 @@
                             style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;"
                             onmouseover="this.style.transform='scale(1.05)'"
                             onmouseout="this.style.transform='scale(1)'"
+                            loading="eager"
+                            decoding="async"
+                            fetchpriority="high"
                         >
                         <div style="position: absolute; top: 18px; left: 18px; background: var(--brand-gradient); color: var(--ink); padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
                             🌟 Spotlight Feature
@@ -154,7 +189,9 @@
                             {{ $blog->getFirstMedia('cover')->img()->attributes([
                                 'alt' => $blog->title,
                                 'style' => 'width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;',
-                                'loading' => 'lazy',
+                                'loading' => 'eager',
+                                'decoding' => 'async',
+                                'fetchpriority' => 'high',
                                 'onmouseover' => "this.style.transform='scale(1.08)'",
                                 'onmouseout' => "this.style.transform='scale(1)'",
                             ]) }}
@@ -165,7 +202,8 @@
                                 style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
                                 onmouseover="this.style.transform='scale(1.08)'"
                                 onmouseout="this.style.transform='scale(1)'"
-                                loading="lazy"
+                                loading="eager"
+                                decoding="async"
                             >
                         @endif
                         <div style="position: absolute; top: 12px; left: 12px; background: rgba(14,38,35,0.85); backdrop-filter: blur(4px); color: var(--amber-soft); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid var(--line-dark);">

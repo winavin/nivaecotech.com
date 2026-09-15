@@ -91,7 +91,29 @@ $rooftopProjects = array_map(function ($project, $index) use ($rooftopImages) {
         'image' => asset('images/' . $rooftopImages[$index % count($rooftopImages)]),
     ];
 }, $rooftopRawProjects, array_keys($rooftopRawProjects));
+
+$rooftopPreloadImages = [];
+foreach ($rooftopProjects as $project) {
+    $rooftopPreloadImages[] = $project['image'];
+    $rooftopPreloadImages[] = $project['logo'];
+}
+$rooftopPreloadImages = array_values(array_unique($rooftopPreloadImages));
 @endphp
+
+@push('preload')
+    <link rel="preload" as="image" href="{{ $rooftopProjects[0]['image'] }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ $rooftopProjects[0]['logo'] }}">
+    <script>
+        (function() {
+            var rooftopImgs = @json($rooftopPreloadImages);
+            rooftopImgs.forEach(function(src) {
+                var img = new Image();
+                img.decoding = 'async';
+                img.src = src;
+            });
+        })();
+    </script>
+@endpush
 
 <!-- Main Content Section -->
 <section class="light" style="background: var(--paper);" x-data="rooftopProjectsData()">
@@ -108,13 +130,13 @@ $rooftopProjects = array_map(function ($project, $index) use ($rooftopImages) {
                 <div class="portfolio-card reveal in">
                     <div class="portfolio-image-wrap">
                         <img :src="project.image" :alt="project.name"
-                            x-on:error="$el.src = '{{ asset('images/rooftop_solar_banner.png') }}'" loading="lazy">
+                            x-on:error="$el.src = '{{ asset('images/rooftop_solar_banner.png') }}'" loading="eager" decoding="async">
                     </div>
                     <div class="portfolio-body">
                         <div class="portfolio-title-row">
                             <div class="portfolio-client-logo">
                                 <img :src="project.logo" :alt="project.name + ' Logo'"
-                                    x-on:error="$el.src = '{{ asset('images/Logo.svg') }}'" loading="lazy">
+                                    x-on:error="$el.src = '{{ asset('images/Logo.svg') }}'" loading="eager" decoding="async">
                             </div>
                             <h4 x-text="project.name" style="font-size: 14px; line-height: 1.25;"></h4>
                         </div>

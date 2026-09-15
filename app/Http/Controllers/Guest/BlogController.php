@@ -20,7 +20,7 @@ class BlogController extends Controller
         $tag = $request->query('tag');
 
         $query = Blog::query()
-            ->with('author')
+            ->with(['author', 'media'])
             ->published();
 
         if ($search) {
@@ -39,7 +39,7 @@ class BlogController extends Controller
         $featuredBlog = null;
         if (! $search && (! $category || $category === 'all') && ! $tag) {
             $featuredBlog = Blog::query()
-                ->with('author')
+                ->with(['author', 'media'])
                 ->published()
                 ->featured()
                 ->latest('published_at')
@@ -77,7 +77,7 @@ class BlogController extends Controller
      */
     public function show(string $slug): View
     {
-        $blog = Blog::with('author')
+        $blog = Blog::with(['author', 'media'])
             ->where('slug', $slug)
             ->firstOrFail();
 
@@ -93,7 +93,7 @@ class BlogController extends Controller
 
         // Related articles from the same category or latest
         $relatedBlogs = Blog::query()
-            ->with('author')
+            ->with(['author', 'media'])
             ->published()
             ->where('id', '!=', $blog->id)
             ->where(function ($q) use ($blog) {
