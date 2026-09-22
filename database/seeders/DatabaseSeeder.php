@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             BlogSeeder::class,
             TestimonialSeeder::class,
             PortfolioProjectSeeder::class,
+            CleanTempImagesSeeder::class,
         ]);
     }
 }

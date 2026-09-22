@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Blog;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\File;
 use Spatie\MediaLibrary\ResponsiveImages\ResponsiveImageGenerator;
 
 class BlogSeeder extends Seeder
@@ -290,7 +289,9 @@ MSEDCL चा हा नवीन MYT आदेश सौर उद्योग�
                 $art
             );
 
-            $seedImagePath = database_path('seeders/temp_images/'.$seedImage);
+            $seedImagePath = file_exists(resource_path('temp_images/'.$seedImage))
+                ? resource_path('temp_images/'.$seedImage)
+                : database_path('seeders/temp_images/'.$seedImage);
             if (file_exists($seedImagePath)) {
                 // Clear previous media to avoid duplicates upon re-seeding
                 $blog->clearMediaCollection('cover');
@@ -302,14 +303,6 @@ MSEDCL चा हा नवीन MYT आदेश सौर उद्योग�
 
                 // Synchronously generate responsive image variants during seeding
                 $responsiveGenerator->generateResponsiveImages($media);
-            }
-        }
-
-        // Cleanup temporary seed images in production, keep them in development
-        if (app()->isProduction()) {
-            $tempDir = database_path('seeders/temp_images');
-            if (File::isDirectory($tempDir)) {
-                File::deleteDirectory($tempDir);
             }
         }
     }

@@ -15,12 +15,18 @@ class PortfolioProjectSeeder extends Seeder
      */
     public function run(): void
     {
-        $tempDir = database_path('seeders/temp_images');
+        $tempDir = resource_path('temp_images');
         if (! File::isDirectory($tempDir)) {
             File::makeDirectory($tempDir, 0755, true);
         }
+        if (! File::isDirectory($tempDir.'/home')) {
+            File::makeDirectory($tempDir.'/home', 0755, true);
+        }
+        if (! File::isDirectory($tempDir.'/client-logos')) {
+            File::makeDirectory($tempDir.'/client-logos', 0755, true);
+        }
 
-        // 1. Stage Solar Park & Rooftop project images into temp_images
+        // 1. Stage Solar Park & Rooftop project images into temp_images/home
         $sourceImages = [
             'portfolio/solar-park-1.jpg',
             'portfolio/solar-park-2.jpg',
@@ -43,14 +49,14 @@ class PortfolioProjectSeeder extends Seeder
         foreach ($sourceImages as $imgRel) {
             $source = public_path('images/'.$imgRel);
             $destName = basename($imgRel);
-            $dest = $tempDir.'/'.$destName;
+            $dest = $tempDir.'/home/'.$destName;
 
             if (File::exists($source) && ! File::exists($dest)) {
                 File::copy($source, $dest);
             }
         }
 
-        // 2. Stage client logos into temp_images
+        // 2. Stage client logos into temp_images/client-logos
         $clientLogos = [
             'armee.png', 'vikran.png', 'jmr.png', 'mungi.png', 'epic.png', 'trent.png',
             'menon-pistons.jpg', 'sanstar.jpg', 'menon-pistons-and-rings.jpg', 'castco.jpg',
@@ -66,7 +72,7 @@ class PortfolioProjectSeeder extends Seeder
 
         foreach ($clientLogos as $logo) {
             $source = public_path('images/clients/'.$logo);
-            $dest = $tempDir.'/'.$logo;
+            $dest = $tempDir.'/client-logos/'.$logo;
 
             if (File::exists($source) && ! File::exists($dest)) {
                 File::copy($source, $dest);
@@ -314,9 +320,31 @@ class PortfolioProjectSeeder extends Seeder
                 ]
             );
 
-            // Attach primary image if not already attached
-            $imageFile = $tempDir.'/'.$sp['image'];
-            if ($project->getMedia('images')->isEmpty() && File::exists($imageFile)) {
+            $imageFile = File::exists($tempDir.'/home/'.$sp['image'])
+                ? $tempDir.'/home/'.$sp['image']
+                : $tempDir.'/'.$sp['image'];
+
+            // Attach original project images if available in projects folder, otherwise fallback to placeholders
+            $projectImagesDir = $tempDir.'/projects/'.$sp['title'];
+            if (File::isDirectory($projectImagesDir)) {
+                $projectImages = collect(File::files($projectImagesDir))
+                    ->sortBy(function ($file) {
+                        return (int) pathinfo($file->getFilename(), PATHINFO_FILENAME);
+                    });
+
+                if ($projectImages->isNotEmpty()) {
+                    $project->clearMediaCollection('images');
+
+                    foreach ($projectImages as $file) {
+                        $media = $project->addMedia($file->getPathname())
+                            ->preservingOriginal()
+                            ->withResponsiveImages()
+                            ->toMediaCollection('images');
+
+                        $responsiveGenerator->generateResponsiveImages($media);
+                    }
+                }
+            } elseif ($project->getMedia('images')->isEmpty() && File::exists($imageFile)) {
                 $project->addMedia($imageFile)
                     ->preservingOriginal()
                     ->withResponsiveImages()
@@ -325,7 +353,9 @@ class PortfolioProjectSeeder extends Seeder
                 // Attach multiple images if available
                 if (! empty($sp['extra_images'])) {
                     foreach ($sp['extra_images'] as $extra) {
-                        $extraFile = $tempDir.'/'.$extra;
+                        $extraFile = File::exists($tempDir.'/home/'.$extra)
+                            ? $tempDir.'/home/'.$extra
+                            : $tempDir.'/'.$extra;
                         if (File::exists($extraFile)) {
                             $project->addMedia($extraFile)
                                 ->preservingOriginal()
@@ -337,7 +367,9 @@ class PortfolioProjectSeeder extends Seeder
             }
 
             // Attach client logo if not already attached
-            $logoFile = $tempDir.'/'.$sp['logo'];
+            $logoFile = File::exists($tempDir.'/client-logos/'.$sp['logo'])
+                ? $tempDir.'/client-logos/'.$sp['logo']
+                : $tempDir.'/'.$sp['logo'];
             if ($project->getMedia('logo')->isEmpty() && File::exists($logoFile)) {
                 $project->addMedia($logoFile)
                     ->preservingOriginal()
@@ -454,9 +486,31 @@ class PortfolioProjectSeeder extends Seeder
                 ]
             );
 
-            // Attach image if not already attached
-            $imageFile = $tempDir.'/'.$imgName;
-            if ($project->getMedia('images')->isEmpty() && File::exists($imageFile)) {
+            $imageFile = File::exists($tempDir.'/home/'.$imgName)
+                ? $tempDir.'/home/'.$imgName
+                : $tempDir.'/'.$imgName;
+
+            // Attach original project images if available in projects folder, otherwise fallback to placeholders
+            $projectImagesDir = $tempDir.'/projects/'.$rp['name'];
+            if (File::isDirectory($projectImagesDir)) {
+                $projectImages = collect(File::files($projectImagesDir))
+                    ->sortBy(function ($file) {
+                        return (int) pathinfo($file->getFilename(), PATHINFO_FILENAME);
+                    });
+
+                if ($projectImages->isNotEmpty()) {
+                    $project->clearMediaCollection('images');
+
+                    foreach ($projectImages as $file) {
+                        $media = $project->addMedia($file->getPathname())
+                            ->preservingOriginal()
+                            ->withResponsiveImages()
+                            ->toMediaCollection('images');
+
+                        $responsiveGenerator->generateResponsiveImages($media);
+                    }
+                }
+            } elseif ($project->getMedia('images')->isEmpty() && File::exists($imageFile)) {
                 $project->addMedia($imageFile)
                     ->preservingOriginal()
                     ->withResponsiveImages()
@@ -464,7 +518,9 @@ class PortfolioProjectSeeder extends Seeder
             }
 
             // Attach client logo if not already attached
-            $logoFile = $tempDir.'/'.$rp['logo'];
+            $logoFile = File::exists($tempDir.'/client-logos/'.$rp['logo'])
+                ? $tempDir.'/client-logos/'.$rp['logo']
+                : $tempDir.'/'.$rp['logo'];
             if ($project->getMedia('logo')->isEmpty() && File::exists($logoFile)) {
                 $project->addMedia($logoFile)
                     ->preservingOriginal()
@@ -472,11 +528,5 @@ class PortfolioProjectSeeder extends Seeder
             }
         }
 
-        // 5. Cleanup temporary seed images in production, keep in development
-        if (app()->isProduction()) {
-            if (File::isDirectory($tempDir)) {
-                File::deleteDirectory($tempDir);
-            }
-        }
     }
 }

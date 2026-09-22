@@ -63,7 +63,7 @@ test('guest blog page renders parsed markdown HTML in body section', function ()
 });
 
 test('temporary seed images exist in development environment', function () {
-    $tempDir = database_path('seeders/temp_images');
+    $tempDir = resource_path('temp_images');
     expect(File::isDirectory($tempDir))->toBeTrue();
 
     $files = File::files($tempDir);
