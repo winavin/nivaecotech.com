@@ -818,31 +818,7 @@ $testimonialsRow2 = [
     @endphp
     <div class="portfolio-grid">
       @foreach($featuredProjects as $project)
-        <div class="portfolio-card reveal">
-          <div class="portfolio-image-wrap">
-            @if($project->getFirstMedia('images'))
-              {{ $project->getFirstMedia('images')->img()->attributes(['alt' => $project->name, 'loading' => 'eager', 'decoding' => 'async']) }}
-            @else
-              <img src="{{ $project->featured_image_url }}" alt="{{ $project->name }}" loading="eager" decoding="async">
-            @endif
-          </div>
-          <div class="portfolio-body">
-            <div class="portfolio-title-row">
-              <div class="portfolio-client-logo">
-                <img src="{{ $project->logo_url ?? asset('images/Logo.svg') }}" alt="{{ $project->name }} Logo" loading="eager" decoding="async">
-              </div>
-              <h4>{{ $project->name }}</h4>
-            </div>
-            <div class="portfolio-location">
-              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              {{ $project->location }}
-            </div>
-            <div class="portfolio-meta">
-              <span class="label">Capacity</span>
-              <span class="val">{{ $project->formatted_capacity }}</span>
-            </div>
-          </div>
-        </div>
+        <livewire:project-card :key="'feat-'.$project->id" :project="$project" class="reveal" />
       @endforeach
     </div>
 

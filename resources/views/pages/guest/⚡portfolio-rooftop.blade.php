@@ -26,36 +26,30 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar Portfolio - Niva Ecotech')
             Transforming idle commercial &amp; industrial roof space into high-yield clean electricity generators across India.
         </p>
     </div>
-</section>
-
-@php
-$dbRooftops = \App\Models\Project::rooftop()->published()->ordered()->get();
-$rooftopProjects = $dbRooftops->map(function ($p) {
-    return [
-        'id' => $p->id,
-        'name' => $p->name,
-        'location' => $p->location,
-        'capacity' => $p->capacity_display ?: ($p->capacity_kwp . ' ' . $p->unit),
-        'logo' => $p->logo_url ?? asset('images/Logo.svg'),
-        'image' => $p->featured_image_url,
-    ];
-})->toArray();
+</section>@php
+$rooftopProjects = \App\Models\Project::with('media')->rooftop()->published()->ordered()->get();
 
 $rooftopPreloadImages = [];
-foreach ($rooftopProjects as $project) {
-    if (!empty($project['image'])) {
-        $rooftopPreloadImages[] = $project['image'];
+if ($rooftopProjects->isNotEmpty()) {
+    foreach ($rooftopProjects as $project) {
+        if (!empty($project->featured_image_url)) {
+            $rooftopPreloadImages[] = $project->featured_image_url;
+        }
+        if (!empty($project->logo_url)) {
+            $rooftopPreloadImages[] = $project->logo_url;
+        }
     }
-    if (!empty($project['logo'])) {
-        $rooftopPreloadImages[] = $project['logo'];
-    }
+} else {
+    $rooftopPreloadImages[] = asset('images/rooftop_solar_banner.png');
 }
-$rooftopPreloadImages = array_values(array_unique($rooftopPreloadImages));
+$rooftopPreloadImages = array_values(array_unique(array_filter($rooftopPreloadImages)));
 @endphp
 
 @push('preload')
-    <link rel="preload" as="image" href="{{ $rooftopProjects[0]['image'] }}" fetchpriority="high">
-    <link rel="preload" as="image" href="{{ $rooftopProjects[0]['logo'] }}">
+    <link rel="preload" as="image" href="{{ $rooftopProjects->isNotEmpty() ? $rooftopProjects[0]->featured_image_url : asset('images/rooftop_solar_banner.png') }}" fetchpriority="high">
+    @if($rooftopProjects->isNotEmpty() && !empty($rooftopProjects[0]->logo_url))
+        <link rel="preload" as="image" href="{{ $rooftopProjects[0]->logo_url }}">
+    @endif
     <script>
         (function() {
             var rooftopImgs = @json($rooftopPreloadImages);
@@ -79,31 +73,15 @@ $rooftopPreloadImages = array_values(array_unique($rooftopPreloadImages));
 
         <!-- Projects Grid -->
         <div class="portfolio-grid" id="projects-grid">
-            <template x-for="(project, index) in paginatedProjects" :key="index">
-                <div class="portfolio-card reveal in">
-                    <div class="portfolio-image-wrap">
-                        <img :src="project.image" :alt="project.name"
-                            x-on:error="$el.src = '{{ asset('images/rooftop_solar_banner.png') }}'" loading="eager" decoding="async">
-                    </div>
-                    <div class="portfolio-body">
-                        <div class="portfolio-title-row">
-                            <div class="portfolio-client-logo">
-                                <img :src="project.logo" :alt="project.name + ' Logo'"
-                                    x-on:error="$el.src = '{{ asset('images/Logo.svg') }}'" loading="eager" decoding="async">
-                            </div>
-                            <h4 x-text="project.name" style="font-size: 14px; line-height: 1.25;"></h4>
-                        </div>
-                        <div class="portfolio-location">
-                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span x-text="project.location"></span>
-                        </div>
-                        <div class="portfolio-meta">
-                            <span class="label">Capacity</span>
-                            <span class="val" x-html="formatCapacity(project.capacity)"></span>
-                        </div>
-                    </div>
-                </div>
-            </template>
+            @foreach($rooftopProjects as $index => $project)
+                <livewire:project-card
+                    :key="'rooftop-'.$project->id"
+                    :project="$project"
+                    class="reveal in"
+                    x-show="Math.floor({{ $index }} / itemsPerPage) + 1 === currentPage"
+                    :style="$index >= 12 ? 'display: none;' : ''"
+                />
+            @endforeach
         </div>
 
         <!-- Pagination Controls -->
@@ -158,26 +136,12 @@ $rooftopPreloadImages = array_values(array_unique($rooftopPreloadImages));
             function initRooftopProjects() {
                 if (window.Alpine) {
                     Alpine.data('rooftopProjectsData', () => ({
-                        projects: @json($rooftopProjects, JSON_UNESCAPED_SLASHES),
                         currentPage: 1,
                         itemsPerPage: 12,
+                        totalProjects: {{ $rooftopProjects->count() }},
 
                         get totalPages() {
-                            return Math.ceil(this.projects.length / this.itemsPerPage);
-                        },
-
-                        get paginatedProjects() {
-                            const start = (this.currentPage - 1) * this.itemsPerPage;
-                            const end = start + this.itemsPerPage;
-                            return this.projects.slice(start, end);
-                        },
-
-                        formatCapacity(capacity) {
-                            const parts = capacity.match(/([\d\.]+)\s*(\w+)/);
-                            if (parts) {
-                                return `${parts[1]} <small style="color:var(--copper);font-weight:600;font-size:11px;">${parts[2]}</small>`;
-                            }
-                            return capacity;
+                            return Math.ceil(this.totalProjects / this.itemsPerPage);
                         }
                     }));
                 }

@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Project;
 use App\Models\Testimonial;
+use Database\Seeders\PortfolioProjectSeeder;
 use Database\Seeders\TestimonialSeeder;
 
 test('returns a successful response and contains login link in guest footer', function () {
@@ -74,6 +76,10 @@ test('welcome page renders newly added rooftop and open access clients in marque
 });
 
 test('rooftop portfolio page renders newly added rooftop clients', function () {
+    if (Project::where('system_type', 'rooftop')->count() === 0) {
+        $this->seed(PortfolioProjectSeeder::class);
+    }
+
     $response = $this->get(route('guest.portfolio.rooftop'));
 
     $response->assertOk()
@@ -84,6 +90,10 @@ test('rooftop portfolio page renders newly added rooftop clients', function () {
 });
 
 test('solar parks portfolio page renders open access clients and category filter', function () {
+    if (Project::where('system_type', 'solar_park')->count() === 0) {
+        $this->seed(PortfolioProjectSeeder::class);
+    }
+
     $response = $this->get(route('guest.portfolio.solar-parks'));
 
     $response->assertOk()

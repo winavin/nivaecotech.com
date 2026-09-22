@@ -2548,6 +2548,117 @@ body.menu-locked {
   transform: scale(1.06);
 }
 
+.portfolio-carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.portfolio-carousel-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.portfolio-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(10, 22, 20, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+  z-index: 7;
+}
+
+.portfolio-card:hover .portfolio-carousel-arrow {
+  opacity: 0.85;
+  pointer-events: auto;
+}
+
+.portfolio-carousel-arrow:hover {
+  opacity: 1 !important;
+  background: rgba(10, 22, 20, 0.95);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.portfolio-carousel-prev {
+  left: 8px;
+}
+
+.portfolio-carousel-next {
+  right: 8px;
+}
+
+.portfolio-carousel-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  z-index: 7;
+}
+
+.portfolio-carousel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.portfolio-carousel-dot.active {
+  width: 18px;
+  background: #ffffff;
+}
+
+.portfolio-carousel-count {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(10, 22, 20, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.portfolio-card:hover .portfolio-carousel-count {
+  opacity: 0.3;
+}
+
 .portfolio-body {
   padding: 18px 20px;
   display: flex;
