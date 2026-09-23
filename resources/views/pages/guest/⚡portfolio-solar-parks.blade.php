@@ -53,7 +53,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] 
 <section class="hero" style="padding-bottom: 50px;">
     <div class="panel-grid"></div>
     <div class="wrap" style="position: relative; text-align: center;">
-        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Utility Scale · Open Access · High PR</p>
+        <p class="eyebrow" style="color:var(--amber-soft); justify-content: center;">Utility Scale &middot; Open Access &middot; High PR</p>
         <h1 style="font-size: clamp(32px, 4.5vw, 54px); margin-bottom: 16px;">
             Solar Parks <em>Portfolio</em>
         </h1>
@@ -80,6 +80,73 @@ new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] 
     </script>
 @endpush
 
+@push('styles')
+    <style>
+        .portfolio-filter-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .portfolio-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 24px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(14, 38, 35, 0.16);
+            background: var(--white);
+            color: var(--deep);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 2px 5px rgba(10, 22, 20, 0.04);
+            user-select: none;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
+        .portfolio-filter-btn:hover:not(.active) {
+            border-color: var(--amber);
+            color: var(--copper);
+            background: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(238, 117, 50, 0.14);
+        }
+        .portfolio-filter-btn.active {
+            background: var(--deep);
+            color: var(--white);
+            border-color: var(--deep);
+            box-shadow: 0 4px 14px rgba(14, 38, 35, 0.25);
+            cursor: default;
+        }
+        .portfolio-filter-btn .filter-count {
+            font-family: var(--font-mono, monospace);
+            font-size: 11.5px;
+            font-weight: 600;
+            opacity: 0.85;
+        }
+        .portfolio-filter-btn.active .filter-count {
+            color: var(--amber-soft);
+            opacity: 1;
+        }
+        @media (max-width: 640px) {
+            .portfolio-filter-group {
+                gap: 10px;
+                margin-top: 20px;
+            }
+            .portfolio-filter-btn {
+                padding: 7px 18px;
+                font-size: 11.5px;
+            }
+        }
+    </style>
+@endpush
+
 <!-- Main Content Section -->
 <section class="light" style="background: var(--paper);" x-data="{ activeFilter: 'all' }">
     <div class="wrap">
@@ -89,24 +156,30 @@ new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] 
             <p>High-voltage evacuation, open access wheeling, Tier-1 inverters, and continuous SCADA diagnostics.</p>
 
             <!-- Category Filter Tabs -->
-            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 24px; flex-wrap: wrap;">
+            <div class="portfolio-filter-group">
                 <button type="button"
                     @click="activeFilter = 'all'"
-                    style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
-                    :style="activeFilter === 'all' ? 'background: var(--deep); color: var(--white); border: 1px solid var(--deep);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
-                    All Projects ({{ $this->solarParks->count() }})
+                    class="portfolio-filter-btn"
+                    :class="{ 'active': activeFilter === 'all' }"
+                    aria-label="Filter all projects">
+                    <span>All Projects</span>
+                    <span class="filter-count">({{ $this->solarParks->count() }})</span>
                 </button>
                 <button type="button"
                     @click="activeFilter = 'Open Access'"
-                    style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
-                    :style="activeFilter === 'Open Access' ? 'background: var(--copper); color: var(--white); border: 1px solid var(--copper);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
-                    Open Access Solar ({{ $this->solarParks->where('execution_type', 'Open Access')->count() }})
+                    class="portfolio-filter-btn"
+                    :class="{ 'active': activeFilter === 'Open Access' }"
+                    aria-label="Filter open access solar projects">
+                    <span>Open Access Solar</span>
+                    <span class="filter-count">({{ $this->solarParks->where('execution_type', 'Open Access')->count() }})</span>
                 </button>
                 <button type="button"
                     @click="activeFilter = 'Utility Scale'"
-                    style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
-                    :style="activeFilter === 'Utility Scale' ? 'background: var(--deep); color: var(--white); border: 1px solid var(--deep);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
-                    Utility Scale Parks ({{ $this->solarParks->where('execution_type', 'Utility Scale')->count() }})
+                    class="portfolio-filter-btn"
+                    :class="{ 'active': activeFilter === 'Utility Scale' }"
+                    aria-label="Filter utility scale parks">
+                    <span>Utility Scale Parks</span>
+                    <span class="filter-count">({{ $this->solarParks->where('execution_type', 'Utility Scale')->count() }})</span>
                 </button>
             </div>
         </div>

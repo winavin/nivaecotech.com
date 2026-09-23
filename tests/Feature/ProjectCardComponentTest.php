@@ -10,7 +10,7 @@ test('project card renders single image project without carousel controls', func
         'name' => 'Single Image Solar Park',
         'location' => 'Pune, Maharashtra',
         'capacity_kwp' => 5000,
-        'capacity_display' => '5.00 MWp',
+        'capacity_display' => '5.00 MW',
         'execution_type' => 'Utility Scale',
         'publish_status' => 'published',
     ]);
@@ -19,7 +19,7 @@ test('project card renders single image project without carousel controls', func
         ->assertSee('Single Image Solar Park')
         ->assertSee('Pune, Maharashtra')
         ->assertSee('5.00')
-        ->assertSee('MWp')
+        ->assertSee('MW')
         ->assertSee('Utility Scale')
         ->assertDontSee('portfolio-carousel-track')
         ->assertDontSee('portfolio-carousel-arrow');
@@ -32,7 +32,7 @@ test('project card renders multi-image carousel with pause on hover and infinite
         'name' => 'Multi Image Solar Complex',
         'location' => 'Dhule, Maharashtra',
         'capacity_kwp' => 12000,
-        'capacity_display' => '12.00 MWh',
+        'capacity_display' => '12.00 MW',
         'execution_type' => 'Open Access',
         'publish_status' => 'published',
     ]);
@@ -58,7 +58,7 @@ test('project card renders multi-image carousel with pause on hover and infinite
         ->assertSee('x-on:mouseleave="resumeCarousel()"', false)
         ->assertSee('this.activeImage = (this.activeImage + 1) % this.totalImages', false)
         ->assertSee('12.00')
-        ->assertSee('MWh');
+        ->assertSee('MW');
 });
 
 test('project card supports array data source', function () {
@@ -66,7 +66,7 @@ test('project card supports array data source', function () {
         'title' => 'Array Solar Project',
         'location' => 'Nagpur, Maharashtra',
         'capacity' => '2.50',
-        'unit' => 'MWp',
+        'unit' => 'MW',
         'type' => 'Open Access',
         'images' => [
             asset('images/portfolio/solar-park-1.jpg'),

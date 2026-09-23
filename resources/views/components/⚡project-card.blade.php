@@ -70,11 +70,17 @@ new class extends Component
             $capacityRaw = trim($cap.' '.$unit);
         }
 
+        $capacityRaw = str_replace(['MWh', 'MWp', 'mwh', 'mwp'], 'MW', $capacityRaw);
+
         $this->capacityVal = $capacityRaw;
         $this->capacityUnit = '';
         if (preg_match('/^([\d\.,]+)\s*(.*)$/', trim($capacityRaw), $matches)) {
             $this->capacityVal = $matches[1];
             $this->capacityUnit = $matches[2];
+        }
+
+        if (in_array(strtolower($this->capacityUnit), ['mwh', 'mwp', 'mw'])) {
+            $this->capacityUnit = 'MW';
         }
 
         if ($isModel) {

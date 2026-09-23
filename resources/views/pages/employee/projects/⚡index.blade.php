@@ -189,13 +189,13 @@ new #[Title('Solar Projects Management')] class extends Component {
 
         return [
             'total_projects' => $totalProjects,
-            'total_capacity' => $totalCapacityKwp >= 1000 ? number_format($totalCapacityKwp / 1000, 2) . ' MWp' : number_format($totalCapacityKwp, 0) . ' kWp',
+            'total_capacity' => $totalCapacityKwp >= 1000 ? number_format($totalCapacityKwp / 1000, 2) . ' MW' : number_format($totalCapacityKwp, 0) . ' kWp',
             'capex_count' => $capexCount,
-            'capex_capacity' => $capexKwp >= 1000 ? number_format($capexKwp / 1000, 2) . ' MWp' : number_format($capexKwp, 0) . ' kWp',
+            'capex_capacity' => $capexKwp >= 1000 ? number_format($capexKwp / 1000, 2) . ' MW' : number_format($capexKwp, 0) . ' kWp',
             'opex_count' => $opexCount,
-            'opex_capacity' => $opexKwp >= 1000 ? number_format($opexKwp / 1000, 2) . ' MWp' : number_format($opexKwp, 0) . ' kWp',
+            'opex_capacity' => $opexKwp >= 1000 ? number_format($opexKwp / 1000, 2) . ' MW' : number_format($opexKwp, 0) . ' kWp',
             'maintenance_count' => $maintenanceCount,
-            'maintenance_capacity' => $maintenanceKwp >= 1000 ? number_format($maintenanceKwp / 1000, 2) . ' MWp' : number_format($maintenanceKwp, 0) . ' kWp',
+            'maintenance_capacity' => $maintenanceKwp >= 1000 ? number_format($maintenanceKwp / 1000, 2) . ' MW' : number_format($maintenanceKwp, 0) . ' kWp',
         ];
     }
 
@@ -452,7 +452,7 @@ new #[Title('Solar Projects Management')] class extends Component {
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <x-input label="Client / Customer Name" wire:model="client_name" placeholder="e.g. Tata Power Solar / Green Corp" required />
                 <x-input label="Location / City & State" wire:model="location" placeholder="e.g. Charanka, Gujarat" required />
-                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" placeholder="e.g. 5000 (for 5MWp)" required hint="1000 kWp = 1 MWp" />
+                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" placeholder="e.g. 5000 (for 5MW)" required hint="1000 kWp = 1 MW" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

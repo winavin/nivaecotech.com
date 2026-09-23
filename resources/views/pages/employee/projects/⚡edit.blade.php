@@ -187,7 +187,7 @@ new #[Title('Edit Solar Project')] class extends Component {
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <x-input label="Client / Customer Name" wire:model="client_name" placeholder="e.g. Tata Power Solar / Green Corp" />
                 <x-input label="Location / City & State" wire:model="location" placeholder="e.g. Charanka, Gujarat" />
-                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" placeholder="e.g. 5000 (for 5MWp)" hint="1000 kWp = 1 MWp" />
+                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" placeholder="e.g. 5000 (for 5MW)" hint="1000 kWp = 1 MW" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

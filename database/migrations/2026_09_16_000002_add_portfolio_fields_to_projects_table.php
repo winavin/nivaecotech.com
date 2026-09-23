@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('publish_status', 20)->default('published')->after('status')->index();
             $table->string('capacity_display', 50)->nullable()->after('capacity_kwp');
             $table->string('execution_type', 50)->nullable()->after('system_type');
-            $table->string('unit', 20)->default('MWh')->after('capacity_display');
+            $table->string('unit', 20)->default('MW')->after('capacity_display');
             $table->boolean('is_featured')->default(false)->after('publish_status')->index();
             $table->integer('sort_order')->default(0)->after('is_featured')->index();
             $table->string('client_logo')->nullable()->after('description');

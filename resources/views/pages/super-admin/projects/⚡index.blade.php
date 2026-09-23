@@ -31,7 +31,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
     public string $location = '';
     public ?float $capacity_kwp = null;
     public string $capacity_display = '';
-    public string $unit = 'MWh';
+    public string $unit = 'MW';
     public string $publish_status = 'published'; // 'published', 'draft'
     public bool $is_featured = false;
     public int $sort_order = 0;
@@ -90,7 +90,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
         $this->location = $project->location;
         $this->capacity_kwp = (float) $project->capacity_kwp;
         $this->capacity_display = $project->capacity_display ?? '';
-        $this->unit = $project->unit ?? 'MWh';
+        $this->unit = $project->unit ?? 'MW';
         $this->publish_status = $project->publish_status;
         $this->is_featured = (bool) $project->is_featured;
         $this->sort_order = (int) $project->sort_order;
@@ -254,7 +254,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
         $this->location = '';
         $this->capacity_kwp = null;
         $this->capacity_display = '';
-        $this->unit = 'MWh';
+        $this->unit = 'MW';
         $this->publish_status = 'published';
         $this->is_featured = false;
         $this->sort_order = 0;
@@ -430,7 +430,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
                                         <img src="{{ $item->logo_url }}" alt="Logo" class="w-4 h-4 object-contain inline-block rounded">
                                     @endif
                                     <span>{{ $item->client_name }}</span>
-                                    <span class="opacity-50">·</span>
+                                    <span class="opacity-50">&middot;</span>
                                     <span class="font-mono text-[11px] opacity-60">{{ $item->code }}</span>
                                 </div>
                             </td>
@@ -540,7 +540,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
             <!-- Capacity kWp & Display -->
             <div class="grid grid-cols-2 gap-2">
                 <x-input label="Capacity (kWp) *" type="number" step="0.01" wire:model="capacity_kwp" placeholder="e.g. 4000" required />
-                <x-input label="Capacity Display Text" wire:model="capacity_display" placeholder="e.g. 4.00 MWh" />
+                <x-input label="Capacity Display Text" wire:model="capacity_display" placeholder="e.g. 4.00 MW" />
             </div>
 
             <!-- Publish Status -->

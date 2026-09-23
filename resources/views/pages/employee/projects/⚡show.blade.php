@@ -279,7 +279,7 @@ new #[Title('Solar Project Overview & Attached Teams')] class extends Component 
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <x-input label="Location / City & State" wire:model="location" required />
-                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" required hint="1000 kWp = 1 MWp" />
+                <x-input label="Capacity (in kWp)" type="number" step="0.01" wire:model="capacity_kwp" required hint="1000 kWp = 1 MW" />
                 
                 <div>
                     <label class="block text-sm font-medium mb-1">Status <span class="text-error">*</span></label>

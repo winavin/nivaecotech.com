@@ -221,11 +221,11 @@ class Project extends Model implements HasMedia
     public function getFormattedCapacityAttribute(): string
     {
         if (! empty($this->capacity_display)) {
-            return $this->capacity_display;
+            return str_replace(['MWh', 'MWp', 'mwh', 'mwp'], 'MW', $this->capacity_display);
         }
 
         if ($this->capacity_kwp >= 1000) {
-            return number_format($this->capacity_kwp / 1000, 2).' MWp';
+            return number_format($this->capacity_kwp / 1000, 2).' MW';
         }
 
         return number_format($this->capacity_kwp, 0).' kWp';
