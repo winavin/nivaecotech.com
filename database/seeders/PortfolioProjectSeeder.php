@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\ClientBusiness;
 use App\Models\Project;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -80,6 +81,27 @@ class PortfolioProjectSeeder extends Seeder
         }
 
         $responsiveGenerator = app(ResponsiveImageGenerator::class);
+
+        $clientAliases = [
+            'MENON PISTONS & RINGS' => 'Menon Pistons and Rings',
+            'PRECISION CAMSHAFT LIMITED' => 'Precision Camshafts Limited',
+            'SHRI POWER- SP COLLEGE' => 'Shri Power - SP College',
+            'SEINUMERO NIRMAN PRIVATE LIMITED' => 'Seinumero Nirman',
+            'ADM JOINFLEX PRIVATE LIMITED' => 'ADM Joinflex',
+            'SAMUDRA ELECTRONICS PRIVATE LIMITED' => 'Samudra Electronics',
+            'SAPRE AUTO ANCILARY' => 'Sapre Auto Ancillary',
+        ];
+
+        $allClients = ClientBusiness::all();
+        $resolveClient = function (string $rawName) use ($allClients, $clientAliases): ?ClientBusiness {
+            $normalized = strtoupper(trim($rawName));
+            $target = $clientAliases[$normalized] ?? $rawName;
+
+            return $allClients->first(function ($client) use ($target, $normalized) {
+                return strcasecmp($client->name, $target) === 0
+                    || strcasecmp($client->name, $normalized) === 0;
+            });
+        };
 
         // 3. Define Solar Parks
         $solarParks = [
@@ -296,10 +318,12 @@ class PortfolioProjectSeeder extends Seeder
         foreach ($solarParks as $index => $sp) {
             $code = sprintf('PRJ-PARK-%03d', $index + 1);
             $slug = Str::slug($sp['title'].'-solar-park');
+            $matchedClient = $resolveClient($sp['title']);
 
             $project = Project::updateOrCreate(
                 ['code' => $code],
                 [
+                    'client_business_id' => $matchedClient?->id,
                     'name' => $sp['title'],
                     'slug' => $slug,
                     'type' => 'capex',
@@ -462,10 +486,12 @@ class PortfolioProjectSeeder extends Seeder
             // Hotel Mahendra is draft as requested
             $isDraft = (strtoupper(trim($rp['name'])) === 'HOTEL MAHENDRA');
             $imgName = $rooftopImagesCycle[$index % count($rooftopImagesCycle)];
+            $matchedClient = $resolveClient($rp['name']);
 
             $project = Project::updateOrCreate(
                 ['code' => $code],
                 [
+                    'client_business_id' => $matchedClient?->id,
                     'name' => $rp['name'],
                     'slug' => $slug,
                     'type' => 'capex',

@@ -50,6 +50,7 @@ class Project extends Model implements HasMedia
     ];
 
     protected $fillable = [
+        'client_business_id',
         'code',
         'name',
         'slug',
@@ -107,6 +108,11 @@ class Project extends Model implements HasMedia
 
         $this->addMediaCollection('logo')
             ->singleFile();
+    }
+
+    public function clientBusiness(): BelongsTo
+    {
+        return $this->belongsTo(ClientBusiness::class, 'client_business_id');
     }
 
     public function department(): BelongsTo
@@ -291,6 +297,11 @@ class Project extends Model implements HasMedia
      */
     public function getLogoUrlAttribute(): ?string
     {
+        $clientLogo = $this->clientBusiness?->getFirstMediaUrl('logo');
+        if (! empty($clientLogo)) {
+            return $clientLogo;
+        }
+
         $mediaUrl = $this->getFirstMediaUrl('logo');
         if (! empty($mediaUrl)) {
             return $mediaUrl;

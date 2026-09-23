@@ -23,6 +23,7 @@ new #[Title('Client Businesses Management')] class extends Component {
     public string $address = '';
     public string $notes = '';
     public ?int $owner_id = null;
+    public bool $show_on_welcome = false;
 
     // Contact Form Modal State
     public bool $contactModal = false;
@@ -54,6 +55,7 @@ new #[Title('Client Businesses Management')] class extends Component {
             'address' => 'nullable|string',
             'notes' => 'nullable|string',
             'owner_id' => 'nullable|exists:users,id',
+            'show_on_welcome' => 'boolean',
         ]);
 
         ClientBusiness::create([
@@ -64,6 +66,7 @@ new #[Title('Client Businesses Management')] class extends Component {
             'address' => $this->address ?: null,
             'notes' => $this->notes ?: null,
             'owner_id' => $this->owner_id ?: auth()->id(),
+            'show_on_welcome' => $this->show_on_welcome,
         ]);
 
         $this->businessModal = false;
@@ -113,6 +116,7 @@ new #[Title('Client Businesses Management')] class extends Component {
         $this->address = '';
         $this->notes = '';
         $this->owner_id = null;
+        $this->show_on_welcome = false;
         $this->resetValidation();
     }
 
@@ -131,7 +135,7 @@ new #[Title('Client Businesses Management')] class extends Component {
     public function businesses()
     {
         return ClientBusiness::query()
-            ->with(['owner'])
+            ->with(['owner', 'media'])
             ->withCount(['contacts', 'leads'])
             ->when($this->search, function ($query) {
                 $query->where('name', 'like', '%'.$this->search.'%')
@@ -188,13 +192,25 @@ new #[Title('Client Businesses Management')] class extends Component {
                         <tr onclick="Livewire.navigate('{{ route('client-businesses.show', $biz->id) }}')" 
                             class="hover:bg-base-200/50 cursor-pointer transition">
                             <td>
-                                <div>
-                                    <a href="{{ route('client-businesses.show', $biz->id) }}" wire:navigate class="text-sm font-bold text-base-content hover:text-primary hover:underline block">
-                                        {{ $biz->name }}
-                                    </a>
-                                    @if($biz->website)
-                                        <span class="text-[11px] text-gray-400 block">{{ $biz->website }}</span>
+                                <div class="flex items-center gap-3">
+                                    @if($biz->getFirstMedia('logo'))
+                                        <div class="w-10 h-8 rounded border border-neutral-200 dark:border-neutral-700 bg-white p-0.5 flex items-center justify-center shrink-0">
+                                            <img src="{{ $biz->getFirstMediaUrl('logo') }}" alt="{{ $biz->name }}" class="max-h-full max-w-full object-contain">
+                                        </div>
                                     @endif
+                                    <div>
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <a href="{{ route('client-businesses.show', $biz->id) }}" wire:navigate class="text-sm font-bold text-base-content hover:text-primary hover:underline">
+                                                {{ $biz->name }}
+                                            </a>
+                                            @if($biz->show_on_welcome)
+                                                <span class="badge badge-success badge-xs font-semibold">Marquee</span>
+                                            @endif
+                                        </div>
+                                        @if($biz->website)
+                                            <span class="text-[11px] text-gray-400 block">{{ $biz->website }}</span>
+                                        @endif
+                                    </div>
                                 </div>
                             </td>
                             <td>
@@ -269,6 +285,10 @@ new #[Title('Client Businesses Management')] class extends Component {
 
             <x-textarea label="Office Address" wire:model="address" placeholder="Corporate address, city, state..." rows="2" />
             <x-textarea label="Notes & Background" wire:model="notes" placeholder="Special requirements, industry background..." rows="2" />
+
+            <div class="pt-2">
+                <x-checkbox label="Feature in Welcome Page Marquee" wire:model="show_on_welcome" hint="Enable to include this client in the homepage client marquee scroller." />
+            </div>
         </div>
 
         <x-slot:actions>

@@ -9,7 +9,7 @@ new class extends Component {
      */
     public function with(): array
     {
-        $activeTestimonials = Testimonial::query()->active()->ordered()->get();
+        $activeTestimonials = Testimonial::query()->with(['clientBusiness.media'])->active()->ordered()->get();
 
         if ($activeTestimonials->isNotEmpty()) {
             $row1Models = $activeTestimonials->where('row', 1);

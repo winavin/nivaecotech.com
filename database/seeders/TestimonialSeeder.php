@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\ClientBusiness;
 use App\Models\Testimonial;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +13,18 @@ class TestimonialSeeder extends Seeder
      */
     public function run(): void
     {
+        $businessMap = [
+            'Menon Pistons Ltd.' => 'Menon Pistons',
+            'Sanstar Ltd.' => 'Sanstar',
+            'Precision Camshafts Limited' => 'Precision Camshafts Limited',
+            'Mayura Steels Pvt. Ltd.' => 'Mayura Steels',
+            'Siddhivinayak Hospital' => 'Siddhivinayak Hospital',
+            'Menon Piston Rings Pvt. Ltd.' => 'Menon Pistons and Rings',
+            'Finolex Plasson Industries' => 'Finolex Plasson',
+            'Kasturi Foundry' => 'Kasturi Foundry',
+            'Deeksha Exports Pvt. Ltd.' => 'Deeksha Exports',
+        ];
+
         $testimonials = [
             // Row 1 Testimonials
             [
@@ -154,6 +167,12 @@ class TestimonialSeeder extends Seeder
         ];
 
         foreach ($testimonials as $data) {
+            $businessName = $businessMap[$data['company']] ?? $data['company'];
+            $clientBusiness = ClientBusiness::where('name', $businessName)->first();
+            if ($clientBusiness) {
+                $data['client_business_id'] = $clientBusiness->id;
+            }
+
             Testimonial::updateOrCreate(
                 ['company' => $data['company'], 'author' => $data['author']],
                 $data

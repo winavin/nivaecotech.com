@@ -14,7 +14,7 @@ new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] 
     #[Computed]
     public function solarParks(): Collection
     {
-        return Project::with('media')->solarParks()->published()->ordered()->get();
+        return Project::with(['media', 'clientBusiness.media'])->solarParks()->published()->ordered()->get();
     }
 
     /**

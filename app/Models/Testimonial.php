@@ -6,6 +6,7 @@ use Database\Factories\TestimonialFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -35,6 +36,7 @@ class Testimonial extends Model
     use HasFactory;
 
     protected $fillable = [
+        'client_business_id',
         'author',
         'role',
         'company',
@@ -63,6 +65,11 @@ class Testimonial extends Model
             'sort_order' => 'integer',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function clientBusiness(): BelongsTo
+    {
+        return $this->belongsTo(ClientBusiness::class, 'client_business_id');
     }
 
     /**
@@ -151,6 +158,11 @@ class Testimonial extends Model
      */
     public function getLogoUrlAttribute(): ?string
     {
+        $clientLogo = $this->clientBusiness?->getFirstMediaUrl('logo');
+        if (! empty($clientLogo)) {
+            return $clientLogo;
+        }
+
         if (empty($this->logo)) {
             return null;
         }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ClientBusiness;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Support\Str;
@@ -24,6 +25,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
     public bool $modalOpen = false;
     public ?int $editingId = null;
 
+    public ?int $client_business_id = null;
     public string $name = '';
     public string $client_name = '';
     public string $system_type = 'solar_park'; // 'solar_park', 'rooftop', 'ground_mounted'
@@ -83,6 +85,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
         $project = Project::findOrFail($id);
 
         $this->editingId = $project->id;
+        $this->client_business_id = $project->client_business_id;
         $this->name = $project->name;
         $this->client_name = $project->client_name;
         $this->system_type = $project->system_type;
@@ -116,6 +119,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
     public function save(): void
     {
         $this->validate([
+            'client_business_id' => 'nullable|exists:client_businesses,id',
             'name' => 'required|string|max:255',
             'client_name' => 'required|string|max:255',
             'system_type' => 'required|string|in:solar_park,rooftop,ground_mounted,floating,hybrid',
@@ -145,6 +149,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
             $project->status = 'completed';
         }
 
+        $project->client_business_id = $this->client_business_id;
         $project->name = $this->name;
         $project->slug = Str::slug($this->name.'-'.$this->system_type);
         $project->client_name = $this->client_name;
@@ -247,6 +252,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
     public function resetForm(): void
     {
         $this->editingId = null;
+        $this->client_business_id = null;
         $this->name = '';
         $this->client_name = '';
         $this->system_type = 'solar_park';
@@ -264,6 +270,27 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
         $this->existingLogoUrl = null;
         $this->existingGallery = [];
         $this->resetValidation();
+    }
+
+    public function updatedClientBusinessId(?int $id): void
+    {
+        if ($id && ($client = ClientBusiness::find($id))) {
+            if (empty($this->client_name) || $this->client_name === '') {
+                $this->client_name = $client->name;
+            }
+            if (empty($this->name) || $this->name === '') {
+                $this->name = $client->name;
+            }
+            if ($client->getFirstMediaUrl('logo')) {
+                $this->existingLogoUrl = $client->getFirstMediaUrl('logo');
+            }
+        }
+    }
+
+    #[Computed]
+    public function clientBusinesses()
+    {
+        return ClientBusiness::orderBy('name')->get();
     }
 
     #[Computed]
@@ -512,6 +539,18 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
     <!-- Create / Edit Modal -->
     <x-modal wire:model="modalOpen" title="{{ $editingId ? 'Edit Solar Project' : 'Add New Solar Project' }}" class="max-w-3xl" separator>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Client Business Link -->
+            <div class="md:col-span-2">
+                <x-select 
+                    label="Linked Client Business (CRM)" 
+                    wire:model.live="client_business_id" 
+                    :options="$this->clientBusinesses" 
+                    placeholder="-- Select a registered client business (or leave blank) --"
+                    option-value="id"
+                    option-label="name"
+                />
+            </div>
+
             <!-- Project Name -->
             <x-input label="Project / Plant Title *" wire:model="name" placeholder="e.g. ARMEE, Menon Pistons" required />
 

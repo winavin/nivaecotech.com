@@ -34,9 +34,10 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
 - Check for existing components to reuse before writing a new one.
 
-## Verification Scripts
+## Verification & Browser Testing
 
 - Do not create verification scripts or tinker when tests cover that functionality and prove they work. Unit and feature tests are more important.
+- **NO AUTOMATIC BROWSER TESTING**: Never launch browser subagents, browser automation, or browser tests for small or routine changes. Only perform browser testing when the user specifically requests it.
 
 ## Application Structure & Architecture
 
@@ -116,6 +117,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Every change must be programmatically tested. Write a new test or update an existing test, then run the affected tests to make sure they pass.
 - Run the minimum number of tests needed to ensure code quality and speed. Use `php artisan test --compact` with a specific filename or filter.
+- **Do NOT run browser tests or launch browser subagents** unless specifically and explicitly requested by the user.
 
 === laravel/core rules ===
 
@@ -170,5 +172,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - The `{name}` argument should not include the test suite directory. Use `php artisan make:test --pest SomeFeatureTest` instead of `php artisan make:test --pest Feature/SomeFeatureTest`.
 - Run tests: `php artisan test --compact` or filter: `php artisan test --compact --filter=testName`.
 - Do NOT delete tests without approval.
+
+=== browser-testing rules ===
+
+# Browser Testing Policy
+
+- DO NOT start browser testing, browser subagents (`browser_subagent`), or automated browser inspection for small or routine changes.
+- Browser testing is strictly forbidden unless the user explicitly requests it.
+- Rely on fast unit/feature tests (`php artisan test --compact`) or allow the user to review frontend changes manually in their own browser.
 
 </laravel-boost-guidelines>

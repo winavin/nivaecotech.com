@@ -23,7 +23,7 @@ new #[Title('Client Business Details')] class extends Component {
 
     public function mount(ClientBusiness $clientBusiness): void
     {
-        $this->clientBusiness = $clientBusiness->load(['owner', 'contacts', 'leads.pipeline', 'leads.stage', 'leads.product', 'leads.project']);
+        $this->clientBusiness = $clientBusiness->load(['owner', 'contacts', 'leads.pipeline', 'leads.stage', 'leads.product', 'leads.project', 'media']);
     }
 
     public function openAddContactModal(): void
@@ -123,7 +123,18 @@ new #[Title('Client Business Details')] class extends Component {
     <!-- Info Overview -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <x-card class="lg:col-span-1 border border-neutral-200 dark:border-neutral-700 space-y-4">
-            <h3 class="text-base font-bold border-b border-neutral-200 dark:border-neutral-700 pb-2">Business Profile</h3>
+            <div class="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-700 pb-2">
+                <h3 class="text-base font-bold">Business Profile</h3>
+                @if($clientBusiness->show_on_welcome)
+                    <span class="badge badge-success badge-sm font-semibold">Welcome Marquee</span>
+                @endif
+            </div>
+
+            @if($clientBusiness->getFirstMedia('logo'))
+                <div class="p-3 bg-neutral-50 dark:bg-neutral-800/40 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-center justify-center">
+                    <img src="{{ $clientBusiness->getFirstMediaUrl('logo') }}" alt="{{ $clientBusiness->name }}" class="h-16 w-auto max-w-[200px] object-contain">
+                </div>
+            @endif
             
             <div class="space-y-3 text-xs">
                 <div>

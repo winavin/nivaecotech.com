@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ClientBusiness;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Support\Facades\File;
@@ -22,6 +23,7 @@ new #[Title('Client Testimonials Management')] class extends Component {
     public bool $modalOpen = false;
     public ?int $editingId = null;
 
+    public ?int $client_business_id = null;
     public string $author = '';
     public string $role = '';
     public string $company = '';
@@ -76,6 +78,7 @@ new #[Title('Client Testimonials Management')] class extends Component {
         $t = Testimonial::findOrFail($id);
 
         $this->editingId = $t->id;
+        $this->client_business_id = $t->client_business_id;
         $this->author = $t->author;
         $this->role = $t->role;
         $this->company = $t->company;
@@ -96,6 +99,7 @@ new #[Title('Client Testimonials Management')] class extends Component {
     public function save(): void
     {
         $this->validate([
+            'client_business_id' => 'nullable|exists:client_businesses,id',
             'author' => 'required|string|max:255',
             'role' => 'required|string|max:255',
             'company' => 'required|string|max:255',
@@ -132,6 +136,7 @@ new #[Title('Client Testimonials Management')] class extends Component {
         Testimonial::updateOrCreate(
             ['id' => $this->editingId],
             [
+                'client_business_id' => $this->client_business_id,
                 'author' => $this->author,
                 'role' => $this->role,
                 'company' => $this->company,
@@ -200,6 +205,7 @@ new #[Title('Client Testimonials Management')] class extends Component {
     private function resetForm(): void
     {
         $this->editingId = null;
+        $this->client_business_id = null;
         $this->author = '';
         $this->role = '';
         $this->company = '';
@@ -215,6 +221,21 @@ new #[Title('Client Testimonials Management')] class extends Component {
         $this->status = 'published';
         $this->is_active = true;
         $this->resetValidation();
+    }
+
+    public function updatedClientBusinessId(?int $id): void
+    {
+        if ($id && ($client = ClientBusiness::find($id))) {
+            if (empty($this->company) || $this->company === '') {
+                $this->company = $client->name;
+            }
+        }
+    }
+
+    #[Computed]
+    public function clientBusinesses()
+    {
+        return ClientBusiness::orderBy('name')->get();
     }
 
     #[Computed]
@@ -484,6 +505,16 @@ new #[Title('Client Testimonials Management')] class extends Component {
     <!-- Create / Edit Modal -->
     <x-modal wire:model="modalOpen" title="{{ $editingId ? 'Edit Client Testimonial' : 'Add New Client Testimonial' }}" class="max-w-2xl">
         <div class="space-y-4">
+            <!-- Client Business Link -->
+            <x-select 
+                label="Associated Client Business (CRM)" 
+                wire:model.live="client_business_id" 
+                :options="$this->clientBusinesses" 
+                placeholder="-- Select a registered client business (or leave blank) --"
+                option-value="id"
+                option-label="name"
+            />
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <x-input label="Author Name *" wire:model="author" placeholder="e.g. Amit Deshpande" required />
                 <x-input label="Role / Designation *" wire:model="role" placeholder="e.g. Vice President" required />

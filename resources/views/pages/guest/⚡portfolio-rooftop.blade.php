@@ -14,7 +14,7 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar Portfolio - Niva Ecotech')
     #[Computed]
     public function rooftopProjects(): Collection
     {
-        return Project::with('media')->rooftop()->published()->ordered()->get();
+        return Project::with(['media', 'clientBusiness.media'])->rooftop()->published()->ordered()->get();
     }
 
     /**
