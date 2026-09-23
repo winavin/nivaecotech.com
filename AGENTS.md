@@ -185,4 +185,17 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Ensure all files are saved in UTF-8 without BOM.
 - Always inspect diffs before concluding turns to prevent unintentional mojibake regressions.
 
+=== page-component-hierarchy rules ===
+
+# Page Component Hierarchy & Modularization
+
+- Keep page templates maintainable, readable, and modular; avoid monolithic page files (>150 lines).
+- Every page with multiple logical sections must follow the co-located directory structure:
+  - Page File: `resources/views/pages/{namespace}/⚡{page-name}.blade.php` (or `{page-name}.blade.php`). Acts as orchestrator for metadata (`#[Layout]`, `#[Title]`), above-the-fold asset preloading (`@push('preload')`), and child component composition.
+  - Page Components Folder: `resources/views/pages/{namespace}/{page-name}/` in the same directory as the page file.
+  - Subcomponent Files: Livewire Single-File Components (SFC) prefixed with `⚡` (e.g. `⚡hero.blade.php`, `⚡about.blade.php`).
+- Reference page subcomponents in Blade using standard Livewire namespaced tag syntax:
+  `<livewire:pages::{namespace}.{page-name}.{component-name} />`
+- Self-contained components: encapsulate component-specific data, queries, or computed properties inside the subcomponent rather than bloating the parent page.
+
 </laravel-boost-guidelines>
