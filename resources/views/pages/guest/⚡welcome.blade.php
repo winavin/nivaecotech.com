@@ -366,8 +366,8 @@ new #[Layout('layouts.guest')] #[Title('Niva Ecotech Pvt. Ltd. — Solar EPC, BE
     <div class="stat-cell"><div class="stat-num">09<sup>+</sup></div><div class="stat-cap">Years Experience</div></div>
     <div class="stat-cell"><div class="stat-num">200<sup>+</sup></div><div class="stat-cap">MW Delivered</div></div>
     <div class="stat-cell"><div class="stat-num">25<sup>+</sup></div><div class="stat-cap">Ground Mounted Clients</div></div>
-    <div class="stat-cell"><div class="stat-num">200<sup>+</sup></div><div class="stat-cap">Rooftop Clients</div></div>
-    <div class="stat-cell"><div class="stat-num">200<sup>+</sup></div><div class="stat-cap">Satisfied Clients</div></div>
+    <div class="stat-cell"><div class="stat-num">150<sup>+</sup></div><div class="stat-cap">Rooftop Clients</div></div>
+    <div class="stat-cell"><div class="stat-num">175<sup>+</sup></div><div class="stat-cap">Satisfied Clients</div></div>
   </div>
 </div>
 
@@ -404,7 +404,7 @@ new #[Layout('layouts.guest')] #[Title('Niva Ecotech Pvt. Ltd. — Solar EPC, BE
         <p class="eyebrow">Why Choose Niva Ecotech?</p>
         <h2 style="margin-bottom:20px;">Financial gains, convenience &amp; <em>future-proof investments.</em></h2>
         <div class="about-copy">
-          <p>At Niva Ecotech, we stand out as your ideal partner in harnessing the power of sustainable energy solutions. With over nine years of experience, 200+ MW delivered, and 25+ Ground Mounted &amp; 200+ Rooftop satisfied clients across India, we build renewable assets designed for superior long-term performance.</p>
+          <p>At Niva Ecotech, we stand out as your ideal partner in harnessing the power of sustainable energy solutions. With over nine years of experience, 200+ MW delivered, and 25+ Ground Mounted &amp; 150+ Rooftop clients, totaling 175+ satisfied clients across India, we build renewable assets designed for superior long-term performance.</p>
           <p>Our expertise, comprehensive services, proven track record, client-centric approach, turnkey convenience, and transparent communication set us apart.</p>
         </div>
         <ul class="about-points">

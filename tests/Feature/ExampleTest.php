@@ -16,7 +16,10 @@ test('returns a successful response and contains login link in guest footer', fu
         ->assertSee('Aniruddha Pandit')
         ->assertSee('Deepak Mundada')
         ->assertSee('Raj Pandit')
-        ->assertSee('Assistant Manager – Projects (Design & Execution)');
+        ->assertSee('Assistant Manager – Projects (Design & Execution)')
+        ->assertSee('150+ Rooftop clients, totaling 175+ satisfied clients across India')
+        ->assertSee('150<sup>+</sup></div><div class="stat-cap">Rooftop Clients</div>', false)
+        ->assertSee('175<sup>+</sup></div><div class="stat-cap">Satisfied Clients</div>', false);
 });
 
 test('welcome page renders infinite scrolling client logos section below hero', function () {
