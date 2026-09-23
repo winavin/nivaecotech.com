@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Team;
+use Illuminate\Database\Eloquent\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 new class extends Component
@@ -19,11 +21,7 @@ new class extends Component
                     session(['current_team_id' => $this->selectedTeamId]);
                 }
             } else {
-                $teams = ($user->isSuperAdmin() || $user->isAdmin())
-                    ? Team::orderBy('name')->get()
-                    : $user->teams()->orderBy('name')->get();
-
-                $firstTeam = $teams->first();
+                $firstTeam = $this->teams->first();
                 if ($firstTeam) {
                     $this->selectedTeamId = $firstTeam->id;
                     $user->switchTeam($firstTeam->id);
@@ -32,6 +30,24 @@ new class extends Component
         } else {
             $this->selectedTeamId = session('current_team_id');
         }
+    }
+
+    /**
+     * @return Collection<int, Team>
+     */
+    #[Computed]
+    public function teams(): Collection
+    {
+        if (! auth()->check()) {
+            return new Collection();
+        }
+
+        /** @var \App\Models\User $user */
+        $user = auth()->user();
+
+        return ($user->isSuperAdmin() || $user->isAdmin())
+            ? Team::orderBy('name')->get()
+            : $user->teams()->orderBy('name')->get();
     }
 
     public function updatedSelectedTeamId($value): void
@@ -52,17 +68,12 @@ new class extends Component
 
 <div class="w-full">
     @auth
-        @php
-            $user = auth()->user();
-            $teams = $user->teams()->orderBy('name')->get();
-        @endphp
-
-        @if($teams->count() > 1)
+        @if($this->teams->count() > 1)
             <div class="form-control w-full space-y-1">
                 <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Current Team</label>
                 <select wire:model.live="selectedTeamId" class="select select-bordered select-xs w-full font-semibold text-xs text-primary bg-base-100 dark:bg-zinc-800 focus:outline-none">
                     <option value="">-- All Teams --</option>
-                    @foreach($teams as $team)
+                    @foreach($this->teams as $team)
                         <option value="{{ $team->id }}">{{ $team->name }}</option>
                     @endforeach
                 </select>

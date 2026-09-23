@@ -1,11 +1,35 @@
 <?php
 
 use App\Models\Blog;
+use App\Models\Project;
+use App\Models\Testimonial;
+use Illuminate\Database\Eloquent\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 new #[Layout('layouts.guest')] #[Title('Niva Ecotech Pvt. Ltd. — Solar EPC, BESS, Open Access & Rooftop Power Plants')] class extends Component {
+    /**
+     * @return Collection<int, Project>
+     */
+    #[Computed]
+    public function featuredProjects(): Collection
+    {
+        $featured = Project::with('media')->featured()->published()->ordered()->take(4)->get();
+        if ($featured->count() < 4) {
+            $needed = 4 - $featured->count();
+            $more = Project::with('media')->published()
+                ->whereNotIn('id', $featured->pluck('id'))
+                ->ordered()
+                ->take($needed)
+                ->get();
+            $featured = $featured->concat($more);
+        }
+
+        return $featured;
+    }
+
     public function with(): array
     {
         $scrollerClients = [
@@ -96,6 +120,141 @@ new #[Layout('layouts.guest')] #[Title('Niva Ecotech Pvt. Ltd. — Solar EPC, BE
             ->take(3)
             ->get();
 
+        $activeTestimonials = Testimonial::query()->active()->ordered()->get();
+
+        if ($activeTestimonials->isNotEmpty()) {
+            $row1Models = $activeTestimonials->where('row', 1);
+            $row2Models = $activeTestimonials->where('row', 2);
+
+            if ($row1Models->isEmpty() && $row2Models->isNotEmpty()) {
+                $row1Models = $row2Models;
+            } elseif ($row2Models->isEmpty() && $row1Models->isNotEmpty()) {
+                $row2Models = $row1Models;
+            }
+
+            $mapTestimonial = function (Testimonial $t): array {
+                return [
+                    'author' => $t->author,
+                    'role' => $t->role,
+                    'company' => $t->company,
+                    'quote' => $t->quote,
+                    'tag' => $t->tag ?? 'Solar EPC',
+                    'metric' => $t->metric ?? 'Clean Energy',
+                    'initials' => $t->avatar_initials,
+                    'logo' => $t->logo ?? 'Logo.svg',
+                    'logo_url' => $t->logo_url ?? asset('images/Logo.svg'),
+                ];
+            };
+
+            $testimonialsRow1 = $row1Models->map($mapTestimonial)->values()->all();
+            $testimonialsRow2 = $row2Models->map($mapTestimonial)->values()->all();
+        } else {
+            $testimonialsRow1 = [
+                [
+                    'quote' => 'Niva Ecotech executed our multi-megawatt captive solar park ahead of schedule with flawless grid synchronization. Their engineering rigor reduced our overall energy tariffs by over 40%.',
+                    'author' => 'Amit Deshpande',
+                    'role' => 'Vice President',
+                    'company' => 'Menon Pistons Ltd.',
+                    'initials' => 'AD',
+                    'logo' => 'menon-pistons.jpg',
+                    'logo_url' => asset('images/clients/menon-pistons.jpg'),
+                    'tag' => '4.8 MW Captive Park',
+                    'metric' => '42% Tariff Cut',
+                ],
+                [
+                    'quote' => 'Transitioning our continuous processing facilities to clean solar power was seamless. Niva’s end-to-end liaisoning with MSEDCL and high-efficiency module engineering exceeded all yield targets.',
+                    'author' => 'Sambhav Chowdhary',
+                    'role' => 'Managing Director',
+                    'company' => 'Sanstar Ltd.',
+                    'initials' => 'SC',
+                    'logo' => 'sanstar.jpg',
+                    'logo_url' => asset('images/clients/sanstar.jpg'),
+                    'tag' => 'Open Access Solar',
+                    'metric' => '6.2 GWh Annual Yield',
+                ],
+                [
+                    'quote' => 'Their turnkey EPC expertise for heavy industrial rooftop solar is unmatched. The customized mounting structures and BESS integration delivered rock-solid stability for our manufacturing lines.',
+                    'author' => 'Ravindra Joshi',
+                    'role' => 'Director & CFO',
+                    'company' => 'Precision Camshafts Limited',
+                    'initials' => 'RJ',
+                    'logo' => 'precision-camshaft-limited.jpg',
+                    'logo_url' => asset('images/clients/precision-camshaft-limited.jpg'),
+                    'tag' => 'Rooftop EPC + BESS',
+                    'metric' => 'Zero Grid Downtime',
+                ],
+                [
+                    'quote' => 'Niva Ecotech’s proactive regulatory approvals and robust string inverter configuration gave us immediate financial ROI and full carbon footprint reduction across our steel plants.',
+                    'author' => 'Chandrashekhar Dolli',
+                    'role' => 'Managing Director',
+                    'company' => 'Mayura Steels Pvt. Ltd.',
+                    'initials' => 'CD',
+                    'logo' => 'mayura-steels-private-limited.jpg',
+                    'logo_url' => asset('images/clients/mayura-steels-private-limited.jpg'),
+                    'tag' => '2.5 MW Ground Mount',
+                    'metric' => '100% Green Compliance',
+                ],
+                [
+                    'quote' => 'Healthcare requires zero power interruptions. Niva Ecotech engineered a bespoke rooftop solar system with smart hybrid storage that powers our critical care facilities sustainably.',
+                    'author' => 'Dr. Rahul Shinde',
+                    'role' => 'Director',
+                    'company' => 'Siddhivinayak Hospital',
+                    'initials' => 'RS',
+                    'logo' => 'siddhivinayak-hospital.jpg',
+                    'logo_url' => asset('images/clients/siddhivinayak-hospital.jpg'),
+                    'tag' => 'Healthcare Solar + Storage',
+                    'metric' => '24/7 Clean Power',
+                ],
+            ];
+
+            $testimonialsRow2 = [
+                [
+                    'quote' => 'The rooftop solar installation engineered by Niva Ecotech delivered remarkable generation efficiency from day one. Their structural engineering and safety protocols on our industrial shed were exemplary.',
+                    'author' => 'Milind Dhopeshwarkar',
+                    'role' => 'Vice President',
+                    'company' => 'Menon Piston Rings Pvt. Ltd.',
+                    'initials' => 'MD',
+                    'logo' => 'menon-pistons-and-rings.jpg',
+                    'logo_url' => asset('images/clients/menon-pistons-and-rings.jpg'),
+                    'tag' => '2.0 MW Captive Rooftop',
+                    'metric' => '99.2% Plant Uptime',
+                ],
+                [
+                    'quote' => 'The technical precision and safety standards exhibited during our 3.2 MW open-access project set a benchmark. They are our trusted long-term partner for all clean energy expansion across India.',
+                    'author' => 'Vijay Jadhav',
+                    'role' => 'Director - Operations',
+                    'company' => 'Finolex Plasson Industries',
+                    'initials' => 'VJ',
+                    'logo' => 'finolex-plasson.jpg',
+                    'logo_url' => asset('images/clients/finolex-plasson.jpg'),
+                    'tag' => '3.2 MW Open Access',
+                    'metric' => 'Fast-Track Clearance',
+                ],
+                [
+                    'quote' => 'From land topography assessment and HT line approvals to Tier-1 inverter commissioning, Niva’s team proved to be true renewable energy leaders. Our power costs dropped drastically within 90 days.',
+                    'author' => 'Niraj Zanwar',
+                    'role' => 'Managing Director',
+                    'company' => 'Kasturi Foundry',
+                    'initials' => 'NZ',
+                    'logo' => 'kasturi-foundry.jpg',
+                    'logo_url' => asset('images/clients/kasturi-foundry.jpg'),
+                    'tag' => 'Heavy Foundry Solar',
+                    'metric' => '38% Power Cost Cut',
+                ],
+                [
+                    'quote' => 'Our manufacturing operations demand sustainable and cost-effective power. Niva Ecotech’s rooftop solar solutions enabled us to achieve our clean energy goals while drastically lowering operating costs.',
+                    'author' => 'Dhananjay Shedbale',
+                    'role' => 'Director',
+                    'company' => 'Deeksha Exports Pvt. Ltd.',
+                    'initials' => 'DS',
+                    'logo' => 'deeksha-exports.jpg',
+                    'logo_url' => asset('images/clients/deeksha-exports.jpg'),
+                    'tag' => 'Industrial Rooftop EPC',
+                    'metric' => '35% OPEX Savings',
+                ],
+            ];
+        }
+
         $homePreloadImages = [
             asset('images/about-solar-farm.jpg'),
             asset('images/team/ajay-mundada.jpeg'),
@@ -129,6 +288,8 @@ new #[Layout('layouts.guest')] #[Title('Niva Ecotech Pvt. Ltd. — Solar EPC, BE
             'scrollerClients' => $scrollerClients,
             'teamMembersRow3' => $teamMembersRow3,
             'homeBlogs' => $homeBlogs,
+            'testimonialsRow1' => $testimonialsRow1,
+            'testimonialsRow2' => $testimonialsRow2,
             'homePreloadImages' => array_values(array_unique($homePreloadImages)),
         ];
     }
@@ -161,7 +322,7 @@ new #[Layout('layouts.guest')] #[Title('Niva Ecotech Pvt. Ltd. — Solar EPC, BE
   <div class="panel-grid"></div>
   <div class="wrap hero-inner">
     <div>
-      <p class="eyebrow" style="color:var(--amber-soft);">Solar EPC Â· Utility Scale Â· Rooftop Â· Open Access</p>
+      <p class="eyebrow" style="color:var(--amber-soft);">Solar EPC &middot; Utility Scale &middot; Rooftop &middot; Open Access</p>
       <h1>Engineering Solar. <em>Sustaining Impact.</em></h1>
       <p class="lede">Reliable solutions across utility-scale and rooftop solar systems. Partnering with industries, developers and institutions across India to plan, build and operate solar assets that perform for decades.</p>
       <div class="hero-ctas">
@@ -531,104 +692,6 @@ new #[Layout('layouts.guest')] #[Title('Niva Ecotech Pvt. Ltd. — Solar EPC, BE
 </section>
 
 <!-- ESTEEMED CLIENTS & TESTIMONIALS -->
-@php
-$testimonialsRow1 = [
-    [
-        'quote' => 'Niva Ecotech executed our multi-megawatt captive solar park ahead of schedule with flawless grid synchronization. Their engineering rigor reduced our overall energy tariffs by over 40%.',
-        'author' => 'Amit Deshpande',
-        'role' => 'Vice President',
-        'company' => 'Menon Pistons Ltd.',
-        'initials' => 'AD',
-        'logo' => 'menon-pistons.jpg',
-        'tag' => '4.8 MW Captive Park',
-        'metric' => '42% Tariff Cut',
-    ],
-    [
-        'quote' => 'Transitioning our continuous processing facilities to clean solar power was seamless. Nivaâ€™s end-to-end liaisoning with MSEDCL and high-efficiency module engineering exceeded all yield targets.',
-        'author' => 'Sambhav Chowdhary',
-        'role' => 'Managing Director',
-        'company' => 'Sanstar Ltd.',
-        'initials' => 'SC',
-        'logo' => 'sanstar.jpg',
-        'tag' => 'Open Access Solar',
-        'metric' => '6.2 GWh Annual Yield',
-    ],
-    [
-        'quote' => 'Their turnkey EPC expertise for heavy industrial rooftop solar is unmatched. The customized mounting structures and BESS integration delivered rock-solid stability for our manufacturing lines.',
-        'author' => 'Ravindra Joshi',
-        'role' => 'Director & CFO',
-        'company' => 'Precision Camshafts Limited',
-        'initials' => 'RJ',
-        'logo' => 'precision-camshaft-limited.jpg',
-        'tag' => 'Rooftop EPC + BESS',
-        'metric' => 'Zero Grid Downtime',
-    ],
-    [
-        'quote' => 'Niva Ecotechâ€™s proactive regulatory approvals and robust string inverter configuration gave us immediate financial ROI and full carbon footprint reduction across our steel plants.',
-        'author' => 'Chandrashekhar Dolli',
-        'role' => 'Managing Director',
-        'company' => 'Mayura Steels Pvt. Ltd.',
-        'initials' => 'CD',
-        'logo' => 'mayura-steels-private-limited.jpg',
-        'tag' => '2.5 MW Ground Mount',
-        'metric' => '100% Green Compliance',
-    ],
-    [
-        'quote' => 'Healthcare requires zero power interruptions. Niva Ecotech engineered a bespoke rooftop solar system with smart hybrid storage that powers our critical care facilities sustainably.',
-        'author' => 'Dr. Rahul Shinde',
-        'role' => 'Director',
-        'company' => 'Siddhivinayak Hospital',
-        'initials' => 'RS',
-        'logo' => 'siddhivinayak-hospital.jpg',
-        'tag' => 'Healthcare Solar + Storage',
-        'metric' => '24/7 Clean Power',
-    ],
-];
-
-$testimonialsRow2 = [
-    [
-        'quote' => 'The rooftop solar installation engineered by Niva Ecotech delivered remarkable generation efficiency from day one. Their structural engineering and safety protocols on our industrial shed were exemplary.',
-        'author' => 'Milind Dhopeshwarkar',
-        'role' => 'Vice President',
-        'company' => 'Menon Piston Rings Pvt. Ltd.',
-        'initials' => 'MD',
-        'logo' => 'menon-pistons-and-rings.jpg',
-        'tag' => '2.0 MW Captive Rooftop',
-        'metric' => '99.2% Plant Uptime',
-    ],
-    [
-        'quote' => 'The technical precision and safety standards exhibited during our 3.2 MW open-access project set a benchmark. They are our trusted long-term partner for all clean energy expansion across India.',
-        'author' => 'Vijay Jadhav',
-        'role' => 'Director - Operations',
-        'company' => 'Finolex Plasson Industries',
-        'initials' => 'VJ',
-        'logo' => 'finolex-plasson.jpg',
-        'tag' => '3.2 MW Open Access',
-        'metric' => 'Fast-Track Clearance',
-    ],
-    [
-        'quote' => 'From land topography assessment and HT line approvals to Tier-1 inverter commissioning, Nivaâ€™s team proved to be true renewable energy leaders. Our power costs dropped drastically within 90 days.',
-        'author' => 'Niraj Zanwar',
-        'role' => 'Managing Director',
-        'company' => 'Kasturi Foundry',
-        'initials' => 'NZ',
-        'logo' => 'kasturi-foundry.jpg',
-        'tag' => 'Heavy Foundry Solar',
-        'metric' => '38% Power Cost Cut',
-    ],
-    [
-        'quote' => 'Our manufacturing operations demand sustainable and cost-effective power. Niva Ecotechâ€™s rooftop solar solutions enabled us to achieve our clean energy goals while drastically lowering operating costs.',
-        'author' => 'Dhananjay Shedbale',
-        'role' => 'Director',
-        'company' => 'Deeksha Exports Pvt. Ltd.',
-        'initials' => 'DS',
-        'logo' => 'deeksha-exports.jpg',
-        'tag' => 'Industrial Rooftop EPC',
-        'metric' => '35% OPEX Savings',
-    ],
-];
-@endphp
-
 <section id="clients" class="light testimonials-section" style="background:var(--paper-2);">
   <div class="wrap">
     <div class="section-head reveal" style="text-align: center; max-width: 780px; margin: 0 auto 44px;">
@@ -650,7 +713,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
+                  <img src="{{ !empty($t['logo_url']) ? $t['logo_url'] : asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -662,14 +725,14 @@ $testimonialsRow2 = [
                 </div>
               </div>
 
-              <p class="testimonial-quote">â€œ{{ $t['quote'] }}â€</p>
+              <p class="testimonial-quote">&ldquo;{{ $t['quote'] }}&rdquo;</p>
 
               <div class="testimonial-footer">
                 <div class="testimonial-author">
                   <div class="testimonial-avatar">{{ $t['initials'] }}</div>
                   <div class="testimonial-author-details">
                     <h5>{{ $t['author'] }}</h5>
-                    <p>{{ $t['role'] }} Â· <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
+                    <p>{{ $t['role'] }} &middot; <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
                   </div>
                 </div>
                 <span class="testimonial-metric">
@@ -685,7 +748,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
+                  <img src="{{ !empty($t['logo_url']) ? $t['logo_url'] : asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -697,14 +760,14 @@ $testimonialsRow2 = [
                 </div>
               </div>
 
-              <p class="testimonial-quote">â€œ{{ $t['quote'] }}â€</p>
+              <p class="testimonial-quote">&ldquo;{{ $t['quote'] }}&rdquo;</p>
 
               <div class="testimonial-footer">
                 <div class="testimonial-author">
                   <div class="testimonial-avatar">{{ $t['initials'] }}</div>
                   <div class="testimonial-author-details">
                     <h5>{{ $t['author'] }}</h5>
-                    <p>{{ $t['role'] }} Â· <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
+                    <p>{{ $t['role'] }} &middot; <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
                   </div>
                 </div>
                 <span class="testimonial-metric">
@@ -726,7 +789,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
+                  <img src="{{ !empty($t['logo_url']) ? $t['logo_url'] : asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -738,14 +801,14 @@ $testimonialsRow2 = [
                 </div>
               </div>
 
-              <p class="testimonial-quote">â€œ{{ $t['quote'] }}â€</p>
+              <p class="testimonial-quote">&ldquo;{{ $t['quote'] }}&rdquo;</p>
 
               <div class="testimonial-footer">
                 <div class="testimonial-author">
                   <div class="testimonial-avatar">{{ $t['initials'] }}</div>
                   <div class="testimonial-author-details">
                     <h5>{{ $t['author'] }}</h5>
-                    <p>{{ $t['role'] }} Â· <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
+                    <p>{{ $t['role'] }} &middot; <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
                   </div>
                 </div>
                 <span class="testimonial-metric">
@@ -761,7 +824,7 @@ $testimonialsRow2 = [
             <div class="testimonial-card">
               <div class="testimonial-header">
                 <div class="testimonial-logo-wrap" title="{{ $t['company'] }}">
-                  <img src="{{ asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
+                  <img src="{{ !empty($t['logo_url']) ? $t['logo_url'] : asset('images/clients/' . $t['logo']) }}" alt="{{ $t['company'] }}" loading="eager" decoding="async">
                 </div>
                 <div class="testimonial-meta-badge">
                   <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -773,14 +836,14 @@ $testimonialsRow2 = [
                 </div>
               </div>
 
-              <p class="testimonial-quote">â€œ{{ $t['quote'] }}â€</p>
+              <p class="testimonial-quote">&ldquo;{{ $t['quote'] }}&rdquo;</p>
 
               <div class="testimonial-footer">
                 <div class="testimonial-author">
                   <div class="testimonial-avatar">{{ $t['initials'] }}</div>
                   <div class="testimonial-author-details">
                     <h5>{{ $t['author'] }}</h5>
-                    <p>{{ $t['role'] }} Â· <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
+                    <p>{{ $t['role'] }} &middot; <strong style="color:var(--deep);font-weight:600;">{{ $t['company'] }}</strong></p>
                   </div>
                 </div>
                 <span class="testimonial-metric">
@@ -804,20 +867,8 @@ $testimonialsRow2 = [
       <h2>High-performance solar parks &amp; installations.</h2>
       <p>A glimpse of our landmark commissioned utility-scale and open access solar parks across Maharashtra and India.</p>
     </div>
-    @php
-      $featuredProjects = \App\Models\Project::featured()->published()->ordered()->take(4)->get();
-      if ($featuredProjects->count() < 4) {
-          $needed = 4 - $featuredProjects->count();
-          $more = \App\Models\Project::published()
-              ->whereNotIn('id', $featuredProjects->pluck('id'))
-              ->ordered()
-              ->take($needed)
-              ->get();
-          $featuredProjects = $featuredProjects->concat($more);
-      }
-    @endphp
     <div class="portfolio-grid">
-      @foreach($featuredProjects as $project)
+      @foreach($this->featuredProjects as $project)
         <livewire:project-card :key="'feat-'.$project->id" :project="$project" class="reveal" />
       @endforeach
     </div>

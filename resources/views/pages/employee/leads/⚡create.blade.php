@@ -492,6 +492,16 @@ new #[Title('Create New Lead')] class extends Component {
     }
 
     #[Computed]
+    public function selectedAssignedUser(): ?User
+    {
+        if (! $this->assigned_user_id) {
+            return null;
+        }
+
+        return $this->usersList->firstWhere('id', $this->assigned_user_id);
+    }
+
+    #[Computed]
     public function prioritiesList(): array
     {
         return array_map(fn ($case) => ['id' => $case->value, 'name' => $case->label()], LeadPriority::cases());
@@ -648,28 +658,23 @@ new #[Title('Create New Lead')] class extends Component {
                         <x-select label="Assigned Representative" wire:model="assigned_user_id" :options="$this->usersList" placeholder="-- Select Representative --" hint="Defaulted to your current login account. Select any team member if reassigning." />
                     </div>
 
-                    @if($assigned_user_id)
-                        @php
-                            $selectedUser = $this->usersList->firstWhere('id', $assigned_user_id);
-                        @endphp
-                        @if($selectedUser)
-                            <div class="p-4 bg-base-200 rounded-lg border border-neutral-200 dark:border-neutral-700 flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-base">
-                                    {{ strtoupper(substr($selectedUser->name, 0, 1)) }}
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-sm">{{ $selectedUser->name }}</h4>
-                                    <p class="text-xs text-neutral-500">{{ $selectedUser->email }}</p>
-                                    @if($selectedUser->teams->count() > 0)
-                                        <div class="flex flex-wrap gap-1 mt-1">
-                                            @foreach($selectedUser->teams as $tm)
-                                                <span class="badge badge-ghost badge-xs">{{ $tm->name }}</span>
-                                            @endforeach
-                                        </div>
-                                    @endif
-                                </div>
+                    @if($this->selectedAssignedUser)
+                        <div class="p-4 bg-base-200 rounded-lg border border-neutral-200 dark:border-neutral-700 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-base">
+                                {{ strtoupper(substr($this->selectedAssignedUser->name, 0, 1)) }}
                             </div>
-                        @endif
+                            <div>
+                                <h4 class="font-semibold text-sm">{{ $this->selectedAssignedUser->name }}</h4>
+                                <p class="text-xs text-neutral-500">{{ $this->selectedAssignedUser->email }}</p>
+                                @if($this->selectedAssignedUser->teams->count() > 0)
+                                    <div class="flex flex-wrap gap-1 mt-1">
+                                        @foreach($this->selectedAssignedUser->teams as $tm)
+                                            <span class="badge badge-ghost badge-xs">{{ $tm->name }}</span>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
                     @endif
                 </div>
             </div>
@@ -825,7 +830,7 @@ new #[Title('Create New Lead')] class extends Component {
                                     </div>
                                 @endif
                             </div>
-                            <div><span class="font-semibold">Assigned To:</span> {{ $this->usersList->firstWhere('id', $assigned_user_id)?->name ?? 'Unassigned' }}</div>
+                            <div><span class="font-semibold">Assigned To:</span> {{ $this->selectedAssignedUser?->name ?? 'Unassigned' }}</div>
                         </div>
                     </div>
 

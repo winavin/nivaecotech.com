@@ -112,6 +112,12 @@ new #[Title('User Verifications')] class extends Component {
     }
 
     #[Computed]
+    public function selectedUserDetail(): ?\App\Models\UserDetail
+    {
+        return $this->selectedUser?->detail;
+    }
+
+    #[Computed]
     public function users()
     {
         return User::query()
@@ -201,7 +207,6 @@ new #[Title('User Verifications')] class extends Component {
                 </thead>
                 <tbody class="divide-y divide-neutral-200 dark:divide-neutral-700">
                     @forelse($this->users as $user)
-                        @php $detail = $user->detail; @endphp
                         <tr class="hover:bg-base-200/50 transition">
                             <td>
                                 <div class="flex items-center gap-3">
@@ -214,35 +219,35 @@ new #[Title('User Verifications')] class extends Component {
                                 </div>
                             </td>
                             <td>
-                                @if($detail?->state || $detail?->city)
-                                    <div class="font-medium text-base-content">{{ $detail->city ?? '-' }}, {{ $detail->state ?? '-' }}</div>
-                                    <div class="text-gray-400 text-[11px]">PIN: {{ $detail->postal_code ?? '-' }}</div>
+                                @if($user->detail?->state || $user->detail?->city)
+                                    <div class="font-medium text-base-content">{{ $user->detail->city ?? '-' }}, {{ $user->detail->state ?? '-' }}</div>
+                                    <div class="text-gray-400 text-[11px]">PIN: {{ $user->detail->postal_code ?? '-' }}</div>
                                 @else
                                     <span class="text-gray-400 italic">Not Provided</span>
                                 @endif
                             </td>
                             <td>
                                 <div class="space-y-0.5">
-                                    <div><strong class="text-gray-500">PAN:</strong> <span class="font-mono text-base-content">{{ $detail?->pan_number ?? '-' }}</span></div>
-                                    <div><strong class="text-gray-500">GST:</strong> <span class="font-mono text-base-content">{{ $detail?->gst_number ?? '-' }}</span></div>
-                                    <div><strong class="text-gray-500">Aadhar:</strong> <span class="font-mono text-base-content">{{ $detail?->aadhar_number ?? '-' }}</span></div>
+                                    <div><strong class="text-gray-500">PAN:</strong> <span class="font-mono text-base-content">{{ $user->detail?->pan_number ?? '-' }}</span></div>
+                                    <div><strong class="text-gray-500">GST:</strong> <span class="font-mono text-base-content">{{ $user->detail?->gst_number ?? '-' }}</span></div>
+                                    <div><strong class="text-gray-500">Aadhar:</strong> <span class="font-mono text-base-content">{{ $user->detail?->aadhar_number ?? '-' }}</span></div>
                                 </div>
                             </td>
                             <td>
-                                @if($detail?->bank_name || $detail?->account_number)
-                                    <div class="font-medium text-base-content">{{ $detail->bank_name ?? '-' }}</div>
-                                    <div class="text-gray-400 font-mono text-[11px]">Acc: {{ $detail->account_number ?? '-' }}</div>
+                                @if($user->detail?->bank_name || $user->detail?->account_number)
+                                    <div class="font-medium text-base-content">{{ $user->detail->bank_name ?? '-' }}</div>
+                                    <div class="text-gray-400 font-mono text-[11px]">Acc: {{ $user->detail->account_number ?? '-' }}</div>
                                 @else
                                     <span class="text-gray-400 italic">Not Provided</span>
                                 @endif
                             </td>
                             <td>
-                                <span class="badge {{ $detail?->verification_status?->badgeColor() ?? 'badge-warning' }} badge-sm font-semibold">
-                                    {{ $detail?->verification_status?->label() ?? 'To Be Verified' }}
+                                <span class="badge {{ $user->detail?->verification_status?->badgeColor() ?? 'badge-warning' }} badge-sm font-semibold">
+                                    {{ $user->detail?->verification_status?->label() ?? 'To Be Verified' }}
                                 </span>
-                                @if($detail?->verified_at)
+                                @if($user->detail?->verified_at)
                                     <div class="text-[10px] text-gray-400 mt-1">
-                                        {{ $detail->verified_at->format('d M Y') }}
+                                        {{ $user->detail->verified_at->format('d M Y') }}
                                     </div>
                                 @endif
                             </td>
@@ -271,7 +276,6 @@ new #[Title('User Verifications')] class extends Component {
     <!-- Review & Verification Modal -->
     <x-modal wire:model="verificationModal" title="User Details Verification" class="max-w-3xl">
         @if($this->selectedUser)
-            @php $selDetail = $this->selectedUser->detail; @endphp
             <div class="space-y-6 text-sm">
                 <!-- User Header -->
                 <div class="flex items-center gap-4 bg-base-200/50 p-4 rounded-xl border border-base-300">
@@ -283,16 +287,16 @@ new #[Title('User Verifications')] class extends Component {
                             <span class="badge {{ $this->selectedUser->type?->badgeColor() ?? 'badge-ghost' }} badge-sm font-semibold">
                                 {{ $this->selectedUser->type?->label() }}
                             </span>
-                            <span class="badge {{ $selDetail?->verification_status?->badgeColor() ?? 'badge-warning' }} badge-sm ml-2">
-                                {{ $selDetail?->verification_status?->label() ?? 'To Be Verified' }}
+                            <span class="badge {{ $this->selectedUserDetail?->verification_status?->badgeColor() ?? 'badge-warning' }} badge-sm ml-2">
+                                {{ $this->selectedUserDetail?->verification_status?->label() ?? 'To Be Verified' }}
                             </span>
                         </div>
                     </div>
                 </div>
 
-                @if($selDetail?->isRejected() && $selDetail->verification_note)
+                @if($this->selectedUserDetail?->isRejected() && $this->selectedUserDetail->verification_note)
                     <div class="p-3 bg-error/10 border border-error/30 text-error rounded-lg text-xs font-medium">
-                        <strong>Previous Rejection Note:</strong> {{ $selDetail->verification_note }}
+                        <strong>Previous Rejection Note:</strong> {{ $this->selectedUserDetail->verification_note }}
                     </div>
                 @endif
 
@@ -302,12 +306,12 @@ new #[Title('User Verifications')] class extends Component {
                         <x-icon name="o-map-pin" class="w-4 h-4 text-primary" /> Address Details
                     </h4>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                        <div><strong>Address Line 1:</strong> {{ $selDetail?->address_line_1 ?? '-' }}</div>
-                        <div><strong>Address Line 2:</strong> {{ $selDetail?->address_line_2 ?? '-' }}</div>
-                        <div><strong>City:</strong> {{ $selDetail?->city ?? '-' }}</div>
-                        <div><strong>State:</strong> {{ $selDetail?->state ?? '-' }}</div>
-                        <div><strong>Postal Code (PIN):</strong> <span class="font-mono text-primary font-bold">{{ $selDetail?->postal_code ?? '-' }}</span></div>
-                        <div><strong>Country:</strong> {{ $selDetail?->country ?? 'India' }}</div>
+                        <div><strong>Address Line 1:</strong> {{ $this->selectedUserDetail?->address_line_1 ?? '-' }}</div>
+                        <div><strong>Address Line 2:</strong> {{ $this->selectedUserDetail?->address_line_2 ?? '-' }}</div>
+                        <div><strong>City:</strong> {{ $this->selectedUserDetail?->city ?? '-' }}</div>
+                        <div><strong>State:</strong> {{ $this->selectedUserDetail?->state ?? '-' }}</div>
+                        <div><strong>Postal Code (PIN):</strong> <span class="font-mono text-primary font-bold">{{ $this->selectedUserDetail?->postal_code ?? '-' }}</span></div>
+                        <div><strong>Country:</strong> {{ $this->selectedUserDetail?->country ?? 'India' }}</div>
                     </div>
                 </div>
 
@@ -317,19 +321,19 @@ new #[Title('User Verifications')] class extends Component {
                         <x-icon name="o-building-library" class="w-4 h-4 text-primary" /> Bank Account Details
                     </h4>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                        <div><strong>Bank Name:</strong> {{ $selDetail?->bank_name ?? '-' }}</div>
-                        <div><strong>Account Holder:</strong> {{ $selDetail?->account_holder_name ?? '-' }}</div>
-                        <div><strong>Account Number:</strong> <span class="font-mono">{{ $selDetail?->account_number ?? '-' }}</span></div>
-                        <div><strong>IFSC Code:</strong> <span class="font-mono">{{ $selDetail?->ifsc_code ?? '-' }}</span></div>
-                        <div class="md:col-span-2"><strong>Branch:</strong> {{ $selDetail?->branch_name ?? '-' }}</div>
+                        <div><strong>Bank Name:</strong> {{ $this->selectedUserDetail?->bank_name ?? '-' }}</div>
+                        <div><strong>Account Holder:</strong> {{ $this->selectedUserDetail?->account_holder_name ?? '-' }}</div>
+                        <div><strong>Account Number:</strong> <span class="font-mono">{{ $this->selectedUserDetail?->account_number ?? '-' }}</span></div>
+                        <div><strong>IFSC Code:</strong> <span class="font-mono">{{ $this->selectedUserDetail?->ifsc_code ?? '-' }}</span></div>
+                        <div class="md:col-span-2"><strong>Branch:</strong> {{ $this->selectedUserDetail?->branch_name ?? '-' }}</div>
                     </div>
 
                     <div class="pt-2 border-t border-base-200">
                         <span class="block text-xs font-semibold text-gray-500 mb-2">Bank Proof Document:</span>
-                        @if($selDetail?->bank_proof_url)
+                        @if($this->selectedUserDetail?->bank_proof_url)
                             <div class="flex items-center gap-3">
-                                <img src="{{ $selDetail->bank_proof_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $selDetail->bank_proof_url }}', 'Bank Proof Document')" alt="Bank Proof" />
-                                <button wire:click="openFullImage('{{ $selDetail->bank_proof_url }}', 'Bank Proof Document')" class="btn btn-ghost btn-xs text-primary">
+                                <img src="{{ $this->selectedUserDetail->bank_proof_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $this->selectedUserDetail->bank_proof_url }}', 'Bank Proof Document')" alt="Bank Proof" />
+                                <button wire:click="openFullImage('{{ $this->selectedUserDetail->bank_proof_url }}', 'Bank Proof Document')" class="btn btn-ghost btn-xs text-primary">
                                     <x-icon name="o-arrows-pointing-out" class="w-4 h-4" /> View Full Image
                                 </button>
                             </div>
@@ -345,16 +349,16 @@ new #[Title('User Verifications')] class extends Component {
                         <x-icon name="o-document-text" class="w-4 h-4 text-primary" /> Tax Information (PAN & GST)
                     </h4>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                        <div><strong>PAN Card Number:</strong> <span class="font-mono font-bold text-sm text-base-content ml-1">{{ $selDetail?->pan_number ?? '-' }}</span></div>
-                        <div><strong>GST Number:</strong> <span class="font-mono font-bold text-sm text-base-content ml-1">{{ $selDetail?->gst_number ?? '-' }}</span></div>
+                        <div><strong>PAN Card Number:</strong> <span class="font-mono font-bold text-sm text-base-content ml-1">{{ $this->selectedUserDetail?->pan_number ?? '-' }}</span></div>
+                        <div><strong>GST Number:</strong> <span class="font-mono font-bold text-sm text-base-content ml-1">{{ $this->selectedUserDetail?->gst_number ?? '-' }}</span></div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-base-200">
                         <div>
                             <span class="block text-xs font-semibold text-gray-500 mb-2">PAN Card Image:</span>
-                            @if($selDetail?->pan_card_url)
+                            @if($this->selectedUserDetail?->pan_card_url)
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $selDetail->pan_card_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $selDetail->pan_card_url }}', 'PAN Card Image')" alt="PAN Card" />
-                                    <button wire:click="openFullImage('{{ $selDetail->pan_card_url }}', 'PAN Card Image')" class="btn btn-ghost btn-xs text-primary">
+                                    <img src="{{ $this->selectedUserDetail->pan_card_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $this->selectedUserDetail->pan_card_url }}', 'PAN Card Image')" alt="PAN Card" />
+                                    <button wire:click="openFullImage('{{ $this->selectedUserDetail->pan_card_url }}', 'PAN Card Image')" class="btn btn-ghost btn-xs text-primary">
                                         <x-icon name="o-arrows-pointing-out" class="w-4 h-4" /> View Image
                                     </button>
                                 </div>
@@ -365,10 +369,10 @@ new #[Title('User Verifications')] class extends Component {
 
                         <div>
                             <span class="block text-xs font-semibold text-gray-500 mb-2">GST Certificate:</span>
-                            @if($selDetail?->gst_certificate_url)
+                            @if($this->selectedUserDetail?->gst_certificate_url)
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $selDetail->gst_certificate_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $selDetail->gst_certificate_url }}', 'GST Certificate Image')" alt="GST Certificate" />
-                                    <button wire:click="openFullImage('{{ $selDetail->gst_certificate_url }}', 'GST Certificate Image')" class="btn btn-ghost btn-xs text-primary">
+                                    <img src="{{ $this->selectedUserDetail->gst_certificate_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $this->selectedUserDetail->gst_certificate_url }}', 'GST Certificate Image')" alt="GST Certificate" />
+                                    <button wire:click="openFullImage('{{ $this->selectedUserDetail->gst_certificate_url }}', 'GST Certificate Image')" class="btn btn-ghost btn-xs text-primary">
                                         <x-icon name="o-arrows-pointing-out" class="w-4 h-4" /> View Image
                                     </button>
                                 </div>
@@ -385,14 +389,14 @@ new #[Title('User Verifications')] class extends Component {
                         <x-icon name="o-identification" class="w-4 h-4 text-primary" /> Aadhar Card Information
                     </h4>
                     <div class="text-xs">
-                        <strong>Aadhar Card Number:</strong> <span class="font-mono font-bold text-sm text-base-content ml-2">{{ $selDetail?->aadhar_number ?? '-' }}</span>
+                        <strong>Aadhar Card Number:</strong> <span class="font-mono font-bold text-sm text-base-content ml-2">{{ $this->selectedUserDetail?->aadhar_number ?? '-' }}</span>
                     </div>
                     <div class="pt-2 border-t border-base-200">
                         <span class="block text-xs font-semibold text-gray-500 mb-2">Aadhar Card Image:</span>
-                        @if($selDetail?->aadhar_card_url)
+                        @if($this->selectedUserDetail?->aadhar_card_url)
                             <div class="flex items-center gap-3">
-                                <img src="{{ $selDetail->aadhar_card_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $selDetail->aadhar_card_url }}', 'Aadhar Card Image')" alt="Aadhar Card" />
-                                <button wire:click="openFullImage('{{ $selDetail->aadhar_card_url }}', 'Aadhar Card Image')" class="btn btn-ghost btn-xs text-primary">
+                                <img src="{{ $this->selectedUserDetail->aadhar_card_url }}" class="w-28 h-20 object-cover rounded-lg border border-base-300 cursor-pointer hover:opacity-85 shadow-sm" wire:click="openFullImage('{{ $this->selectedUserDetail->aadhar_card_url }}', 'Aadhar Card Image')" alt="Aadhar Card" />
+                                <button wire:click="openFullImage('{{ $this->selectedUserDetail->aadhar_card_url }}', 'Aadhar Card Image')" class="btn btn-ghost btn-xs text-primary">
                                     <x-icon name="o-arrows-pointing-out" class="w-4 h-4" /> View Full Image
                                 </button>
                             </div>

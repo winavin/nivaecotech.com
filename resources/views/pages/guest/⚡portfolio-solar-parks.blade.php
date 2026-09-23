@@ -1,10 +1,45 @@
 <?php
 
+use App\Models\Project;
+use Illuminate\Database\Eloquent\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] class extends Component {
+    /**
+     * @return Collection<int, Project>
+     */
+    #[Computed]
+    public function solarParks(): Collection
+    {
+        return Project::with('media')->solarParks()->published()->ordered()->get();
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    #[Computed]
+    public function preloadImages(): array
+    {
+        if ($this->solarParks->isEmpty()) {
+            return [asset('images/portfolio/solar-park-1.jpg')];
+        }
+
+        $images = [];
+        foreach ($this->solarParks as $project) {
+            if (! empty($project->featured_image_url)) {
+                $images[] = $project->featured_image_url;
+            }
+            if (! empty($project->logo_url)) {
+                $images[] = $project->logo_url;
+            }
+        }
+
+        return array_values(array_unique(array_filter($images)));
+    }
+
     public function with(): array
     {
         return [
@@ -28,31 +63,14 @@ new #[Layout('layouts.guest')] #[Title('Solar Parks Portfolio - Niva Ecotech')] 
     </div>
 </section>
 
-@php
-$solarParks = \App\Models\Project::with('media')->solarParks()->published()->ordered()->get();
-
-$solarParkPreloadImages = [];
-if ($solarParks->isNotEmpty()) {
-    foreach ($solarParks as $project) {
-        $solarParkPreloadImages[] = $project->featured_image_url;
-        if (!empty($project->logo_url)) {
-            $solarParkPreloadImages[] = $project->logo_url;
-        }
-    }
-} else {
-    $solarParkPreloadImages[] = asset('images/portfolio/solar-park-1.jpg');
-}
-$solarParkPreloadImages = array_values(array_unique(array_filter($solarParkPreloadImages)));
-@endphp
-
 @push('preload')
-    <link rel="preload" as="image" href="{{ $solarParks->isNotEmpty() ? $solarParks[0]->featured_image_url : asset('images/portfolio/solar-park-1.jpg') }}" fetchpriority="high">
-    @if($solarParks->isNotEmpty() && !empty($solarParks[0]->logo_url))
-        <link rel="preload" as="image" href="{{ $solarParks[0]->logo_url }}">
+    <link rel="preload" as="image" href="{{ $this->solarParks->isNotEmpty() ? $this->solarParks[0]->featured_image_url : asset('images/portfolio/solar-park-1.jpg') }}" fetchpriority="high">
+    @if($this->solarParks->isNotEmpty() && !empty($this->solarParks[0]->logo_url))
+        <link rel="preload" as="image" href="{{ $this->solarParks[0]->logo_url }}">
     @endif
     <script>
         (function() {
-            var parkImages = @json($solarParkPreloadImages);
+            var parkImages = @json($this->preloadImages);
             parkImages.forEach(function(src) {
                 var img = new Image();
                 img.decoding = 'async';
@@ -76,26 +94,26 @@ $solarParkPreloadImages = array_values(array_unique(array_filter($solarParkPrelo
                     @click="activeFilter = 'all'"
                     style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
                     :style="activeFilter === 'all' ? 'background: var(--deep); color: var(--white); border: 1px solid var(--deep);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
-                    All Projects ({{ $solarParks->count() }})
+                    All Projects ({{ $this->solarParks->count() }})
                 </button>
                 <button type="button"
                     @click="activeFilter = 'Open Access'"
                     style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
                     :style="activeFilter === 'Open Access' ? 'background: var(--copper); color: var(--white); border: 1px solid var(--copper);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
-                    Open Access Solar ({{ $solarParks->where('execution_type', 'Open Access')->count() }})
+                    Open Access Solar ({{ $this->solarParks->where('execution_type', 'Open Access')->count() }})
                 </button>
                 <button type="button"
                     @click="activeFilter = 'Utility Scale'"
                     style="padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;"
                     :style="activeFilter === 'Utility Scale' ? 'background: var(--deep); color: var(--white); border: 1px solid var(--deep);' : 'background: var(--white); color: var(--deep); border: 1px solid var(--line-light);'">
-                    Utility Scale Parks ({{ $solarParks->where('execution_type', 'Utility Scale')->count() }})
+                    Utility Scale Parks ({{ $this->solarParks->where('execution_type', 'Utility Scale')->count() }})
                 </button>
             </div>
         </div>
 
         <!-- Projects Grid -->
         <div class="portfolio-grid">
-            @foreach($solarParks as $project)
+            @foreach($this->solarParks as $project)
                 <livewire:project-card
                     :key="'park-'.$project->id"
                     :project="$project"

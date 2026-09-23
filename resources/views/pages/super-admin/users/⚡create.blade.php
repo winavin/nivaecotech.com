@@ -201,6 +201,18 @@ new #[Title('Create User')] class extends Component {
 
         return strtoupper(substr($clean, 0, 2));
     }
+
+    #[Computed]
+    public function selectedType(): ?UserRole
+    {
+        return UserRole::tryFrom($this->type);
+    }
+
+    #[Computed]
+    public function selectedStatus(): ?UserStatus
+    {
+        return UserStatus::tryFrom($this->status);
+    }
 }; ?>
 
 <div class="w-full space-y-6">
@@ -366,16 +378,12 @@ new #[Title('Create User')] class extends Component {
                         <h3 class="font-bold text-lg text-base-content">
                             {{ $name ? $name : 'New User Name' }}
                         </h3>
-                        @php
-                            $selectedType = App\Enums\UserRole::tryFrom($type);
-                            $selectedStatus = App\Enums\UserStatus::tryFrom($status);
-                        @endphp
                         <div class="flex items-center justify-center gap-1.5 mt-1 flex-wrap">
-                            <span class="badge {{ $selectedType?->badgeColor() ?? 'badge-ghost' }} badge-sm font-bold">
-                                {{ $selectedType?->label() ?? 'Employee' }}
+                            <span class="badge {{ $this->selectedType?->badgeColor() ?? 'badge-ghost' }} badge-sm font-bold">
+                                {{ $this->selectedType?->label() ?? 'Employee' }}
                             </span>
-                            <span class="badge {{ $selectedStatus?->badgeColor() ?? 'badge-info' }} badge-sm font-semibold">
-                                {{ $selectedStatus?->label() ?? 'Onboarding' }}
+                            <span class="badge {{ $this->selectedStatus?->badgeColor() ?? 'badge-info' }} badge-sm font-semibold">
+                                {{ $this->selectedStatus?->label() ?? 'Onboarding' }}
                             </span>
                         </div>
                         @if($email)

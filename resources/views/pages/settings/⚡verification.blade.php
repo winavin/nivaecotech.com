@@ -156,6 +156,12 @@ new #[Title('Address & Verification')] class extends Component {
     }
 
     #[Computed]
+    public function userDetail(): ?\App\Models\UserDetail
+    {
+        return Auth::user()?->detail;
+    }
+
+    #[Computed]
     public function indianStatesOptions(): array
     {
         return array_map(fn ($state) => ['id' => $state, 'name' => $state], IndianState::options());
@@ -168,31 +174,28 @@ new #[Title('Address & Verification')] class extends Component {
     <h1 class="sr-only">{{ __('Address & Verification Settings') }}</h1>
 
     <x-pages::settings.layout :heading="__('Address & Verification')" :subheading="__('Manage your address, bank details, tax (PAN), and Aadhar card details for super admin verification')">
-        @php
-            $userDetail = auth()->user()->detail;
-        @endphp
         <!-- Verification Status Banner -->
-        <div class="mb-6 p-4 rounded-xl border {{ $userDetail?->isVerified() ? 'bg-success/10 border-success/30 text-success' : ($userDetail?->isRejected() ? 'bg-error/10 border-error/30 text-error' : 'bg-warning/10 border-warning/30 text-warning') }}">
+        <div class="mb-6 p-4 rounded-xl border {{ $this->userDetail?->isVerified() ? 'bg-success/10 border-success/30 text-success' : ($this->userDetail?->isRejected() ? 'bg-error/10 border-error/30 text-error' : 'bg-warning/10 border-warning/30 text-warning') }}">
             <div class="flex items-center justify-between flex-wrap gap-3">
                 <div class="flex items-center gap-3">
-                    <x-icon name="{{ $userDetail?->isVerified() ? 'o-check-circle' : ($userDetail?->isRejected() ? 'o-x-circle' : 'o-clock') }}" class="w-6 h-6 shrink-0" />
+                    <x-icon name="{{ $this->userDetail?->isVerified() ? 'o-check-circle' : ($this->userDetail?->isRejected() ? 'o-x-circle' : 'o-clock') }}" class="w-6 h-6 shrink-0" />
                     <div>
                         <div class="font-semibold text-sm">
                             {{ __('Verification Status') }}:
-                            <span class="badge {{ $userDetail?->verification_status?->badgeColor() ?? 'badge-warning' }} ml-1">
-                                {{ $userDetail?->verification_status?->label() ?? 'To Be Verified' }}
+                            <span class="badge {{ $this->userDetail?->verification_status?->badgeColor() ?? 'badge-warning' }} ml-1">
+                                {{ $this->userDetail?->verification_status?->label() ?? 'To Be Verified' }}
                             </span>
                         </div>
-                        @if ($userDetail?->isVerified() && $userDetail->verified_at)
+                        @if ($this->userDetail?->isVerified() && $this->userDetail->verified_at)
                             <p class="text-xs opacity-80 mt-0.5">
-                                {{ __('Verified on') }} {{ $userDetail->verified_at->format('M d, Y h:i A') }}
-                                @if ($userDetail->verifier)
-                                    {{ __('by') }} {{ $userDetail->verifier->name }}
+                                {{ __('Verified on') }} {{ $this->userDetail->verified_at->format('M d, Y h:i A') }}
+                                @if ($this->userDetail->verifier)
+                                    {{ __('by') }} {{ $this->userDetail->verifier->name }}
                                 @endif
                             </p>
-                        @elseif ($userDetail?->isRejected())
+                        @elseif ($this->userDetail?->isRejected())
                             <p class="text-xs font-medium mt-1">
-                                {{ __('Rejection Reason') }}: {{ $userDetail->verification_note ?? __('Details require corrections.') }}
+                                {{ __('Rejection Reason') }}: {{ $this->userDetail->verification_note ?? __('Details require corrections.') }}
                             </p>
                         @else
                             <p class="text-xs opacity-80 mt-0.5">
@@ -271,10 +274,10 @@ new #[Title('Address & Verification')] class extends Component {
                     <div class="md:col-span-2 space-y-2">
                         <x-file wire:model="bank_proof" label="{{ __('Bank Proof Document (Cancelled Cheque / Passbook Photo)') }}" accept="image/png, image/jpeg, image/jpg, image/webp" />
 
-                        @if ($userDetail?->bank_proof_url)
+                        @if ($this->userDetail?->bank_proof_url)
                             <div class="flex items-center gap-3 pt-1">
                                 <span class="text-xs text-gray-500 font-medium">{{ __('Uploaded Document:') }}</span>
-                                <a href="{{ $userDetail->bank_proof_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
+                                <a href="{{ $this->userDetail->bank_proof_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
                                     <x-icon name="o-arrow-top-right-on-square" class="w-3.5 h-3.5" />
                                     {{ __('View Current Bank Proof') }}
                                 </a>
@@ -299,10 +302,10 @@ new #[Title('Address & Verification')] class extends Component {
                     <div>
                         <x-file wire:model="pan_card_image" label="{{ __('PAN Card Photo / Document Image') }}" accept="image/png, image/jpeg, image/jpg, image/webp" />
 
-                        @if ($userDetail?->pan_card_url)
+                        @if ($this->userDetail?->pan_card_url)
                             <div class="flex items-center gap-3 pt-1">
                                 <span class="text-xs text-gray-500 font-medium">{{ __('Uploaded Document:') }}</span>
-                                <a href="{{ $userDetail->pan_card_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
+                                <a href="{{ $this->userDetail->pan_card_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
                                     <x-icon name="o-arrow-top-right-on-square" class="w-3.5 h-3.5" />
                                     {{ __('View Current PAN Card') }}
                                 </a>
@@ -317,10 +320,10 @@ new #[Title('Address & Verification')] class extends Component {
                     <div>
                         <x-file wire:model="gst_certificate_image" label="{{ __('GST Certificate Photo / Document Image') }}" accept="image/png, image/jpeg, image/jpg, image/webp" />
 
-                        @if ($userDetail?->gst_certificate_url)
+                        @if ($this->userDetail?->gst_certificate_url)
                             <div class="flex items-center gap-3 pt-1">
                                 <span class="text-xs text-gray-500 font-medium">{{ __('Uploaded Document:') }}</span>
-                                <a href="{{ $userDetail->gst_certificate_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
+                                <a href="{{ $this->userDetail->gst_certificate_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
                                     <x-icon name="o-arrow-top-right-on-square" class="w-3.5 h-3.5" />
                                     {{ __('View Current GST Certificate') }}
                                 </a>
@@ -345,10 +348,10 @@ new #[Title('Address & Verification')] class extends Component {
                     <div>
                         <x-file wire:model="aadhar_card_image" label="{{ __('Aadhar Card Photo / Document Image') }}" accept="image/png, image/jpeg, image/jpg, image/webp" />
 
-                        @if ($userDetail?->aadhar_card_url)
+                        @if ($this->userDetail?->aadhar_card_url)
                             <div class="flex items-center gap-3 pt-1">
                                 <span class="text-xs text-gray-500 font-medium">{{ __('Uploaded Document:') }}</span>
-                                <a href="{{ $userDetail->aadhar_card_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
+                                <a href="{{ $this->userDetail->aadhar_card_url }}" target="_blank" class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
                                     <x-icon name="o-arrow-top-right-on-square" class="w-3.5 h-3.5" />
                                     {{ __('View Current Aadhar Card') }}
                                 </a>

@@ -171,4 +171,18 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run tests: `php artisan test --compact` or filter: `php artisan test --compact --filter=testName`.
 - Do NOT delete tests without approval.
 
+=== typography/encoding rules ===
+
+# Typography, Encoding & Mojibake Prevention
+
+- NEVER introduce, commit, or retain corrupted characters or mojibake artifacts anywhere in the codebase (including `Â·`, `Â`, `â€œ`, `â€ `, `â€™`, `â€˜`, `â€”`, `â€“`, `â€¦`, `â€¢`, `âœ“`, `Ã©`, or `\u{FFFD}` / ``).
+- Always use standard HTML entities for special typography in Blade views and templates to guarantee 100% encoding safety:
+  - Middle Dot: Use `&middot;` (never write `Â·` or ambiguous multi-byte dots).
+  - Double Quotes: Use `&ldquo;` and `&rdquo;` (or standard straight `"`). Never allow `â€œ` or `â€ `.
+  - Single Quotes / Apostrophe: Use `&lsquo;` and `&rsquo;` (or standard straight `'`). Never allow `â€™`.
+  - Dashes: Use `&mdash;` (em dash) or `&ndash;` (en dash) or standard `-`. Never allow `â€”` or `â€“`.
+  - Bullets: Use `&bull;` or semantic `<ul>` / `<li>`. Never allow `â€¢`.
+- Ensure all files are saved in UTF-8 without BOM.
+- Always inspect diffs before concluding turns to prevent unintentional mojibake regressions.
+
 </laravel-boost-guidelines>

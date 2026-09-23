@@ -238,6 +238,21 @@ new #[Title('Blog Editor - Advanced WYSIWYG Workspace')] class extends Component
 
         return User::orderBy('name')->get();
     }
+
+    #[Computed]
+    public function previewCover(): ?string
+    {
+        return $this->cover_image ? $this->cover_image->temporaryUrl() : ($this->existingCoverUrl ?: $this->featured_image);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    #[Computed]
+    public function previewTags(): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', $this->tagsInput))));
+    }
 }; ?>
 
 <div class="w-full max-w-5xl mx-auto pb-24 space-y-5" x-data="{ activeTab: @entangle('activeView') }">
@@ -612,12 +627,9 @@ new #[Title('Blog Editor - Advanced WYSIWYG Workspace')] class extends Component
             </div>
         </div>
 
-        @php
-            $previewCover = $cover_image ? $cover_image->temporaryUrl() : ($existingCoverUrl ?: $featured_image);
-        @endphp
-        @if($previewCover)
+        @if($this->previewCover)
             <div class="rounded-2xl overflow-hidden max-h-[380px] w-full border border-base-300 shadow-sm">
-                <img src="{{ $previewCover }}" alt="Cover" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80'">
+                <img src="{{ $this->previewCover }}" alt="Cover" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80'">
             </div>
         @endif
 
@@ -633,13 +645,10 @@ new #[Title('Blog Editor - Advanced WYSIWYG Workspace')] class extends Component
         </div>
 
         <!-- Tags Preview -->
-        @php
-            $previewTags = array_values(array_filter(array_map('trim', explode(',', $tagsInput))));
-        @endphp
-        @if(count($previewTags) > 0)
+        @if(count($this->previewTags) > 0)
             <div class="flex flex-wrap items-center gap-2 pt-6 border-t border-base-200 dark:border-zinc-800">
                 <span class="text-xs font-semibold text-gray-500">Related Tags:</span>
-                @foreach($previewTags as $t)
+                @foreach($this->previewTags as $t)
                     <span class="badge badge-sm badge-outline font-medium text-xs">#{{ $t }}</span>
                 @endforeach
             </div>

@@ -213,6 +213,28 @@ new #[Title('Leads Kanban Board')] class extends Component {
     }
 
     #[Computed]
+    public function leadsByStage(): \Illuminate\Support\Collection
+    {
+        if (! $this->activePipelineId) {
+            return collect();
+        }
+
+        return Lead::where('pipeline_id', $this->activePipelineId)
+            ->when($this->search, function ($q) {
+                $q->where('name', 'like', '%'.$this->search.'%');
+            })
+            ->with(['clientBusiness', 'project', 'assignedUser'])
+            ->orderBy('position')
+            ->get()
+            ->groupBy('pipeline_stage_id');
+    }
+
+    public function getStageLeads(int $stageId): \Illuminate\Support\Collection
+    {
+        return $this->leadsByStage->get($stageId, collect());
+    }
+
+    #[Computed]
     public function teamsList(): \Illuminate\Database\Eloquent\Collection
     {
         return auth()->user()?->teams()->orderBy('name')->get()
@@ -356,19 +378,6 @@ new #[Title('Leads Kanban Board')] class extends Component {
     @if($this->activePipeline)
         <div class="flex items-start gap-4 overflow-x-auto pb-6 min-h-[650px]">
             @foreach($this->activePipeline->stages as $stage)
-                @php
-                    $stageLeadsQuery = App\Models\Lead::where('pipeline_id', $this->activePipeline->id)
-                        ->where('pipeline_stage_id', $stage->id)
-                        ->with(['clientBusiness', 'project', 'assignedUser']);
-
-                    if ($this->search) {
-                        $stageLeadsQuery->where('name', 'like', '%' . $this->search . '%');
-                    }
-
-                    $stageLeads = $stageLeadsQuery->orderBy('position')->get();
-                    $stageValue = $stageLeads->sum('estimated_value');
-                @endphp
-
                 <div class="w-80 shrink-0 bg-neutral-100/70 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-3 flex flex-col max-h-[700px]">
                     <!-- Stage Header -->
                     <div class="pb-2 mb-3 border-b-2 flex items-center justify-between" style="border-color: {{ $stage->color }};">
@@ -376,10 +385,10 @@ new #[Title('Leads Kanban Board')] class extends Component {
                             <div class="flex items-center gap-2">
                                 <h4 class="font-extrabold text-sm text-base-content">{{ $stage->name }}</h4>
                                 <span class="badge badge-sm font-bold" style="background-color: {{ $stage->color }}25; color: {{ $stage->color }};">
-                                    {{ $stageLeads->count() }}
+                                    {{ $this->getStageLeads($stage->id)->count() }}
                                 </span>
                             </div>
-                            <span class="text-[10px] text-gray-500 font-medium">₹{{ number_format($stageValue, 0) }} • {{ $stage->probability }}% win rate</span>
+                            <span class="text-[10px] text-gray-500 font-medium">₹{{ number_format($this->getStageLeads($stage->id)->sum('estimated_value'), 0) }} • {{ $stage->probability }}% win rate</span>
                         </div>
 
                         <x-button icon="o-plus" class="btn-xs btn-ghost text-primary" :link="route('leads.create', ['pipeline_id' => $activePipelineId, 'stage_id' => $stage->id])" wire:navigate title="Add lead to {{ $stage->name }}" />
@@ -387,7 +396,7 @@ new #[Title('Leads Kanban Board')] class extends Component {
 
                     <!-- Column Cards List -->
                     <div class="space-y-3 overflow-y-auto pr-1 flex-1">
-                        @forelse($stageLeads as $lead)
+                        @forelse($this->getStageLeads($stage->id) as $lead)
                             <div class="bg-base-100 border border-neutral-200 dark:border-neutral-700 rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow space-y-2 relative group">
                                 <div class="flex items-start justify-between gap-1">
                                     <h5 class="font-bold text-xs text-base-content line-clamp-2" title="{{ $lead->name }}">

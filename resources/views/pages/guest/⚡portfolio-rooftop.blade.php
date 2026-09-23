@@ -1,10 +1,45 @@
 <?php
 
+use App\Models\Project;
+use Illuminate\Database\Eloquent\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 new #[Layout('layouts.guest')] #[Title('Rooftop Solar Portfolio - Niva Ecotech')] class extends Component {
+    /**
+     * @return Collection<int, Project>
+     */
+    #[Computed]
+    public function rooftopProjects(): Collection
+    {
+        return Project::with('media')->rooftop()->published()->ordered()->get();
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    #[Computed]
+    public function preloadImages(): array
+    {
+        if ($this->rooftopProjects->isEmpty()) {
+            return [asset('images/rooftop_solar_banner.png')];
+        }
+
+        $images = [];
+        foreach ($this->rooftopProjects as $project) {
+            if (! empty($project->featured_image_url)) {
+                $images[] = $project->featured_image_url;
+            }
+            if (! empty($project->logo_url)) {
+                $images[] = $project->logo_url;
+            }
+        }
+
+        return array_values(array_unique(array_filter($images)));
+    }
+
     public function with(): array
     {
         return [
@@ -26,33 +61,16 @@ new #[Layout('layouts.guest')] #[Title('Rooftop Solar Portfolio - Niva Ecotech')
             Transforming idle commercial &amp; industrial roof space into high-yield clean electricity generators across India.
         </p>
     </div>
-</section>@php
-$rooftopProjects = \App\Models\Project::with('media')->rooftop()->published()->ordered()->get();
-
-$rooftopPreloadImages = [];
-if ($rooftopProjects->isNotEmpty()) {
-    foreach ($rooftopProjects as $project) {
-        if (!empty($project->featured_image_url)) {
-            $rooftopPreloadImages[] = $project->featured_image_url;
-        }
-        if (!empty($project->logo_url)) {
-            $rooftopPreloadImages[] = $project->logo_url;
-        }
-    }
-} else {
-    $rooftopPreloadImages[] = asset('images/rooftop_solar_banner.png');
-}
-$rooftopPreloadImages = array_values(array_unique(array_filter($rooftopPreloadImages)));
-@endphp
+</section>
 
 @push('preload')
-    <link rel="preload" as="image" href="{{ $rooftopProjects->isNotEmpty() ? $rooftopProjects[0]->featured_image_url : asset('images/rooftop_solar_banner.png') }}" fetchpriority="high">
-    @if($rooftopProjects->isNotEmpty() && !empty($rooftopProjects[0]->logo_url))
-        <link rel="preload" as="image" href="{{ $rooftopProjects[0]->logo_url }}">
+    <link rel="preload" as="image" href="{{ $this->rooftopProjects->isNotEmpty() ? $this->rooftopProjects[0]->featured_image_url : asset('images/rooftop_solar_banner.png') }}" fetchpriority="high">
+    @if($this->rooftopProjects->isNotEmpty() && !empty($this->rooftopProjects[0]->logo_url))
+        <link rel="preload" as="image" href="{{ $this->rooftopProjects[0]->logo_url }}">
     @endif
     <script>
         (function() {
-            var rooftopImgs = @json($rooftopPreloadImages);
+            var rooftopImgs = @json($this->preloadImages);
             rooftopImgs.forEach(function(src) {
                 var img = new Image();
                 img.decoding = 'async';
@@ -73,7 +91,7 @@ $rooftopPreloadImages = array_values(array_unique(array_filter($rooftopPreloadIm
 
         <!-- Projects Grid -->
         <div class="portfolio-grid" id="projects-grid">
-            @foreach($rooftopProjects as $index => $project)
+            @foreach($this->rooftopProjects as $index => $project)
                 <livewire:project-card
                     :key="'rooftop-'.$project->id"
                     :project="$project"
@@ -138,7 +156,7 @@ $rooftopPreloadImages = array_values(array_unique(array_filter($rooftopPreloadIm
                     Alpine.data('rooftopProjectsData', () => ({
                         currentPage: 1,
                         itemsPerPage: 12,
-                        totalProjects: {{ $rooftopProjects->count() }},
+                        totalProjects: {{ $this->rooftopProjects->count() }},
 
                         get totalPages() {
                             return Math.ceil(this.totalProjects / this.itemsPerPage);

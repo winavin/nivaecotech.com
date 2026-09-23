@@ -270,6 +270,7 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
     public function projects()
     {
         return Project::query()
+            ->with('media')
             ->when($this->search, function ($q) {
                 $q->where(function ($sub) {
                     $sub->where('name', 'like', '%'.$this->search.'%')
@@ -411,10 +412,9 @@ new #[Title('Projects & Portfolio Management')] class extends Component {
                             <td class="w-24">
                                 <div class="relative w-16 h-12 rounded-lg overflow-hidden border border-base-300 dark:border-zinc-700 bg-base-200">
                                     <img src="{{ $item->featured_image_url }}" alt="{{ $item->name }}" class="w-full h-full object-cover">
-                                    @php $imgCount = $item->getMedia('images')->count(); @endphp
-                                    @if($imgCount > 1)
+                                    @if($item->media->where('collection_name', 'images')->count() > 1)
                                         <span class="absolute bottom-0 right-0 bg-black/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-tl">
-                                            +{{ $imgCount }}
+                                            +{{ $item->media->where('collection_name', 'images')->count() }}
                                         </span>
                                     @endif
                                 </div>

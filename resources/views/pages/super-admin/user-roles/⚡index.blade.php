@@ -187,6 +187,30 @@ new #[Title('User Role Assignments')] class extends Component {
             'multi_role_users' => User::has('roles', '>', 1)->count(),
         ];
     }
+
+    public function getRoleBadgeClass(string $slug): string
+    {
+        return match (true) {
+            in_array($slug, ['super-administrator', 'super-admin']) => 'badge-error text-white font-bold',
+            $slug === 'admin' => 'badge-warning text-neutral-900 font-bold',
+            $slug === 'employee' => 'badge-primary font-bold',
+            $slug === 'customer' => 'badge-info font-bold',
+            $slug === 'vendor' => 'badge-accent font-bold',
+            default => 'badge-neutral',
+        };
+    }
+
+    public function getRoleHeaderBgClass(string $slug): string
+    {
+        return match (true) {
+            in_array($slug, ['super-administrator', 'super-admin']) => 'bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400',
+            $slug === 'admin' => 'bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400',
+            $slug === 'employee' => 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400',
+            $slug === 'customer' => 'bg-sky-500/10 border-sky-500/20 text-sky-600 dark:text-sky-400',
+            $slug === 'vendor' => 'bg-purple-500/10 border-purple-500/20 text-purple-600 dark:text-purple-400',
+            default => 'bg-base-200/60 border-base-300 text-base-content',
+        };
+    }
 }; ?>
 
 <div class="w-full space-y-6">
@@ -285,35 +309,9 @@ new #[Title('User Role Assignments')] class extends Component {
     {{-- Roles Groups Container --}}
     <div class="space-y-6">
         @forelse($this->groupedRoles as $role)
-            @php
-                $isSuperAdmin = in_array($role->slug, ['super-administrator', 'super-admin']);
-                $isAdmin = $role->slug === 'admin';
-                $isEmployee = $role->slug === 'employee';
-                $isCustomer = $role->slug === 'customer';
-                $isVendor = $role->slug === 'vendor';
-
-                $badgeClass = match(true) {
-                    $isSuperAdmin => 'badge-error text-white font-bold',
-                    $isAdmin => 'badge-warning text-neutral-900 font-bold',
-                    $isEmployee => 'badge-primary font-bold',
-                    $isCustomer => 'badge-info font-bold',
-                    $isVendor => 'badge-accent font-bold',
-                    default => 'badge-neutral',
-                };
-
-                $headerBgClass = match(true) {
-                    $isSuperAdmin => 'bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400',
-                    $isAdmin => 'bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400',
-                    $isEmployee => 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400',
-                    $isCustomer => 'bg-sky-500/10 border-sky-500/20 text-sky-600 dark:text-sky-400',
-                    $isVendor => 'bg-purple-500/10 border-purple-500/20 text-purple-600 dark:text-purple-400',
-                    default => 'bg-base-200/60 border-base-300 text-base-content',
-                };
-            @endphp
-
             <x-card class="bg-base-100 shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden p-0" wire:key="role-group-{{ $role->id }}">
                 {{-- Role Header --}}
-                <div class="p-4 border-b border-neutral-200 dark:border-neutral-700 flex flex-col md:flex-row md:items-center justify-between gap-3 {{ $headerBgClass }}">
+                <div class="p-4 border-b border-neutral-200 dark:border-neutral-700 flex flex-col md:flex-row md:items-center justify-between gap-3 {{ $this->getRoleHeaderBgClass($role->slug) }}">
                     <div class="flex items-center gap-3">
                         <div class="p-2 rounded-lg bg-base-100 dark:bg-zinc-800 shadow-xs">
                             <x-icon name="o-shield-check" class="w-5 h-5" />
@@ -321,11 +319,11 @@ new #[Title('User Role Assignments')] class extends Component {
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h3 class="font-black text-base text-base-content">{{ $role->name }}</h3>
-                                <span class="badge {{ $badgeClass }} badge-sm">{{ $role->users->count() }} {{ Str::plural('User', $role->users->count()) }}</span>
+                                <span class="badge {{ $this->getRoleBadgeClass($role->slug) }} badge-sm">{{ $role->users->count() }} {{ Str::plural('User', $role->users->count()) }}</span>
                                 @if($role->department)
                                     <span class="badge badge-outline badge-xs text-xs font-medium">🏢 {{ $role->department->name }}</span>
                                 @endif
-                                @if($isSuperAdmin)
+                                @if(in_array($role->slug, ['super-administrator', 'super-admin']))
                                     <span class="badge badge-outline badge-error badge-xs font-semibold">Protected System Role</span>
                                 @endif
                             </div>
@@ -361,12 +359,9 @@ new #[Title('User Role Assignments')] class extends Component {
                                                 <span class="badge {{ $user->status?->badgeColor() ?? 'badge-ghost' }} badge-xs text-[10px]">
                                                     {{ $user->status?->label() ?? 'Active' }}
                                                 </span>
-                                                @php
-                                                    $otherRoles = $user->roles->reject(fn ($r) => $r->id === $role->id);
-                                                @endphp
-                                                @if($otherRoles->isNotEmpty())
-                                                    <span class="text-[10px] text-gray-400" title="{{ $otherRoles->pluck('name')->join(', ') }}">
-                                                        +{{ $otherRoles->count() }} other {{ Str::plural('role', $otherRoles->count()) }}
+                                                @if($user->roles->where('id', '!=', $role->id)->isNotEmpty())
+                                                    <span class="text-[10px] text-gray-400" title="{{ $user->roles->where('id', '!=', $role->id)->pluck('name')->join(', ') }}">
+                                                        +{{ $user->roles->where('id', '!=', $role->id)->count() }} other {{ Str::plural('role', $user->roles->where('id', '!=', $role->id)->count()) }}
                                                     </span>
                                                 @endif
                                             </div>
