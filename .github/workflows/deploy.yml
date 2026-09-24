@@ -40,12 +40,15 @@ jobs:
       - name: FTP Deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ftp.nivaecotech.com
-          username: ftp.github@nivaecotech.com
-          password: 3tPcnUuylp6sQzxl
-          port: 21
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT || 21 }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || '/' }}
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
+          security: ${{ secrets.FTP_SECURITY || 'loose' }}
+          dangerous-clean-slate: false
           local-dir: ./
-          server-dir: /
           exclude: |
             **/.git*
             **/.git*/**
