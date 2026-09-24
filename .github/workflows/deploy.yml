@@ -55,7 +55,9 @@ jobs:
           passphrase: ${{ secrets.SSH_PASSWORD }}
           port: ${{ secrets.SSH_PORT || 53667 }}
           source: "release.tar.gz"
-          target: ${{ secrets.SSH_TARGET_DIR }}
+          target: ${{ secrets.SSH_TARGET_DIR || './' }}
+          overwrite: true
+          debug: true
 
       - name: Extract, Install Composer & Optimize on Server
         uses: appleboy/ssh-action@v1.2.0
