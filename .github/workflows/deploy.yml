@@ -28,7 +28,7 @@ jobs:
 
       - name: Package Production Archive
         run: |
-          tar -czf release.tar.gz \
+          tar -czf ../release.tar.gz \
             --exclude='./.git' \
             --exclude='./.github' \
             --exclude='./node_modules' \
@@ -43,6 +43,8 @@ jobs:
             --exclude='./.codex' \
             --exclude='./*.md' \
             .
+          mv ../release.tar.gz ./release.tar.gz
+
 
       - name: Copy Archive to Server via SCP
         uses: appleboy/scp-action@v0.1.7
