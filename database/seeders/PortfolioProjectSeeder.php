@@ -20,6 +20,12 @@ class PortfolioProjectSeeder extends Seeder
         if (! File::isDirectory($tempDir)) {
             File::makeDirectory($tempDir, 0755, true);
         }
+        if (! File::isDirectory($tempDir.'/projects/fallbacks')) {
+            File::makeDirectory($tempDir.'/projects/fallbacks', 0755, true);
+        }
+        if (! File::isDirectory($tempDir.'/blogs')) {
+            File::makeDirectory($tempDir.'/blogs', 0755, true);
+        }
         if (! File::isDirectory($tempDir.'/home')) {
             File::makeDirectory($tempDir.'/home', 0755, true);
         }
@@ -27,16 +33,26 @@ class PortfolioProjectSeeder extends Seeder
             File::makeDirectory($tempDir.'/client-logos', 0755, true);
         }
 
-        // 1. Stage Solar Park & Rooftop project images into temp_images/home
+        // Ensure storage/app/public/assets has about-solar-farm.jpg
+        $assetsDir = storage_path('app/public/assets');
+        if (! File::isDirectory($assetsDir)) {
+            File::makeDirectory($assetsDir, 0755, true);
+        }
+        $homeAssetSource = File::exists(resource_path('temp_images/home/about-solar-farm.jpg'))
+            ? resource_path('temp_images/home/about-solar-farm.jpg')
+            : public_path('images/about-solar-farm.jpg');
+        $homeAssetDest = $assetsDir.'/about-solar-farm.jpg';
+        if (File::exists($homeAssetSource) && ! File::exists($homeAssetDest)) {
+            File::copy($homeAssetSource, $homeAssetDest);
+        }
+
+        // 1. Stage Solar Park & Rooftop project fallback images into temp_images/projects/fallbacks
         $sourceImages = [
             'portfolio/solar-park-1.jpg',
             'portfolio/solar-park-2.jpg',
             'portfolio/solar-park-3.jpg',
             'about-solar-farm.jpg',
             'solar_park_portfolio_banner.png',
-            'hero/3_Solarpark.jpg',
-            'hero/4_SolarPark-banner.jpg',
-            'hero/5_Rooftop.jpg',
             'solar_park_banner.png',
             'rooftop_solar_banner.png',
             'portfolio/rooftop-solar-1.jpg',
@@ -50,7 +66,7 @@ class PortfolioProjectSeeder extends Seeder
         foreach ($sourceImages as $imgRel) {
             $source = public_path('images/'.$imgRel);
             $destName = basename($imgRel);
-            $dest = $tempDir.'/home/'.$destName;
+            $dest = $tempDir.'/projects/fallbacks/'.$destName;
 
             if (File::exists($source) && ! File::exists($dest)) {
                 File::copy($source, $dest);
@@ -344,9 +360,11 @@ class PortfolioProjectSeeder extends Seeder
                 ]
             );
 
-            $imageFile = File::exists($tempDir.'/home/'.$sp['image'])
-                ? $tempDir.'/home/'.$sp['image']
-                : $tempDir.'/'.$sp['image'];
+            $imageFile = File::exists($tempDir.'/projects/fallbacks/'.$sp['image'])
+                ? $tempDir.'/projects/fallbacks/'.$sp['image']
+                : (File::exists($tempDir.'/home/'.$sp['image'])
+                    ? $tempDir.'/home/'.$sp['image']
+                    : $tempDir.'/'.$sp['image']);
 
             // Attach original project images if available in projects folder, otherwise fallback to placeholders
             $projectImagesDir = $tempDir.'/projects/'.$sp['title'];
@@ -377,9 +395,11 @@ class PortfolioProjectSeeder extends Seeder
                 // Attach multiple images if available
                 if (! empty($sp['extra_images'])) {
                     foreach ($sp['extra_images'] as $extra) {
-                        $extraFile = File::exists($tempDir.'/home/'.$extra)
-                            ? $tempDir.'/home/'.$extra
-                            : $tempDir.'/'.$extra;
+                        $extraFile = File::exists($tempDir.'/projects/fallbacks/'.$extra)
+                            ? $tempDir.'/projects/fallbacks/'.$extra
+                            : (File::exists($tempDir.'/home/'.$extra)
+                                ? $tempDir.'/home/'.$extra
+                                : $tempDir.'/'.$extra);
                         if (File::exists($extraFile)) {
                             $project->addMedia($extraFile)
                                 ->preservingOriginal()
@@ -512,9 +532,11 @@ class PortfolioProjectSeeder extends Seeder
                 ]
             );
 
-            $imageFile = File::exists($tempDir.'/home/'.$imgName)
-                ? $tempDir.'/home/'.$imgName
-                : $tempDir.'/'.$imgName;
+            $imageFile = File::exists($tempDir.'/projects/fallbacks/'.$imgName)
+                ? $tempDir.'/projects/fallbacks/'.$imgName
+                : (File::exists($tempDir.'/home/'.$imgName)
+                    ? $tempDir.'/home/'.$imgName
+                    : $tempDir.'/'.$imgName);
 
             // Attach original project images if available in projects folder, otherwise fallback to placeholders
             $projectImagesDir = $tempDir.'/projects/'.$rp['name'];

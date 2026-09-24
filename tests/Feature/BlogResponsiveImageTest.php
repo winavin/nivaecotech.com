@@ -64,9 +64,10 @@ test('guest blog page renders parsed markdown HTML in body section', function ()
 
 test('temporary seed images exist in development environment', function () {
     $tempDir = resource_path('temp_images');
-    expect(File::isDirectory($tempDir))->toBeTrue();
+    expect(File::isDirectory($tempDir))->toBeTrue()
+        ->and(File::isDirectory($tempDir.'/blogs'))->toBeTrue();
 
-    $files = File::files($tempDir);
+    $files = File::files($tempDir.'/blogs');
     $filenames = array_map(fn ($f) => $f->getFilename(), $files);
 
     expect($filenames)->toContain('solar-module-types.jpg')

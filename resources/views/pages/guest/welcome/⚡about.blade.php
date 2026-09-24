@@ -6,10 +6,10 @@ new class extends Component {}; ?>
 
 @push('preload')
     <!-- High-Priority Preload Link for Instant About Section Rendering -->
-    <link rel="preload" as="image" href="{{ asset('images/about-solar-farm.jpg') }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('storage/assets/about-solar-farm.jpg') }}" fetchpriority="high">
     <script>
         (function() {
-            var homeUrls = ["{{ asset('images/about-solar-farm.jpg') }}"];
+            var homeUrls = ["{{ asset('storage/assets/about-solar-farm.jpg') }}"];
             homeUrls.forEach(function(url) {
                 var img = new Image();
                 img.decoding = 'async';
@@ -106,7 +106,7 @@ new class extends Component {}; ?>
       </div>
       <div class="reveal about-media">
         <div class="about-photo" id="aboutPhotoContainer">
-          <img id="aboutParallaxImg" src="{{ asset('images/about-solar-farm.jpg') }}" alt="Aerial drone view of Niva Ecotech utility-scale solar farm" width="800" height="600" loading="eager" decoding="async" fetchpriority="high">
+          <img id="aboutParallaxImg" src="{{ asset('storage/assets/about-solar-farm.jpg') }}" alt="Aerial drone view of Niva Ecotech utility-scale solar farm" width="800" height="600" loading="eager" decoding="async" fetchpriority="high">
         </div>
         <div class="about-badge" id="aboutParallaxBadge">
           <div class="num">9+</div>

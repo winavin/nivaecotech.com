@@ -30,6 +30,13 @@ test('temp_images is organized in resources folder with subdirectories', functio
     $tempDir = resource_path('temp_images');
     expect(File::isDirectory($tempDir))->toBeTrue()
         ->and(File::isDirectory($tempDir.'/projects'))->toBeTrue()
+        ->and(File::isDirectory($tempDir.'/projects/fallbacks'))->toBeTrue()
         ->and(File::isDirectory($tempDir.'/client-logos'))->toBeTrue()
+        ->and(File::isDirectory($tempDir.'/blogs'))->toBeTrue()
         ->and(File::isDirectory($tempDir.'/home'))->toBeTrue();
+});
+
+test('welcome page asset exists in storage public assets', function () {
+    $assetPath = storage_path('app/public/assets/about-solar-farm.jpg');
+    expect(File::exists($assetPath))->toBeTrue();
 });

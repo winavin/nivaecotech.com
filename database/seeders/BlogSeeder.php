@@ -289,9 +289,11 @@ MSEDCL चा हा नवीन MYT आदेश सौर उद्योग�
                 $art
             );
 
-            $seedImagePath = file_exists(resource_path('temp_images/'.$seedImage))
-                ? resource_path('temp_images/'.$seedImage)
-                : database_path('seeders/temp_images/'.$seedImage);
+            $seedImagePath = file_exists(resource_path('temp_images/blogs/'.$seedImage))
+                ? resource_path('temp_images/blogs/'.$seedImage)
+                : (file_exists(resource_path('temp_images/'.$seedImage))
+                    ? resource_path('temp_images/'.$seedImage)
+                    : database_path('seeders/temp_images/'.$seedImage));
             if (file_exists($seedImagePath)) {
                 // Clear previous media to avoid duplicates upon re-seeding
                 $blog->clearMediaCollection('cover');

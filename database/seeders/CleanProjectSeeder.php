@@ -45,10 +45,10 @@ class CleanProjectSeeder extends Seeder
             $this->cleanStorageDisk((string) $conversionsDiskName);
         }
 
-        // 3. Clear local storage/app/public directory explicitly
+        // 3. Clear local storage/app/public directory explicitly (preserving assets)
         $publicStoragePath = storage_path('app/public');
         if (File::isDirectory($publicStoragePath)) {
-            $this->cleanDirectoryPreservingGitignore($publicStoragePath);
+            $this->cleanDirectoryPreservingGitignore($publicStoragePath, ['assets']);
         }
 
         // 4. Clear Spatie temporary conversions directory: storage/media-library
@@ -66,7 +66,7 @@ class CleanProjectSeeder extends Seeder
     }
 
     /**
-     * Clean all directories and files on a given Storage disk, preserving .gitignore.
+     * Clean all directories and files on a given Storage disk, preserving .gitignore and assets.
      */
     protected function cleanStorageDisk(string $diskName): void
     {
@@ -74,6 +74,9 @@ class CleanProjectSeeder extends Seeder
             $disk = Storage::disk($diskName);
 
             foreach ($disk->directories() as $directory) {
+                if ($directory === 'assets' || str_starts_with($directory, 'assets/')) {
+                    continue;
+                }
                 $disk->deleteDirectory($directory);
             }
 
@@ -154,9 +157,11 @@ class CleanProjectSeeder extends Seeder
     }
 
     /**
-     * Recursively delete subdirectories and files inside a directory while keeping .gitignore.
+     * Recursively delete subdirectories and files inside a directory while keeping .gitignore and preserved folders.
+     *
+     * @param  array<int, string>  $preservedFolders
      */
-    protected function cleanDirectoryPreservingGitignore(string $directory): void
+    protected function cleanDirectoryPreservingGitignore(string $directory, array $preservedFolders = []): void
     {
         if (! File::isDirectory($directory)) {
             return;
@@ -169,6 +174,13 @@ class CleanProjectSeeder extends Seeder
 
         foreach ($iterator as $item) {
             $path = $item->getRealPath();
+
+            // Skip preserved folders
+            foreach ($preservedFolders as $preserved) {
+                if (str_contains($path, DIRECTORY_SEPARATOR.$preserved.DIRECTORY_SEPARATOR) || str_ends_with($path, DIRECTORY_SEPARATOR.$preserved)) {
+                    continue 2;
+                }
+            }
 
             if ($item->isDir()) {
                 // Remove directory only if empty (so directories with .gitignore are retained)
