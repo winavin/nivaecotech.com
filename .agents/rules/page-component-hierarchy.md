@@ -8,18 +8,18 @@ To keep application views maintainable, readable, and performant, page templates
 ## Directory Hierarchy Standard
 For any page in `resources/views/pages/`:
 1. **Parent Page Component**:
-   - Location: `resources/views/pages/{namespace}/⚡{page-name}.blade.php` (or `{page-name}.blade.php`)
+   - Location: `resources/views/pages/{namespace}/{page-name}.blade.php`
    - Role: Orchestrator responsible for page metadata (e.g., `#[Layout]`, `#[Title]`), above-the-fold asset preloading (`@push('preload')`), and assembling child section components.
    - Recommended Size: **< 100 lines**.
 
 2. **Co-located Components Directory**:
    - Location: `resources/views/pages/{namespace}/{page-name}/`
-   - Resides in the **exact same folder** as the parent page file, using the parent page name (without emoji).
+   - Resides in the **exact same folder** as the parent page file, using the parent page name.
    - Contains all section-specific subcomponents.
 
 3. **Subcomponent Files**:
-   - Format: Livewire Single-File Components (SFCs) with emoji prefix: `⚡{section-name}.blade.php`
-   - Path example: `resources/views/pages/guest/welcome/⚡hero.blade.php`
+   - Format: Livewire Single-File Components (SFCs): `{section-name}.blade.php`
+   - Path example: `resources/views/pages/guest/welcome/hero.blade.php`
 
 ---
 

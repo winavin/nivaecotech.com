@@ -72,7 +72,7 @@ jobs:
               cd "public_html"
             fi
             echo "Current Working Directory: $(pwd)"
-            composer install --no-dev --optimize-autoloader --prefer-dist
+            composer update --no-dev --optimize-autoloader --prefer-dist
             php artisan migrate --force
             php artisan storage:link || true
             php artisan optimize:clear
