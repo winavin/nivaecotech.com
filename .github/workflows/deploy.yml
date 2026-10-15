@@ -37,6 +37,7 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR || '/' }}
           protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
           security: ${{ secrets.FTP_SECURITY || 'loose' }}
+          timeout: 600000
           dangerous-clean-slate: false
           exclude: |
             **/.git*
@@ -73,5 +74,6 @@ jobs:
             echo "Current Working Directory: $(pwd)"
             composer install --no-dev --optimize-autoloader --prefer-dist
             php artisan migrate --force
+            php artisan storage:link || true
             php artisan optimize:clear
             php artisan optimize
